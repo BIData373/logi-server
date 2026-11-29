@@ -46,7 +46,7 @@ export class entityExistsConstraint implements ValidatorConstraintInterface {
   }
 }
 
-export function EntityExist<T extends ModelName>(
+export function EntityExists<T extends ModelName>(
   entityClass: T,
   options?: ValidationOptions,
   includes?: Relations<T>[],

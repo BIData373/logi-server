@@ -6,7 +6,7 @@ import {
   IsPositive,
   IsString,
 } from "class-validator";
-import { EntityExist } from "../../../common/decorators/entity-exsist.decorator.js";
+import { EntityExists } from "../../../common/decorators/entity-exists.decorator.js";
 import { TransformToBoolean } from "../../../common/decorators/transform-to-boolean.decorator.js";
 
 export class UpdateVariantDto {
@@ -28,7 +28,7 @@ export class UpdateVariantDto {
   @ApiPropertyOptional()
   @IsOptional()
   @IsPositive()
-  @EntityExist("Product")
+  @EntityExists("Product")
   productId: number;
 
   @ApiPropertyOptional()

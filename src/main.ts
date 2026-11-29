@@ -27,7 +27,7 @@ async function bootstrap() {
   );
   const config = new DocumentBuilder()
     .setTitle("logi-sawgger")
-    .setDescription("The cats API description")
+    .setDescription("API for  logistics, and order management.")
     .setVersion("1.0")
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);

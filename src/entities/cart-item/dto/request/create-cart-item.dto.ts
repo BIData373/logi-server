@@ -1,6 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { IsNumber, IsPositive } from "class-validator";
-import { EntityExist } from "../../../common/decorators/entity-exsist.decorator.js";
+import { EntityExists } from "../../../common/decorators/entity-exists.decorator.js";
 
 export class CreateCartItemDto {
   @ApiProperty()
@@ -8,7 +8,7 @@ export class CreateCartItemDto {
   quantity: number;
 
   @ApiProperty({ type: Number })
-  @EntityExist("Variant")
+  @EntityExists("Variant")
   @IsPositive()
   variantId: number;
 }
