@@ -16,7 +16,7 @@ import { number } from "@prisma/composer";
 import { CurrentUserId } from "../common/decorators/current-user-id.decorator.js";
 @Controller("images")
 export class ImageController {
-  constructor(private readonly service: ImageService) {}
+  constructor(private readonly imageService: ImageService) {}
   @Post()
   @ApiBody({ type: CreateImageDto })
   @ApiOperation({ operationId: "createImage" })
@@ -25,6 +25,6 @@ export class ImageController {
     @Body() image: CreateImageDto,
     @CurrentUserId() user: GetUserDto,
   ) {
-    return await this.service.createImage(image, user.id);
+    return await this.imageService.createImage(image, user.id);
   }
 }
