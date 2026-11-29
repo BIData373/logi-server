@@ -9,7 +9,7 @@ import {
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
 import { GetParamsDecerator } from "../common/decorators/get-params.decorator.js";
-import { ToSwaggerAndInstace } from "../common/decorators/to-swagger-and-instace.decorator.js";
+import { ApiResponse } from "../common/decorators/to-swagger-and-instace.decorator.js";
 import { GetUserDto } from "../user/dto/request/get-user.dto.js";
 import { CreateProductDto } from "./dto/request/create-product.dto.js";
 import { GetProductDto } from "./dto/request/get-product.dto.js";
@@ -26,7 +26,7 @@ export class ProductController {
   @Post()
   @ApiBody({ type: CreateProductDto })
   @ApiOperation({ operationId: "createProduct" })
-  @ToSwaggerAndInstace(ProductDto)
+  @ApiResponse(ProductDto)
   async createProduct(
     @CurrentUserId() user: GetUserDto,
     @Body()
@@ -37,7 +37,7 @@ export class ProductController {
 
   @Get()
   @ApiOperation({ operationId: "getAllProducts" })
-  @ToSwaggerAndInstace(ProductDto, true)
+  @ApiResponse(ProductDto, true)
   async getAllProducts() {
     return await this.service.findAll();
   }
@@ -45,7 +45,7 @@ export class ProductController {
   @Get("/:id")
   @ApiOperation({ operationId: "getProductById" })
   @ApiParam({ name: "id", type: Number })
-  @ToSwaggerAndInstace(ProductDtoWithVariant)
+  @ApiResponse(ProductDtoWithVariant)
   async getProductById(@Param() product: GetProductDto) {
     return product.context;
   }
@@ -54,7 +54,7 @@ export class ProductController {
   @ApiParam({ name: "id", type: Number })
   @Patch("/:id")
   @ApiOperation({ operationId: "updateProduct" })
-  @ToSwaggerAndInstace(ProductDto)
+  @ApiResponse(ProductDto)
   async updateProduct(
     @Param() product: GetProductDto,
     @Body() body: UpdateProductDto,
@@ -65,7 +65,7 @@ export class ProductController {
   @Delete("/:id")
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "deleteProduct" })
-  @ToSwaggerAndInstace(ProductDto)
+  @ApiResponse(ProductDto)
   async deleteProduct(@Param() product: GetProductDto) {
     return await this.service.deleteProduct(product.id);
   }

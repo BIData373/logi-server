@@ -9,7 +9,7 @@ import {
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
 import { CreateOrderItemDto } from "./dto/request/create-order-item.dto.js";
-import { ToSwaggerAndInstace } from "../common/decorators/to-swagger-and-instace.decorator.js";
+import { ApiResponse } from "../common/decorators/to-swagger-and-instace.decorator.js";
 import { OrderItemDto } from "./dto/response/order-item.dto.js";
 import { GetParamsDecerator } from "../common/decorators/get-params.decorator.js";
 import { GetUserDto } from "../user/dto/request/get-user.dto.js";
@@ -28,7 +28,7 @@ export class OrderItemController {
   @ApiOperation({ operationId: "createOrderItem" })
   @ApiParam({ name: "variantId", type: Number })
   @ApiParam({ name: "orderId", type: Number })
-  @ToSwaggerAndInstace(OrderItemDto)
+  @ApiResponse(OrderItemDto)
   async createOrderItem(
     @Body() orderItem: CreateOrderItemDto,
     @CurrentUserId() user: GetUserDto,
@@ -46,7 +46,7 @@ export class OrderItemController {
   @Get(":id")
   @ApiOperation({ operationId: "getOrderItemById" })
   @ApiParam({ name: "id", type: Number })
-  @ToSwaggerAndInstace(OrderItemDto)
+  @ApiResponse(OrderItemDto)
   async getOrderItemById(@Param() orderItem: GetOrderItemDto) {
     return orderItem.context;
   }
@@ -55,7 +55,7 @@ export class OrderItemController {
   @ApiBody({ type: UpdateOrderItemDto })
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "updateOrderItem" })
-  @ToSwaggerAndInstace(OrderItemDto)
+  @ApiResponse(OrderItemDto)
   async updateOrderItem(
     @Param() orderItem: GetOrderItemDto,
     @Body() newOrderItem: UpdateOrderItemDto,
@@ -69,7 +69,7 @@ export class OrderItemController {
   @Delete("/:id")
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "deleteOrderItem" })
-  @ToSwaggerAndInstace(OrderItemDto)
+  @ApiResponse(OrderItemDto)
   async deleteOrderItem(@Param() orderItem: GetOrderItemDto) {
     return await this.orderItemService.deleteOrderItem(orderItem.id);
   }
