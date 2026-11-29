@@ -3,11 +3,14 @@
 
 model User {
   id        Int        @id(map: "users_pkey") @default(autoincrement())
-  createdAt DateTime   @default(now()) @map("created_at")
-  email     String     @unique(map: "users_email_key")
-  name      String
-  updatedAt DateTime?   @map("updated_at")
+
   username  String
+  name      String
+  email     String     @unique(map: "users_email_key")
+
+  createdAt DateTime   @onCreate(now()) @map("created_at")
+  updatedAt DateTime?  @onUpdate(now()) @map("updated_at")
+
   images    Image[]?
   products  Product[]?
   orders    Order[]?

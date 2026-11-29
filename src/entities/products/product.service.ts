@@ -27,12 +27,10 @@ export class ProductService {
     id: number,
     { imagesToDelete, imagesToAdd, ...updates }: UpdateProductDto,
   ) {
-    new Date();
     let update;
     await this.prisma.db.transaction(async (tx) => {
       update = await tx.orm.public.Product.where({ id: id }).update({
         ...updates,
-        updatedAt: new Date(),
       });
 
       if (imagesToDelete)

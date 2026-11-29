@@ -25,7 +25,6 @@ export class OrderItemService {
   async updateOrderItem(id: number, updates: UpdateOrderItemDto) {
     const update = await this.prisma.orm.OrderItem.where({ id }).update({
       ...updates,
-      updatedAt: new Date(),
     });
     return update;
   }

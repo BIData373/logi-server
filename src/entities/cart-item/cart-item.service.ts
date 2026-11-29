@@ -22,7 +22,6 @@ export class CartItemService {
   async updateCartItem(id: number, updates: UpdateCartItemDto) {
     const update = await this.prisma.orm.CartItem.where({ id }).update({
       ...updates,
-      updatedAt: new Date(),
     });
     return update;
   }
