@@ -23,21 +23,15 @@ import { CurrentUserId } from "../common/decorators/current-user-id.decorator.js
 export class CartItemController {
   constructor(private readonly cartItemService: CartItemService) {}
 
-  @Post("/:variantId")
+  @Post()
   @ApiBody({ type: CreateCartItemDto })
   @ApiOperation({ operationId: "createCartItem" })
-  @ApiParam({ name: "variantId", type: Number })
   @ToSwaggerAndInstace(CartItemDto)
   async createCartItem(
     @Body() cartItem: CreateCartItemDto,
     @CurrentUserId() user: GetUserDto,
-    @GetParamsDecerator("variantId") variant: GetVariantDto,
   ) {
-    return await this.cartItemService.createCartItem(
-      cartItem,
-      user.id,
-      variant.id,
-    );
+    return await this.cartItemService.createCartItem(cartItem, user.id);
   }
 
   @Get(":id")

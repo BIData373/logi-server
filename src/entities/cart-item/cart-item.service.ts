@@ -8,12 +8,11 @@ export class CartItemService {
   constructor(private readonly prisma: PrismaService) {}
 
   async createCartItem(
-    orderItem: CreateCartItemDto,
+    { variantId, ...cartItem }: CreateCartItemDto,
     createdBy: number,
-    variantId: number,
   ) {
     return await this.prisma.orm.CartItem.create({
-      ...orderItem,
+      ...cartItem,
       createdBy,
       variantId,
       status: "created",
