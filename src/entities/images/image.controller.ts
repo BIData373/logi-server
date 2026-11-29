@@ -25,7 +25,6 @@ export class ImageController {
     @Body() image: CreateImageDto,
     @CurrentUserId() user: GetUserDto,
   ) {
-    console.log(user.id);
     return await this.service.createImage(image, user.id);
   }
 }
