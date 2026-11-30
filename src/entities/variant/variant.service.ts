@@ -7,15 +7,10 @@ import type { UpdateVariantDto } from "./dto/request/update-variant.dto.js";
 export class VariantService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async createVariant(
-    variant: CreateVariantDto,
-    createdBy: number,
-    productId: number,
-  ) {
+  async createVariant(variant: CreateVariantDto, createdBy: number) {
     return await this.prisma.orm.Variant.create({
       createdBy,
       ...variant,
-      productId,
     });
   }
 

@@ -28,7 +28,7 @@ import { CurrentUserId } from "../common/decorators/current-user-id.decorator.js
 @Controller("variants")
 export class VariantController {
   constructor(private readonly variantService: VariantService) {}
-  @Post("/:productId")
+  @Post()
   @ApiBody({ type: CreateVariantDto })
   @ApiOperation({ operationId: "createVariant" })
   @ApiParam({ name: "productId", type: Number })
@@ -36,13 +36,8 @@ export class VariantController {
   async createVariant(
     @Body() variant: CreateVariantDto,
     @CurrentUserId() user: GetUserDto,
-    @GetParamsDecerator("productId") product: GetProductDto,
   ) {
-    return await this.variantService.createVariant(
-      variant,
-      user.id,
-      product.id,
-    );
+    return await this.variantService.createVariant(variant, user.id);
   }
 
   @Get("/:id")

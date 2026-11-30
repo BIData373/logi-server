@@ -23,24 +23,16 @@ import { CurrentUserId } from "../common/decorators/current-user-id.decorator.js
 @Controller("order-items")
 export class OrderItemController {
   constructor(private readonly orderItemService: OrderItemService) {}
-  @Post("/:orderId/:variantId")
+
+  @Post()
   @ApiBody({ type: CreateOrderItemDto })
   @ApiOperation({ operationId: "createOrderItem" })
-  @ApiParam({ name: "variantId", type: Number })
-  @ApiParam({ name: "orderId", type: Number })
   @ApiResponse(OrderItemDto)
   async createOrderItem(
     @Body() orderItem: CreateOrderItemDto,
     @CurrentUserId() user: GetUserDto,
-    @GetParamsDecerator("variantId") variant: GetVariantDto,
-    @GetParamsDecerator("orderId") order: GetOrderDto,
   ) {
-    return await this.orderItemService.createOrderItem(
-      orderItem,
-      user.id,
-      variant.id,
-      order.id,
-    );
+    return await this.orderItemService.createOrderItem(orderItem, user.id);
   }
 
   @Get(":id")
