@@ -37,7 +37,6 @@ export class entityExistsConstraint implements ValidatorConstraintInterface {
         const dto = validationArguments?.object as GetContextDto;
         const key = entityClass.charAt(0).toLowerCase() + entityClass.slice(1);
         dto.context[key] = entity;
-        console.log(dto, typeof dto);
       }
       return true;
     } else {

@@ -46,8 +46,8 @@ export class ProductController {
   @ApiOperation({ operationId: "getProductById" })
   @ApiParam({ name: "id", type: Number })
   @ApiResponse(ProductDtoWithVariant)
-  async getProductById(@Param() product: GetProductDto) {
-    return product.context.product;
+  async getProductById(@Param() { context }: GetProductDto) {
+    return context.product;
   }
 
   @ApiBody({ type: UpdateProductDto })
