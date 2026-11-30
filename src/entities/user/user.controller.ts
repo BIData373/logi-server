@@ -39,6 +39,6 @@ export class UserController {
     const user = (await this.service.getUserCart(
       id,
     )) as unknown as UserWithCartDto;
-    return user.cartItems;
+    return user.cart;
   }
 }

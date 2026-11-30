@@ -48,7 +48,7 @@ export class OrderItemController {
   @ApiParam({ name: "id", type: Number })
   @ApiResponse(OrderItemDto)
   async getOrderItemById(@Param() orderItem: GetOrderItemDto) {
-    return orderItem.context;
+    return orderItem.context.order;
   }
 
   @Patch("/:id")

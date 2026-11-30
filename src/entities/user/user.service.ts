@@ -21,8 +21,8 @@ export class UserService {
   }
 
   async getUserCart(id: number) {
-    return await this.prisma.orm.User.include("cartItem", (cartItem) =>
-      cartItem.include("variant", (variant) => variant.include("product")),
+    return await this.prisma.orm.User.include("cart", (cart) =>
+      cart.include("variant", (variant) => variant.include("product")),
     ).first({ id });
   }
 }

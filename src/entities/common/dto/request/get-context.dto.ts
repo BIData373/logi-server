@@ -1,6 +1,6 @@
 import { Allow } from "class-validator";
 
-export class GetContextDto {
+export class GetContextDto<T extends object = Record<string, unknown>> {
   @Allow()
-  context: Object;
+  context: T = {} as T;
 }

@@ -14,7 +14,7 @@ model User {
   images    Image[]?
   products  Product[]?
   orders    Order[]?
-  cartItem    CartItem[]?
+  cart    CartItem[]?
 
   @@map("users")
 }

@@ -50,7 +50,8 @@ export class VariantController {
   @ApiParam({ name: "id", type: Number })
   @ApiResponse(VariantDto)
   async getVariantById(@Param() variant: GetVariantDto) {
-    return variant.context;
+    console.log(variant.context.variant);
+    return variant.context.variant;
   }
 
   @Patch("/:id")
