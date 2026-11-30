@@ -18,12 +18,5 @@ export class UpdateProductDto {
   @IsArray()
   @IsPositive({ each: true })
   @EntityExists("Image", { each: true })
-  imagesToDelete: number[];
-
-  @ApiPropertyOptional({ type: Number, isArray: true })
-  @IsOptional()
-  @IsArray()
-  @IsPositive({ each: true })
-  @EntityExists("Image", { each: true })
-  imagesToAdd: number[];
+  images: number[];
 }

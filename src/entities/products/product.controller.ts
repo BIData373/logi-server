@@ -18,6 +18,8 @@ import { ProductDto } from "./dto/response/product.dto.js";
 import { ProductService } from "./product.service.js";
 import { ProductDtoWithVariant } from "./dto/response/product-with-variant.dto.js";
 import { CurrentUserId } from "../common/decorators/current-user-id.decorator.js";
+import { GetProductWithImagesDto } from "./dto/request/get-product-with-images.dto.js";
+import { GetProductWithImagesAndVariantsDto } from "./dto/request/get-product-with-images-and-variants.dto.js";
 
 @Controller("products")
 export class ProductController {
@@ -46,7 +48,9 @@ export class ProductController {
   @ApiOperation({ operationId: "getProductById" })
   @ApiParam({ name: "id", type: Number })
   @ApiResponse(ProductDtoWithVariant)
-  async getProductById(@Param() { context }: GetProductDto) {
+  async getProductById(
+    @Param() { context }: GetProductWithImagesAndVariantsDto,
+  ) {
     return context.product;
   }
 
@@ -56,10 +60,10 @@ export class ProductController {
   @ApiOperation({ operationId: "updateProduct" })
   @ApiResponse(ProductDto)
   async updateProduct(
-    @Param() product: GetProductDto,
+    @Param() product: GetProductWithImagesAndVariantsDto,
     @Body() body: UpdateProductDto,
   ) {
-    return await this.service.updateProduct(product.id, body);
+    return await this.service.updateProduct(product, body);
   }
 
   @Delete("/:id")
