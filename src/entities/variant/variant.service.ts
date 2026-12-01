@@ -14,9 +14,14 @@ export class VariantService {
     });
   }
 
-  async updateVariant(id: number, updates: UpdateVariantDto) {
+  async updateVariant(
+    id: number,
+    updates: UpdateVariantDto,
+    updatedBy: number,
+  ) {
     return await this.prisma.orm.Variant.where({ id: id }).update({
       ...updates,
+      updatedBy,
     });
   }
 

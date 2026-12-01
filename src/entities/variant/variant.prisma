@@ -15,7 +15,9 @@ model Variant {
   deletedAt  DateTime? @map("deleted_at")
   
   createdBy  Int       @map("created_by")
-  user      User     @relation(fields: [createdBy], references: [id])
+  user      User     @relation("VariantCreator",fields: [createdBy], references: [id])
+  updatedBy  Int?       @map("updated_by")
+  updater      User?     @relation("VariantUpdater",fields: [updatedBy], references: [id])
   
   productId   Int @map("product_id")
   product   Product    @relation(fields: [productId], references: [id])

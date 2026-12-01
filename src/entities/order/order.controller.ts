@@ -48,6 +48,7 @@ export class OrderController {
   async updateOrder(
     @Param() order: GetOrderDto,
     @Body() newOrder: UpdateOrderDto,
+    @CurrentUserId() user: GetUserDto,
   ) {
     return await this.orderService.updateOrder(order.id, newOrder);
   }

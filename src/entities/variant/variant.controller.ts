@@ -56,8 +56,13 @@ export class VariantController {
   async updateVariant(
     @Param() variant: GetVariantDto,
     @Body() newVariant: UpdateVariantDto,
+    @CurrentUserId() user: GetUserDto,
   ) {
-    return await this.variantService.updateVariant(variant.id, newVariant);
+    return await this.variantService.updateVariant(
+      variant.id,
+      newVariant,
+      user.id,
+    );
   }
 
   @Delete("/:id")

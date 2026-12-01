@@ -13,7 +13,7 @@ model CartItem {
 
 
     createdBy   Int       @map("created_by")
-    user     User     @relation(fields: [createdBy], references: [id], map: "cart_item_created_by_fkey")
+    user     User     @relation("CartItemOwner",fields: [createdBy], references: [id], map: "cart_item_created_by_fkey")
     
 
     variantId  Int  @map("variant_id")
