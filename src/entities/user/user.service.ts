@@ -16,19 +16,25 @@ export class UserService {
       name: user.name,
     });
   }
-  async getUserOrdersById(id: number): Promise<OrderDto[]> {
-    const user = (await this.prisma.orm.User.include("orders", (orders) =>
-      orders.include("orderItems", (orderItems) =>
-        orderItems.include("variant", (variant) => variant.include("product")),
-      ),
-    ).first({ id })) as unknown as UserWithOrdersDto;
-    return user.orders;
+  async getUserOrdersById(userId: number) {
+    const order = await this.prisma.orm.Order.include(
+      "orderItems",
+      (orderItems) =>
+        orderItems.include("variant", (variant) =>
+          variant
+            .include("product", (product) => product.include("images"))
+            .where((order) => order.createdBy.eq(userId)),
+        ),
+    ).all();
+    return order;
   }
 
-  async getUserCart(id: number): Promise<CartItemDto[]> {
-    const user = (await this.prisma.orm.User.include("cart", (cart) =>
-      cart.include("variant", (variant) => variant.include("product")),
-    ).first({ id })) as unknown as UserWithCartDto;
-    return user.cart;
+  async getUserCart(userId: number) {
+    const cart = await this.prisma.orm.CartItem.include("variant", (variant) =>
+      variant.include("product", (product) => product.include("images")),
+    )
+      .where((item) => item.createdBy.eq(userId))
+      .all();
+    return cart;
   }
 }
