@@ -15,7 +15,10 @@ model Product {
   variants     Variant[]
   
   createdBy  Int       @map("created_by")
-  user      User     @relation(fields: [createdBy], references: [id], map: "products_created_by_fkey")
+  user      User     @relation(name:"ProductCreator",fields: [createdBy], references: [id], map: "products_created_by_fkey")
+
+  updatedBy  Int?       @map("updated_by")
+  updater      User?     @relation(name:"ProductUpdater",fields: [updatedBy], references: [id], map: "products_updated_by_fkey")
 
   @@index([createdBy], name: "products_created_by_idx")
   @@map("products")

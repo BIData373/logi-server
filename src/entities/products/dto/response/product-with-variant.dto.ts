@@ -5,7 +5,7 @@ import { VariantDto } from "../../../variant/dto/response/variant.dto.js";
 import { ProductDto } from "./product.dto.js";
 
 @Exclude()
-export class ProductDtoWithVariant extends ProductDto {
+export class ProductWithVariantsDto extends ProductDto {
   @ExposeProperty({ type: VariantDto, isArray: true })
   @Type(() => VariantDto)
   variants: VariantDto[];

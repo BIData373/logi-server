@@ -25,10 +25,7 @@ export class UserController {
   @ApiParam({ name: "id", type: Number })
   @ApiResponse(OrderDto, true)
   async getUserOrders(@Param("id") id: number) {
-    const user = (await this.service.getUserOrdersById(
-      id,
-    )) as unknown as UserWithOrdersDto;
-    return user.orders;
+    return await this.service.getUserOrdersById(id);
   }
 
   @Get(":id/cart")
@@ -36,9 +33,6 @@ export class UserController {
   @ApiParam({ name: "id", type: Number })
   @ApiResponse(CartItemDto, true)
   async getUserCart(@Param("id") id: number) {
-    const user = (await this.service.getUserCart(
-      id,
-    )) as unknown as UserWithCartDto;
-    return user.cart;
+    return await this.service.getUserCart(id);
   }
 }

@@ -29,6 +29,7 @@ export class ProductService {
   async updateProduct(
     { id, context }: GetProductWithImagesDto,
     { images: newimages, ...updates }: UpdateProductDto,
+    userId: number,
   ) {
     const diff = (array1: number[], array2: number[]) =>
       array1.filter((item) => !array2.includes(item));
@@ -49,6 +50,7 @@ export class ProductService {
     await this.prisma.db.transaction(async (tx) => {
       update = await tx.orm.public.Product.where({ id }).update({
         ...updates,
+        updatedBy: userId,
       });
 
       if (imagesToDelete?.length)

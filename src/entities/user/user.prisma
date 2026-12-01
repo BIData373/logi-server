@@ -12,7 +12,8 @@ model User {
   updatedAt DateTime?  @onUpdate(now()) @map("updated_at")
 
   images    Image[]?
-  products  Product[]?
+  products Product[] @relation("ProductCreator")
+  updatedProducts Product[]? @relation("ProductUpdater")
   orders    Order[]?
   cart    CartItem[]?
 
