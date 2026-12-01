@@ -13,10 +13,13 @@ model User {
 
   images    Image[]? @relation("ImageCreator")
   updatedImages    Image[]? @relation("ImageUpdater")
+
   products Product[]? @relation("ProductCreator")
   updatedProducts Product[]? @relation("ProductUpdater")
+
   variants Variant[]? @relation("VariantCreator")
   updatedVariants Variant[]? @relation("VariantUpdater")
+  
   orders    Order[]?  @relation("OrderCreator")
   cart    CartItem[]? @relation("CartItemOwner")
 
