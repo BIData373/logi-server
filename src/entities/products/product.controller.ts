@@ -8,18 +8,16 @@ import {
   Post,
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
-import { GetParamsDecerator } from "../common/decorators/get-params.decorator.js";
+import { CurrentUserId } from "../common/decorators/current-user-id.decorator.js";
 import { ApiResponse } from "../common/decorators/to-swagger-and-instace.decorator.js";
 import { GetUserDto } from "../user/dto/request/get-user.dto.js";
 import { CreateProductDto } from "./dto/request/create-product.dto.js";
+import { GetProductWithImagesAndVariantsDto } from "./dto/request/get-product-with-images-and-variants.dto.js";
 import { GetProductDto } from "./dto/request/get-product.dto.js";
 import { UpdateProductDto } from "./dto/request/update-product.dto.js";
+import { ProductWithVariantsDto } from "./dto/response/product-with-variant.dto.js";
 import { ProductDto } from "./dto/response/product.dto.js";
 import { ProductService } from "./product.service.js";
-import { ProductWithVariantsDto } from "./dto/response/product-with-variant.dto.js";
-import { CurrentUserId } from "../common/decorators/current-user-id.decorator.js";
-import { GetProductWithImagesDto } from "./dto/request/get-product-with-images.dto.js";
-import { GetProductWithImagesAndVariantsDto } from "./dto/request/get-product-with-images-and-variants.dto.js";
 
 @Controller("products")
 export class ProductController {

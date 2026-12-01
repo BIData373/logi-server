@@ -32,6 +32,8 @@ export class entityExistsConstraint implements ValidatorConstraintInterface {
     const entity = await query.first({
       id,
     });
+    // add in a callback to generate find args, allowing each decorator to technically change the query, allowing for scope calls and potentially permission checks in the future
+    //Also, we'll need to handle the whole context business
     if (entity) {
       if (validationArguments?.object instanceof GetContextDto) {
         const dto = validationArguments?.object as GetContextDto;

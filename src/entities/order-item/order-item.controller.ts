@@ -8,17 +8,14 @@ import {
   Post,
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
-import { CreateOrderItemDto } from "./dto/request/create-order-item.dto.js";
+import { CurrentUserId } from "../common/decorators/current-user-id.decorator.js";
 import { ApiResponse } from "../common/decorators/to-swagger-and-instace.decorator.js";
-import { OrderItemDto } from "./dto/response/order-item.dto.js";
-import { GetParamsDecerator } from "../common/decorators/get-params.decorator.js";
 import { GetUserDto } from "../user/dto/request/get-user.dto.js";
-import { GetOrderDto } from "../order/dto/request/get-order.dto.js";
-import { OrderItemService } from "./order-item.service.js";
-import { GetVariantDto } from "../variant/dto/request/get-variant.dto.js";
+import { CreateOrderItemDto } from "./dto/request/create-order-item.dto.js";
 import { GetOrderItemDto } from "./dto/request/get-order-item.dto.js";
 import { UpdateOrderItemDto } from "./dto/request/update-order-item.dto.js";
-import { CurrentUserId } from "../common/decorators/current-user-id.decorator.js";
+import { OrderItemDto } from "./dto/response/order-item.dto.js";
+import { OrderItemService } from "./order-item.service.js";
 
 @Controller("order-items")
 export class OrderItemController {

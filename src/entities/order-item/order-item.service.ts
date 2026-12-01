@@ -15,10 +15,14 @@ export class OrderItemService {
     });
   }
 
-  async updateOrderItem(id: number, updates: UpdateOrderItemDto) {
+  async updateOrderItem(
+    id: number,
+    { status, ...updates }: UpdateOrderItemDto,
+  ) {
     const update = await this.prisma.orm.OrderItem.where({ id }).update({
       ...updates,
       updatedAt: new Date(),
+      status: String(status),
     });
     return update;
   }

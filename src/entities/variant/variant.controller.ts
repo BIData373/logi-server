@@ -7,23 +7,15 @@ import {
   Patch,
   Post,
 } from "@nestjs/common";
-import {
-  ApiBody,
-  ApiOkResponse,
-  ApiOperation,
-  ApiParam,
-} from "@nestjs/swagger";
+import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
+import { CurrentUserId } from "../common/decorators/current-user-id.decorator.js";
 import { ApiResponse } from "../common/decorators/to-swagger-and-instace.decorator.js";
-import { CreateVariantDto } from "./dto/request/create-variant.dto.js";
-import { GetParamsDecerator } from "../common/decorators/get-params.decorator.js";
 import { GetUserDto } from "../user/dto/request/get-user.dto.js";
-import { VariantService } from "./variant.service.js";
-import { GetProductDto } from "../products/dto/request/get-product.dto.js";
-import { VariantDto } from "./dto/response/variant.dto.js";
+import { CreateVariantDto } from "./dto/request/create-variant.dto.js";
 import { GetVariantDto } from "./dto/request/get-variant.dto.js";
 import { UpdateVariantDto } from "./dto/request/update-variant.dto.js";
-import { UpdateProductDto } from "../products/dto/request/update-product.dto.js";
-import { CurrentUserId } from "../common/decorators/current-user-id.decorator.js";
+import { VariantDto } from "./dto/response/variant.dto.js";
+import { VariantService } from "./variant.service.js";
 
 @Controller("variants")
 export class VariantController {
