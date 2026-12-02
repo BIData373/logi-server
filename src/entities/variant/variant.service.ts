@@ -26,11 +26,8 @@ export class VariantService {
   }
 
   async deleteVariant(id: number) {
-    new Date();
-    let update;
-    update = await this.prisma.orm.Variant.where({ id: id }).update({
+    return await this.prisma.orm.Variant.where({ id: id }).update({
       deletedAt: new Date(),
     });
-    return update;
   }
 }
