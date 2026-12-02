@@ -17,7 +17,7 @@ import { CreateCartItemDto } from "./dto/request/create-cart-item.dto.js";
 import { CartItemDto } from "./dto/response/cart-item.dto.js";
 import { GetCartItemDto } from "./dto/request/get-cart-item.dto.js";
 import { UpdateCartItemDto } from "./dto/request/update-cart-item.dto.js";
-import { CurrentUserId } from "../common/decorators/current-user-id.decorator.js";
+import { CurrentUser } from "../common/decorators/current-user.decorator.js";
 
 @Controller("cart-items")
 export class CartItemController {
@@ -29,7 +29,7 @@ export class CartItemController {
   @ApiResponse(CartItemDto)
   async createCartItem(
     @Body() cartItem: CreateCartItemDto,
-    @CurrentUserId() user: GetUserDto,
+    @CurrentUser() user: GetUserDto,
   ) {
     return await this.cartItemService.createCartItem(cartItem, user.id);
   }

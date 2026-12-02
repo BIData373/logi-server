@@ -8,7 +8,7 @@ import {
   Post,
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
-import { CurrentUserId } from "../common/decorators/current-user-id.decorator.js";
+import { CurrentUser } from "../common/decorators/current-user.decorator.js";
 import { ApiResponse } from "../common/decorators/to-swagger-and-instace.decorator.js";
 import { GetUserDto } from "../user/dto/request/get-user.dto.js";
 import { CreateProductDto } from "./dto/request/create-product.dto.js";
@@ -18,6 +18,7 @@ import { UpdateProductDto } from "./dto/request/update-product.dto.js";
 import { ProductWithVariantsDto } from "./dto/response/product-with-variant.dto.js";
 import { ProductDto } from "./dto/response/product.dto.js";
 import { ProductService } from "./product.service.js";
+import type { UserDto } from "../user/dto/response/user.dto.js";
 
 @Controller("products")
 export class ProductController {
@@ -28,7 +29,7 @@ export class ProductController {
   @ApiOperation({ operationId: "createProduct" })
   @ApiResponse(ProductDto)
   async createProduct(
-    @CurrentUserId() user: GetUserDto,
+    @CurrentUser() user: UserDto,
     @Body() product: CreateProductDto,
   ) {
     return await this.service.createProduct(product, user.id);
@@ -59,7 +60,7 @@ export class ProductController {
   async updateProduct(
     @Param() product: GetProductWithImagesAndVariantsDto,
     @Body() body: UpdateProductDto,
-    @CurrentUserId() user: GetUserDto,
+    @CurrentUser() user: UserDto,
   ) {
     return await this.service.updateProduct(product, body, user.id);
   }

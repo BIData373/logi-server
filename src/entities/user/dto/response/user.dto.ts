@@ -6,6 +6,9 @@ export class UserDto {
   username: string;
 
   @ExposeProperty()
+  id: number;
+
+  @ExposeProperty()
   name: string;
 
   @ExposeProperty()

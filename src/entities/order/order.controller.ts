@@ -16,7 +16,8 @@ import { GetUserDto } from "../user/dto/request/get-user.dto.js";
 import { GetParamsDecerator } from "../common/decorators/get-params.decorator.js";
 import { GetOrderDto } from "./dto/request/get-order.dto.js";
 import { UpdateOrderDto } from "./dto/request/update-order.dto.js";
-import { CurrentUserId } from "../common/decorators/current-user-id.decorator.js";
+import { CurrentUser } from "../common/decorators/current-user.decorator.js";
+import type { UserDto } from "../user/dto/response/user.dto.js";
 
 @Controller("orders")
 export class OrderController {
@@ -27,7 +28,7 @@ export class OrderController {
   @ApiResponse(OrderDto)
   async createOrder(
     @Body() order: CreateOrderDto,
-    @CurrentUserId() user: GetUserDto,
+    @CurrentUser() user: UserDto,
   ) {
     return await this.orderService.createOrder(user.id);
   }
@@ -48,7 +49,7 @@ export class OrderController {
   async updateOrder(
     @Param() order: GetOrderDto,
     @Body() updatedOrder: UpdateOrderDto,
-    @CurrentUserId() user: GetUserDto,
+    @CurrentUser() user: UserDto,
   ) {
     return await this.orderService.updateOrder(order.id, updatedOrder);
   }
