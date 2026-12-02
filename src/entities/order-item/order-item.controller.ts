@@ -47,12 +47,9 @@ export class OrderItemController {
   @ApiResponse(OrderItemDto)
   async updateOrderItem(
     @Param() orderItem: GetOrderItemDto,
-    @Body() newOrderItem: UpdateOrderItemDto,
+    @Body() updates: UpdateOrderItemDto,
   ) {
-    return await this.orderItemService.updateOrderItem(
-      orderItem.id,
-      newOrderItem,
-    );
+    return await this.orderItemService.updateOrderItem(orderItem.id, updates);
   }
 
   @Delete("/:id")
