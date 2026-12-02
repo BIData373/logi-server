@@ -401,6 +401,13 @@
                     "precision": 3
                   }
                 }
+              },
+              "updatedById": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {
@@ -434,6 +441,22 @@
                   "model": "OrderItem",
                   "namespace": "public"
                 }
+              },
+              "updatedBy": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "updatedById"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
               }
             },
             "storage": {
@@ -458,6 +481,9 @@
                 },
                 "updatedAt": {
                   "column": "updated_at"
+                },
+                "updatedById": {
+                  "column": "updated_by"
                 }
               },
               "namespaceId": "public",
@@ -953,6 +979,21 @@
                 },
                 "to": {
                   "model": "Variant",
+                  "namespace": "public"
+                }
+              },
+              "updatedorders": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "updatedById"
+                  ]
+                },
+                "to": {
+                  "model": "Order",
                   "namespace": "public"
                 }
               },
@@ -1694,6 +1735,11 @@
                   "typeParams": {
                     "precision": 3
                   }
+                },
+                "updated_by": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
                 }
               },
               "foreignKeys": [
@@ -1715,6 +1761,25 @@
                     "namespaceId": "public",
                     "tableName": "users"
                   }
+                },
+                {
+                  "index": {
+                    "name": "order_updated_by_65a72f86"
+                  },
+                  "source": {
+                    "columns": [
+                      "updated_by"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "orders"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
                 }
               ],
               "indexes": [
@@ -1724,6 +1789,14 @@
                   ],
                   "name": "order_created_By_e13bb8bf",
                   "prefix": "order_created_By",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "updated_by"
+                  ],
+                  "name": "order_updated_by_65a72f86",
+                  "prefix": "order_updated_by",
                   "unique": false
                 }
               ],
@@ -1996,7 +2069,7 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "varient_created_By_e13bb8bf"
+                    "name": "variant_created_by_e13bb8bf"
                   },
                   "source": {
                     "columns": [
@@ -2034,7 +2107,7 @@
                 },
                 {
                   "index": {
-                    "name": "varient_created_from_22a2b7d2"
+                    "name": "variant_created_from_22a2b7d2"
                   },
                   "source": {
                     "columns": [
@@ -2055,26 +2128,26 @@
               "indexes": [
                 {
                   "columns": [
-                    "updated_by"
-                  ],
-                  "name": "variants_updated_by_idx_65a72f86",
-                  "prefix": "variants_updated_by_idx",
-                  "unique": false
-                },
-                {
-                  "columns": [
                     "created_by"
                   ],
-                  "name": "varient_created_By_e13bb8bf",
-                  "prefix": "varient_created_By",
+                  "name": "variant_created_by_e13bb8bf",
+                  "prefix": "variant_created_by",
                   "unique": false
                 },
                 {
                   "columns": [
                     "product_id"
                   ],
-                  "name": "varient_created_from_22a2b7d2",
-                  "prefix": "varient_created_from",
+                  "name": "variant_created_from_22a2b7d2",
+                  "prefix": "variant_created_from",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "updated_by"
+                  ],
+                  "name": "variants_updated_by_idx_65a72f86",
+                  "prefix": "variants_updated_by_idx",
                   "unique": false
                 }
               ],
@@ -2098,7 +2171,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "50fcc1fd17a277e5d94b248de86bf0b779b586cc5edfff2b8535b18382223225"
+    "storageHash": "fee2588115b5dc8da918637d978273b435722cf54aac01743c917ab851b0f832"
   },
   "execution": {
     "executionHash": "fe96dfcbe0890ab0f6edc32a3d4c0d44bc0b956164aca5a656742f91c68f418c",

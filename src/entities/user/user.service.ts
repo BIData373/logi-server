@@ -6,7 +6,7 @@ import type { OrderDto } from "../order/dto/response/order.dto.js";
 import type { UserWithCartDto } from "./dto/response/user-with-cart.dto.js";
 import type { CartItemDto } from "../cart-item/dto/response/cart-item.dto.js";
 import type { UserDto } from "./dto/response/user.dto.js";
-import type { UpsertUserDto } from "./dto/request/upsert-user.dto.js";
+import type { UpdateUserDto } from "./dto/request/update-user.dto.js";
 
 @Injectable()
 export class UserService {
@@ -18,16 +18,17 @@ export class UserService {
       name: user.name,
     });
   }
+
   async getUserOrdersById(userId: number) {
-    const order = await this.prisma.orm.Order.include(
-      "orderItems",
-      (orderItems) =>
+    const order = await this.prisma.orm.Order.where((order) =>
+      order.createdById.eq(userId),
+    )
+      .include("orderItems", (orderItems) =>
         orderItems.include("variant", (variant) =>
-          variant
-            .include("product", (product) => product.include("images"))
-            .where((order) => order.createdById.eq(userId)),
+          variant.include("product", (product) => product.include("images")),
         ),
-    ).all();
+      )
+      .all();
     return order;
   }
 

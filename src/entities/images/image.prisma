@@ -18,10 +18,10 @@ model Image {
   product   Product?  @relation(fields: [productId], references: [id], map: "images_product_id_fkey")
 
   createdById Int       @map("created_by")
-  createdBy     User     @relation("ImageCreator",fields: [createdById], references: [id], map: "images_created_by_fkey")
+  createdBy     User     @relation("image_created_by",fields: [createdById], references: [id], map: "images_created_by_fkey")
 
   updatedById Int?       @map("updated_by")
-  updatedBy     User?     @relation("ImageUpdater",fields: [updatedById], references: [id], map: "images_updated_by_fkey")
+  updatedBy     User?     @relation("image_updated_by",fields: [updatedById], references: [id], map: "images_updated_by_fkey")
 
   @@index([createdById], name: "images_created_by_idx")
   @@index([productId], name: "images_product_id_idx")

@@ -1,5 +1,5 @@
 enum Status {
-  Accpted,
+  Accepted,
   Created,
   Completed,
 }

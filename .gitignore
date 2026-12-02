@@ -4,3 +4,8 @@ dist/
 /.alchemy
 /.prisma-composer
 vscode/
+# Generated Swagger files
+/openapi.json
+
+# Schemathesis test output
+/.schemathesis/

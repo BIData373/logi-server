@@ -20,10 +20,9 @@ export class CartItemService {
   }
 
   async updateCartItem(id: number, updates: UpdateCartItemDto) {
-    const update = await this.prisma.orm.CartItem.where({ id }).update({
+    return await this.prisma.orm.CartItem.where({ id }).update({
       ...updates,
     });
-    return update;
   }
 
   async getCartItemById(id: number) {
@@ -33,9 +32,8 @@ export class CartItemService {
   }
 
   async deleteCartItem(id: number) {
-    const update = await this.prisma.orm.CartItem.where({ id }).update({
+    return await this.prisma.orm.CartItem.where({ id }).update({
       deletedAt: new Date(),
     });
-    return update;
   }
 }

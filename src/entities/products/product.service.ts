@@ -47,18 +47,20 @@ export class ProductService {
         updatedById: userId,
       });
 
-      if (imagesToDelete?.length)
+      if (imagesToDelete?.length) {
         update = await tx.orm.public.Product.where({ id }).update({
           images: (images) =>
             images.disconnect(transformToIdArray(imagesToDelete)),
         });
+      }
 
-      if (imagesToAdd.length)
+      if (imagesToAdd.length) {
         update = await tx.orm.public.Product.where({ id })
           .include("images")
           .update({
             images: (images) => images.connect(transformToIdArray(imagesToAdd)),
           });
+      }
     });
     return update;
   }

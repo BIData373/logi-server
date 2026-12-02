@@ -19,17 +19,15 @@ export class OrderItemService {
     id: number,
     { status, ...updates }: UpdateOrderItemDto,
   ) {
-    const update = await this.prisma.orm.OrderItem.where({ id }).update({
+    return await this.prisma.orm.OrderItem.where({ id }).update({
       ...updates,
       status: String(status),
     });
-    return update;
   }
 
   async deleteOrderItem(id: number) {
-    const update = await this.prisma.orm.OrderItem.where({ id }).update({
+    return await this.prisma.orm.OrderItem.where({ id }).update({
       deletedAt: new Date(),
     });
-    return update;
   }
 }

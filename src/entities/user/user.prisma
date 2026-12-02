@@ -11,17 +11,19 @@ model User {
   createdAt DateTime   @onCreate(now()) @map("created_at")
   updatedAt DateTime?  @onUpdate(now()) @map("updated_at")
 
-  images    Image[]? @relation("ImageCreator")
-  updatedImages    Image[]? @relation("ImageUpdater")
+  images    Image[]? @relation("image_created_by")
+  updatedImages    Image[]? @relation("image_updated_by")
 
-  products Product[]? @relation("ProductCreator")
-  updatedProducts Product[]? @relation("ProductUpdater")
+  products Product[]? @relation("product_created_by")
+  updatedProducts Product[]? @relation("product_updated_by")
 
-  variants Variant[]? @relation("VariantCreator")
-  updatedVariants Variant[]? @relation("VariantUpdater")
+  variants Variant[]? @relation("variant_created_by")
+  updatedVariants Variant[]? @relation("variant_updated_by")
   
-  orders    Order[]?  @relation("OrderCreator")
-  cart    CartItem[]? @relation("CartItemOwner")
+  orders    Order[]?  @relation("order_created_by")
+  updatedorders    Order[]?  @relation("order_updated_by")
+
+  cart    CartItem[]? @relation("cart_item_created_by")
 
   @@map("users")
 }

@@ -1,0 +1,323 @@
+[
+  {
+    "id": "column.orders.updated_by",
+    "label": "Add column updated_by to orders",
+    "summary": "Adds column updated_by to table orders",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "updated_by",
+        "table": "orders"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"updated_by\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "updated_by"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"updated_by\" on \"orders\""
+        }
+      },
+      {
+        "description": "ensure table \"orders\" is empty before adding NOT NULL column without default",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"public\".\"orders\" LIMIT 1) AS \"result\"",
+        "params": [],
+        "meta": {
+          "requiredColumn": {
+            "table": "orders",
+            "column": "updated_by",
+            "reason": "newField"
+          }
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"updated_by\"",
+        "sql": "ALTER TABLE \"public\".\"orders\" ADD COLUMN \"updated_by\" int4 NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"updated_by\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "updated_by"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"updated_by\" on \"orders\""
+        }
+      },
+      {
+        "description": "verify column \"updated_by\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "updated_by",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"updated_by\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "updated_by",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.orders.order_updated_by_65a72f86",
+    "label": "Create index \"order_updated_by_65a72f86\" on \"orders\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "order_updated_by_65a72f86",
+        "table": "orders"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"order_updated_by_65a72f86\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"order_updated_by_65a72f86\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"order_updated_by_65a72f86\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"order_updated_by_65a72f86\"",
+        "sql": "CREATE INDEX \"order_updated_by_65a72f86\" ON \"public\".\"orders\" (\"updated_by\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"order_updated_by_65a72f86\" exists on \"orders\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"order_updated_by_65a72f86\"",
+          "i",
+          "I",
+          "\"public\".\"orders\"",
+          "btree",
+          "[\"updated_by\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.orders.orders_updated_by_fkey",
+    "label": "Add foreign key \"orders_updated_by_fkey\" on \"orders\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "orders_updated_by_fkey",
+        "table": "orders"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"orders_updated_by_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "orders_updated_by_fkey",
+          "public",
+          "\"public\".\"orders\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"orders_updated_by_fkey\" on \"orders\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"orders_updated_by_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"orders\"\nADD CONSTRAINT \"orders_updated_by_fkey\"\nFOREIGN KEY (\"updated_by\")\nREFERENCES \"public\".\"users\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"orders_updated_by_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "orders_updated_by_fkey",
+          "public",
+          "\"public\".\"orders\"",
+          "f",
+          "[\"updated_by\"]",
+          "\"public\".\"users\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.public.variants.varient_created_By_e13bb8bf.rename",
+    "label": "Rename index \"varient_created_By_e13bb8bf\" to \"variant_created_by_e13bb8bf\" on \"variants\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "variant_created_by_e13bb8bf",
+        "table": "variants"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"varient_created_By_e13bb8bf\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"varient_created_By_e13bb8bf\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"varient_created_By_e13bb8bf\""
+        }
+      },
+      {
+        "description": "ensure index \"variant_created_by_e13bb8bf\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"variant_created_by_e13bb8bf\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"variant_created_by_e13bb8bf\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"varient_created_By_e13bb8bf\" to \"variant_created_by_e13bb8bf\"",
+        "sql": "ALTER INDEX \"public\".\"varient_created_By_e13bb8bf\" RENAME TO \"variant_created_by_e13bb8bf\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"variant_created_by_e13bb8bf\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"variant_created_by_e13bb8bf\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"variant_created_by_e13bb8bf\""
+        }
+      },
+      {
+        "description": "verify index \"varient_created_By_e13bb8bf\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"varient_created_By_e13bb8bf\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"varient_created_By_e13bb8bf\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.public.variants.varient_created_from_22a2b7d2.rename",
+    "label": "Rename index \"varient_created_from_22a2b7d2\" to \"variant_created_from_22a2b7d2\" on \"variants\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "variant_created_from_22a2b7d2",
+        "table": "variants"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"varient_created_from_22a2b7d2\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"varient_created_from_22a2b7d2\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"varient_created_from_22a2b7d2\""
+        }
+      },
+      {
+        "description": "ensure index \"variant_created_from_22a2b7d2\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"variant_created_from_22a2b7d2\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"variant_created_from_22a2b7d2\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"varient_created_from_22a2b7d2\" to \"variant_created_from_22a2b7d2\"",
+        "sql": "ALTER INDEX \"public\".\"varient_created_from_22a2b7d2\" RENAME TO \"variant_created_from_22a2b7d2\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"variant_created_from_22a2b7d2\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"variant_created_from_22a2b7d2\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"variant_created_from_22a2b7d2\""
+        }
+      },
+      {
+        "description": "verify index \"varient_created_from_22a2b7d2\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"varient_created_from_22a2b7d2\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"varient_created_from_22a2b7d2\""
+        }
+      }
+    ]
+  }
+]
