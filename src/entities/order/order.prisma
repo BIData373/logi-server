@@ -3,7 +3,7 @@
 
 model Order {
     id          Int       @id() @default(autoincrement())
-
+//make it enum in db
     status      String 
 
     createdAt   DateTime  @onCreate(now()) @default(now()) @map("created_at")
