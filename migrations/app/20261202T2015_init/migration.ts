@@ -1,6 +1,6 @@
 #!/usr/bin/env -S node
-import type { Contract as End } from '../../snapshots/50fcc1fd17a277e5d94b248de86bf0b779b586cc5edfff2b8535b18382223225/contract';
-import endContract from '../../snapshots/50fcc1fd17a277e5d94b248de86bf0b779b586cc5edfff2b8535b18382223225/contract.json' with { type: 'json' };
+import type { Contract as End } from '../../snapshots/fee2588115b5dc8da918637d978273b435722cf54aac01743c917ab851b0f832/contract';
+import endContract from '../../snapshots/fee2588115b5dc8da918637d978273b435722cf54aac01743c917ab851b0f832/contract.json' with { type: 'json' };
 import { Migration, MigrationCLI, col, fn, primaryKey, sql } from '@prisma/orm-postgres/migration';
 
 export default class M extends Migration<never, End> {
@@ -103,6 +103,7 @@ export default class M extends Migration<never, End> {
           col('updated_at', 'timestamptz(3)', {
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
+          col('updated_by', 'int4', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
         ],
         constraints: [primaryKey(['id'])],
       }),
@@ -240,6 +241,12 @@ export default class M extends Migration<never, End> {
       }),
       this.createIndex({
         schema: 'public',
+        table: 'orders',
+        index: 'order_updated_by_65a72f86',
+        columns: ['updated_by'],
+      }),
+      this.createIndex({
+        schema: 'public',
         table: 'products',
         index: 'products_created_by_idx_e13bb8bf',
         columns: ['created_by'],
@@ -253,20 +260,20 @@ export default class M extends Migration<never, End> {
       this.createIndex({
         schema: 'public',
         table: 'variants',
-        index: 'variants_updated_by_idx_65a72f86',
-        columns: ['updated_by'],
-      }),
-      this.createIndex({
-        schema: 'public',
-        table: 'variants',
-        index: 'varient_created_By_e13bb8bf',
+        index: 'variant_created_by_e13bb8bf',
         columns: ['created_by'],
       }),
       this.createIndex({
         schema: 'public',
         table: 'variants',
-        index: 'varient_created_from_22a2b7d2',
+        index: 'variant_created_from_22a2b7d2',
         columns: ['product_id'],
+      }),
+      this.createIndex({
+        schema: 'public',
+        table: 'variants',
+        index: 'variants_updated_by_idx_65a72f86',
+        columns: ['updated_by'],
       }),
       this.addForeignKey({
         schema: 'public',
@@ -346,6 +353,15 @@ export default class M extends Migration<never, End> {
         foreignKey: {
           name: 'orders_created_by_fkey',
           columns: ['created_by'],
+          references: { schema: 'public', table: 'users', columns: ['id'] },
+        },
+      }),
+      this.addForeignKey({
+        schema: 'public',
+        table: 'orders',
+        foreignKey: {
+          name: 'orders_updated_by_fkey',
+          columns: ['updated_by'],
           references: { schema: 'public', table: 'users', columns: ['id'] },
         },
       }),

@@ -11,7 +11,7 @@ export class OrderItemService {
     return await this.prisma.orm.OrderItem.create({
       ...orderItem,
       createdBy,
-      status: "created",
+      status: String(Status.Created),
     });
   }
 
