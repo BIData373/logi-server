@@ -22,9 +22,8 @@ export class OrderService {
   }
 
   async deleteOrder(id: number) {
-    const update = await this.prisma.orm.Order.where({ id }).update({
+    return await this.prisma.orm.Order.where({ id }).update({
       deletedAt: new Date(),
     });
-    return update;
   }
 }
