@@ -5,7 +5,7 @@ import type { UpdateProductDto } from "./dto/request/update-product.dto.js";
 import type { CreateProductDto } from "./dto/request/create-product.dto.js";
 import type { GetProductDto } from "./dto/request/get-product.dto.js";
 import type { GetProductWithImagesDto } from "./dto/request/get-product-with-images.dto.js";
-import { createPublicKey } from "node:crypto";
+import lodash from "lodash";
 
 @Injectable()
 export class ProductService {
@@ -17,10 +17,10 @@ export class ProductService {
 
   async createProduct(
     { imagesToAdd, ...product }: CreateProductDto,
-    id: number,
+    createdBy: number,
   ) {
     return await this.prisma.orm.Product.create({
-      createdBy: id,
+      createdBy,
       ...product,
       images: (images) => images.connect(transformToIdArray(imagesToAdd)),
     });
@@ -28,23 +28,17 @@ export class ProductService {
 
   async updateProduct(
     { id, context }: GetProductWithImagesDto,
-    { images: newimages, ...updates }: UpdateProductDto,
+    { images, ...updates }: UpdateProductDto,
     userId: number,
   ) {
-    const diff = (array1: number[], array2: number[]) =>
-      array1.filter((item) => !array2.includes(item));
-
     let update;
-    let oldImages: number[] = [];
-
-    if (context.product.images)
-      oldImages = context.product.images.map((image) => image.id) ?? [];
+    const oldImages = context.product.images?.map((image) => image.id) ?? [];
 
     let imagesToDelete: number[] = [];
     let imagesToAdd: number[] = [];
-    if (newimages) {
-      imagesToDelete = diff(oldImages, newimages);
-      imagesToAdd = diff(newimages, oldImages);
+    if (images) {
+      imagesToDelete = lodash.difference(oldImages, images);
+      imagesToAdd = lodash.difference(images, oldImages);
     }
 
     await this.prisma.db.transaction(async (tx) => {
@@ -70,11 +64,8 @@ export class ProductService {
   }
 
   async deleteProduct(id: number) {
-    new Date();
-    let update;
-    update = await this.prisma.orm.Product.where({ id: id }).update({
+    return await this.prisma.orm.Product.where({ id: id }).update({
       deletedAt: new Date(),
     });
-    return update;
   }
 }

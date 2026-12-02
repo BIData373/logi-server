@@ -26,7 +26,7 @@ async function bootstrap() {
     }),
   );
   const config = new DocumentBuilder()
-    .setTitle("logi-sawgger")
+    .setTitle("Logi")
     .setDescription("API for  logistics, and order management.")
     .setVersion("1.0")
     .build();
