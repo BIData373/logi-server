@@ -22,9 +22,10 @@ import { OrderItemController } from "./entities/order-item/order-item.controller
 import { CartItemService } from "./entities/cart-item/cart-item.service.js";
 import { CartItemController } from "./entities/cart-item/cart-item.controller.js";
 import { AuthMiddleware } from "./entities/common/middleware/auth.middleware.js";
+import { PrismaModule } from "./prisma.module.js";
 
 @Module({
-  imports: [],
+  imports: [PrismaModule],
   controllers: [
     AppController,
     UserController,
@@ -36,7 +37,6 @@ import { AuthMiddleware } from "./entities/common/middleware/auth.middleware.js"
     CartItemController,
   ],
   providers: [
-    PrismaService,
     UserService,
     ProductService,
     ImageService,
