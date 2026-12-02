@@ -21,7 +21,7 @@ model User {
   updatedVariants Variant[]? @relation("variant_updated_by")
   
   orders    Order[]?  @relation("order_created_by")
-  updatedorders    Order[]?  @relation("order_updated_by")
+  updatedOrders    Order[]?  @relation("order_updated_by")
 
   cart    CartItem[]? @relation("cart_item_created_by")
 

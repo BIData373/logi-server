@@ -20,7 +20,7 @@ export class UserService {
   }
 
   async getUserOrdersById(userId: number) {
-    const order = await this.prisma.orm.Order.where((order) =>
+    return await this.prisma.orm.Order.where((order) =>
       order.createdById.eq(userId),
     )
       .include("orderItems", (orderItems) =>
@@ -29,16 +29,14 @@ export class UserService {
         ),
       )
       .all();
-    return order;
   }
 
   async getUserCart(userId: number) {
-    const cart = await this.prisma.orm.CartItem.include("variant", (variant) =>
+    return await this.prisma.orm.CartItem.include("variant", (variant) =>
       variant.include("product", (product) => product.include("images")),
     )
       .where((item) => item.createdById.eq(userId))
       .all();
-    return cart;
   }
   async upsertUser(user: CreateUserDto) {
     return await this.prisma.orm.User.upsert({
