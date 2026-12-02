@@ -16,11 +16,9 @@ export class OrderService {
   }
 
   async updateOrder(id: number, updates: UpdateOrderDto) {
-    let update;
-    update = await this.prisma.orm.Order.where({ id }).update({
+    return await this.prisma.orm.Order.where({ id }).update({
       ...updates,
     });
-    return update;
   }
 
   async deleteOrder(id: number) {

@@ -47,10 +47,10 @@ export class OrderController {
   @ApiResponse(OrderDto)
   async updateOrder(
     @Param() order: GetOrderDto,
-    @Body() newOrder: UpdateOrderDto,
+    @Body() updatedOrder: UpdateOrderDto,
     @CurrentUserId() user: GetUserDto,
   ) {
-    return await this.orderService.updateOrder(order.id, newOrder);
+    return await this.orderService.updateOrder(order.id, updatedOrder);
   }
 
   @Delete("/:id")

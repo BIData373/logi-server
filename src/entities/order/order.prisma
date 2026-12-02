@@ -16,10 +16,7 @@ model Order {
     createdBy   Int       @map("created_by")
     user      User     @relation("OrderCreator",fields: [createdBy], references: [id])
 
-    
     @@index([createdBy], name: "order_created_By")
 
     @@map("orders")
-
-
 }
