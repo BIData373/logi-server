@@ -49,7 +49,7 @@
                   }
                 }
               },
-              "createdBy": {
+              "createdById": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -106,12 +106,12 @@
               }
             },
             "relations": {
-              "user": {
+              "createdBy": {
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
                   "localFields": [
-                    "createdBy"
+                    "createdById"
                   ],
                   "targetFields": [
                     "id"
@@ -144,7 +144,7 @@
                 "createdAt": {
                   "column": "created_at"
                 },
-                "createdBy": {
+                "createdById": {
                   "column": "created_by"
                 },
                 "deletedAt": {
@@ -182,7 +182,7 @@
                   }
                 }
               },
-              "createdBy": {
+              "createdById": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -237,7 +237,7 @@
                   }
                 }
               },
-              "updatedBy": {
+              "updatedById": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -253,6 +253,22 @@
               }
             },
             "relations": {
+              "createdBy": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "createdById"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              },
               "product": {
                 "cardinality": "N:1",
                 "nullable": true,
@@ -269,28 +285,12 @@
                   "namespace": "public"
                 }
               },
-              "updater": {
+              "updatedBy": {
                 "cardinality": "N:1",
                 "nullable": true,
                 "on": {
                   "localFields": [
-                    "updatedBy"
-                  ],
-                  "targetFields": [
-                    "id"
-                  ]
-                },
-                "to": {
-                  "model": "User",
-                  "namespace": "public"
-                }
-              },
-              "user": {
-                "cardinality": "N:1",
-                "nullable": false,
-                "on": {
-                  "localFields": [
-                    "createdBy"
+                    "updatedById"
                   ],
                   "targetFields": [
                     "id"
@@ -307,7 +307,7 @@
                 "createdAt": {
                   "column": "created_at"
                 },
-                "createdBy": {
+                "createdById": {
                   "column": "created_by"
                 },
                 "deletedAt": {
@@ -328,7 +328,7 @@
                 "updatedAt": {
                   "column": "updated_at"
                 },
-                "updatedBy": {
+                "updatedById": {
                   "column": "updated_by"
                 },
                 "url": {
@@ -351,7 +351,7 @@
                   }
                 }
               },
-              "createdBy": {
+              "createdById": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -404,6 +404,22 @@
               }
             },
             "relations": {
+              "createdBy": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "createdById"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              },
               "orderItems": {
                 "cardinality": "1:N",
                 "on": {
@@ -418,22 +434,6 @@
                   "model": "OrderItem",
                   "namespace": "public"
                 }
-              },
-              "user": {
-                "cardinality": "N:1",
-                "nullable": false,
-                "on": {
-                  "localFields": [
-                    "createdBy"
-                  ],
-                  "targetFields": [
-                    "id"
-                  ]
-                },
-                "to": {
-                  "model": "User",
-                  "namespace": "public"
-                }
               }
             },
             "storage": {
@@ -441,7 +441,7 @@
                 "createdAt": {
                   "column": "created_at"
                 },
-                "createdBy": {
+                "createdById": {
                   "column": "created_by"
                 },
                 "deletedAt": {
@@ -648,7 +648,7 @@
                   }
                 }
               },
-              "createdBy": {
+              "createdById": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -696,7 +696,7 @@
                   }
                 }
               },
-              "updatedBy": {
+              "updatedById": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -705,6 +705,22 @@
               }
             },
             "relations": {
+              "createdBy": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "createdById"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              },
               "images": {
                 "cardinality": "1:N",
                 "on": {
@@ -720,28 +736,12 @@
                   "namespace": "public"
                 }
               },
-              "updater": {
+              "updatedBy": {
                 "cardinality": "N:1",
                 "nullable": true,
                 "on": {
                   "localFields": [
-                    "updatedBy"
-                  ],
-                  "targetFields": [
-                    "id"
-                  ]
-                },
-                "to": {
-                  "model": "User",
-                  "namespace": "public"
-                }
-              },
-              "user": {
-                "cardinality": "N:1",
-                "nullable": false,
-                "on": {
-                  "localFields": [
-                    "createdBy"
+                    "updatedById"
                   ],
                   "targetFields": [
                     "id"
@@ -773,7 +773,7 @@
                 "createdAt": {
                   "column": "created_at"
                 },
-                "createdBy": {
+                "createdById": {
                   "column": "created_by"
                 },
                 "deletedAt": {
@@ -791,7 +791,7 @@
                 "updatedAt": {
                   "column": "updated_at"
                 },
-                "updatedBy": {
+                "updatedById": {
                   "column": "updated_by"
                 }
               },
@@ -858,7 +858,7 @@
                     "id"
                   ],
                   "targetFields": [
-                    "createdBy"
+                    "createdById"
                   ]
                 },
                 "to": {
@@ -873,7 +873,7 @@
                     "id"
                   ],
                   "targetFields": [
-                    "createdBy"
+                    "createdById"
                   ]
                 },
                 "to": {
@@ -888,7 +888,7 @@
                     "id"
                   ],
                   "targetFields": [
-                    "createdBy"
+                    "createdById"
                   ]
                 },
                 "to": {
@@ -903,7 +903,7 @@
                     "id"
                   ],
                   "targetFields": [
-                    "createdBy"
+                    "createdById"
                   ]
                 },
                 "to": {
@@ -918,7 +918,7 @@
                     "id"
                   ],
                   "targetFields": [
-                    "updatedBy"
+                    "updatedById"
                   ]
                 },
                 "to": {
@@ -933,7 +933,7 @@
                     "id"
                   ],
                   "targetFields": [
-                    "updatedBy"
+                    "updatedById"
                   ]
                 },
                 "to": {
@@ -948,7 +948,7 @@
                     "id"
                   ],
                   "targetFields": [
-                    "updatedBy"
+                    "updatedById"
                   ]
                 },
                 "to": {
@@ -963,7 +963,7 @@
                     "id"
                   ],
                   "targetFields": [
-                    "createdBy"
+                    "createdById"
                   ]
                 },
                 "to": {
@@ -1009,7 +1009,7 @@
                   }
                 }
               },
-              "createdBy": {
+              "createdById": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -1078,7 +1078,7 @@
                   }
                 }
               },
-              "updatedBy": {
+              "updatedById": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -1087,6 +1087,22 @@
               }
             },
             "relations": {
+              "createdBy": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "createdById"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              },
               "product": {
                 "cardinality": "N:1",
                 "nullable": false,
@@ -1103,28 +1119,12 @@
                   "namespace": "public"
                 }
               },
-              "updater": {
+              "updatedBy": {
                 "cardinality": "N:1",
                 "nullable": true,
                 "on": {
                   "localFields": [
-                    "updatedBy"
-                  ],
-                  "targetFields": [
-                    "id"
-                  ]
-                },
-                "to": {
-                  "model": "User",
-                  "namespace": "public"
-                }
-              },
-              "user": {
-                "cardinality": "N:1",
-                "nullable": false,
-                "on": {
-                  "localFields": [
-                    "createdBy"
+                    "updatedById"
                   ],
                   "targetFields": [
                     "id"
@@ -1141,7 +1141,7 @@
                 "createdAt": {
                   "column": "created_at"
                 },
-                "createdBy": {
+                "createdById": {
                   "column": "created_by"
                 },
                 "deletedAt": {
@@ -1168,7 +1168,7 @@
                 "updatedAt": {
                   "column": "updated_at"
                 },
-                "updatedBy": {
+                "updatedById": {
                   "column": "updated_by"
                 }
               },

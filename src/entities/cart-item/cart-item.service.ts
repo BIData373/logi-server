@@ -9,11 +9,11 @@ export class CartItemService {
 
   async createCartItem(
     { variantId, ...cartItem }: CreateCartItemDto,
-    createdBy: number,
+    createdById: number,
   ) {
     return await this.prisma.orm.CartItem.create({
       ...cartItem,
-      createdBy,
+      createdById,
       variantId,
       status: "created",
     });

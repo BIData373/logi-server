@@ -25,7 +25,7 @@ export class UserService {
         orderItems.include("variant", (variant) =>
           variant
             .include("product", (product) => product.include("images"))
-            .where((order) => order.createdBy.eq(userId)),
+            .where((order) => order.createdById.eq(userId)),
         ),
     ).all();
     return order;
@@ -35,7 +35,7 @@ export class UserService {
     const cart = await this.prisma.orm.CartItem.include("variant", (variant) =>
       variant.include("product", (product) => product.include("images")),
     )
-      .where((item) => item.createdBy.eq(userId))
+      .where((item) => item.createdById.eq(userId))
       .all();
     return cart;
   }

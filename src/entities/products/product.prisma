@@ -20,6 +20,6 @@ model Product {
   updatedById  Int?       @map("updated_by")
   updatedBy      User?     @relation(name:"ProductUpdater",fields: [updatedById], references: [id], map: "products_updated_by_fkey")
 
-  @@index([createdBy], name: "products_created_by_idx")
+  @@index([createdById], name: "products_created_by_idx")
   @@map("products")
 }

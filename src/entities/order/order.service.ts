@@ -5,8 +5,11 @@ import type { UpdateOrderDto } from "./dto/request/update-order.dto.js";
 @Injectable()
 export class OrderService {
   constructor(private readonly prisma: PrismaService) {}
-  async createOrder(createdBy: number) {
-    return await this.prisma.orm.Order.create({ createdBy, status: "created" });
+  async createOrder(createdById: number) {
+    return await this.prisma.orm.Order.create({
+      createdById,
+      status: "created",
+    });
   }
 
   async getOrderById(id: number) {

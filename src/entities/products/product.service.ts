@@ -17,10 +17,10 @@ export class ProductService {
 
   async createProduct(
     { imagesToAdd, ...product }: CreateProductDto,
-    createdBy: number,
+    createdById: number,
   ) {
     return await this.prisma.orm.Product.create({
-      createdBy,
+      createdById,
       ...product,
       images: (images) => images.connect(transformToIdArray(imagesToAdd)),
     });
@@ -44,7 +44,7 @@ export class ProductService {
     await this.prisma.db.transaction(async (tx) => {
       update = await tx.orm.public.Product.where({ id }).update({
         ...updates,
-        updatedBy: userId,
+        updatedById: userId,
       });
 
       if (imagesToDelete?.length)

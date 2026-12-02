@@ -13,10 +13,10 @@ model Order {
     
     orderItems OrderItem[]? 
 
-    createdByID   Int       @map("created_by")
-    createdBy      User     @relation("OrderCreator",fields: [createdByID], references: [id])
+    createdById   Int       @map("created_by")
+    createdBy      User     @relation("OrderCreator",fields: [createdById], references: [id])
 
-    @@index([createdBy], name: "order_created_By")
+    @@index([createdById], name: "order_created_By")
 
     @@map("orders")
 }
