@@ -10,6 +10,7 @@ import { PrismaService } from "../../../prisma.service.js";
 import { type ModelName } from "../types/model-name.type.js";
 import { GetContextDto } from "../dto/request/get-context.dto.js";
 import type { Relations } from "../types/relation-name.type.js";
+import type { IContext } from "../intrfaces/context.interface.js";
 type ModelAccessor = {
   first(filter: { id: number }): Promise<unknown | null>;
   include(object: string): ModelAccessor;
@@ -36,9 +37,9 @@ export class entityExistsConstraint implements ValidatorConstraintInterface {
     //Also, we'll need to handle the whole context business
     if (entity) {
       if (validationArguments?.object instanceof GetContextDto) {
-        const dto = validationArguments?.object as GetContextDto;
+        const dto = validationArguments?.object as IContext<Object>;
         const key = entityClass.charAt(0).toLowerCase() + entityClass.slice(1);
-        dto.context[key] = entity;
+        dto.context = Object.assign({}, dto.context, { [key]: entity });
       }
       return true;
     } else {
