@@ -14,10 +14,11 @@ model Variant {
   updatedAt  DateTime?  @onUpdate(now()) @map("updated_at")
   deletedAt  DateTime? @map("deleted_at")
   
-  createdBy  Int       @map("created_by")
-  user      User     @relation("VariantCreator",fields: [createdBy], references: [id])
-  updatedBy  Int?       @map("updated_by")
-  updater      User?     @relation("VariantUpdater",fields: [updatedBy], references: [id])
+  createdById  Int       @map("created_by")
+  createdBy      User     @relation("VariantCreator",fields: [createdById], references: [id])
+
+  updatedById  Int?       @map("updated_by")
+  updatedBy      User?     @relation("VariantUpdater",fields: [updatedById], references: [id])
   
   productId   Int @map("product_id")
   product   Product    @relation(fields: [productId], references: [id])
