@@ -1,0 +1,25 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+model Order {
+    id          Int       @id() @default(autoincrement())
+//make it enum in db
+    status      String 
+
+    createdAt   DateTime  @onCreate(now()) @default(now()) @map("created_at")
+    deletedAt   DateTime?   @map("deleted_at")
+    updatedAt   DateTime?  @onUpdate(now()) @map("updated_at")
+    estimatedDate   DateTime?  @map("estimated_date")
+    
+    orderItems OrderItem[]? 
+
+    createdById   Int       @map("created_by")
+    createdBy      User     @relation("order_created_by",fields: [createdById], references: [id])
+    updatedById   Int       @map("updated_by")
+    updatedBy      User     @relation("order_updated_by",fields: [updatedById], references: [id])
+
+    @@index([createdById], name: "order_created_By")
+    @@index([updatedById], name: "order_updated_by")
+
+    @@map("orders")
+}

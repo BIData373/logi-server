@@ -1,12 +1,15 @@
-import { Exclude, Expose } from "class-transformer";
+import { Exclude } from "class-transformer";
+import { ExposeProperty } from "../../../common/decorators/expose-property.decorator.js";
+import { MetaFieldsDto } from "../../../common/dto/response/meta-fields.dto.js";
 
 @Exclude()
-export class ImageDto {
-  @Expose()
+export class ImageDto extends MetaFieldsDto {
+  @ExposeProperty()
   name: string;
 
-  @Expose()
+  @ExposeProperty()
   url: string;
-  @Expose()
+
+  @ExposeProperty()
   id: number;
 }

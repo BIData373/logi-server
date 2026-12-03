@@ -1,6 +1,7 @@
 import { Allow } from "class-validator";
+import type { IContext } from "../../intrfaces/context.interface";
 
-export class GetContextDto {
+export class GetContextDto<T> implements IContext<T> {
   @Allow()
-  context: Object;
+  context: T = {} as T;
 }

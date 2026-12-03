@@ -1,6 +1,12 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { PrismaService } from "../../prisma.service.js";
 import type { CreateUserDto } from "./dto/request/create-user.dto.js";
+import type { UserWithOrdersDto } from "./dto/response/user-with-orders.dto.js";
+import type { OrderDto } from "../order/dto/response/order.dto.js";
+import type { UserWithCartDto } from "./dto/response/user-with-cart.dto.js";
+import type { CartItemDto } from "../cart-item/dto/response/cart-item.dto.js";
+import type { UserDto } from "./dto/response/user.dto.js";
+import type { UpdateUserDto } from "./dto/request/update-user.dto.js";
 
 @Injectable()
 export class UserService {
@@ -10,6 +16,33 @@ export class UserService {
       email: user.email,
       username: user.username,
       name: user.name,
+    });
+  }
+
+  async getUserOrdersById(userId: number) {
+    return await this.prisma.orm.Order.where((order) =>
+      order.createdById.eq(userId),
+    )
+      .include("orderItems", (orderItems) =>
+        orderItems.include("variant", (variant) =>
+          variant.include("product", (product) => product.include("images")),
+        ),
+      )
+      .all();
+  }
+
+  async getUserCart(userId: number) {
+    return await this.prisma.orm.CartItem.include("variant", (variant) =>
+      variant.include("product", (product) => product.include("images")),
+    )
+      .where((item) => item.createdById.eq(userId))
+      .all();
+  }
+  async upsertUser(user: CreateUserDto) {
+    return await this.prisma.orm.User.upsert({
+      create: user,
+      update: user,
+      conflictOn: { email: user.email },
     });
   }
 }

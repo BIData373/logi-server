@@ -1,0 +1,30 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+model Variant {
+  id         Int       @id(map: "variants_pkey") @default(autoincrement())
+
+  name       String
+  description String?
+  sku     String    @unique
+  
+  isPrivate Boolean @map("is_private")
+  
+  createdAt  DateTime  @onCreate(now()) @default(now()) @map("created_at")
+  updatedAt  DateTime?  @onUpdate(now()) @map("updated_at")
+  deletedAt  DateTime? @map("deleted_at")
+  
+  createdById  Int       @map("created_by")
+  createdBy      User     @relation("variant_created_by",fields: [createdById], references: [id])
+
+  updatedById  Int?       @map("updated_by")
+  updatedBy      User?     @relation("variant_updated_by",fields: [updatedById], references: [id])
+  
+  productId   Int @map("product_id")
+  product   Product    @relation(fields: [productId], references: [id])
+
+  @@index([productId], name: "variant_created_from")
+  @@index([createdById], name: "variant_created_by")
+
+  @@map("variants")
+}

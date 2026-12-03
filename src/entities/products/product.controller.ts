@@ -1,50 +1,75 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
-  Inject,
   Param,
   Patch,
   Post,
 } from "@nestjs/common";
+import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
+import { CurrentUser } from "../common/decorators/current-user.decorator.js";
+import { ApiResponse } from "../common/decorators/to-swagger-and-instace.decorator.js";
+import { GetUserDto } from "../user/dto/request/get-user.dto.js";
+import { CreateProductDto } from "./dto/request/create-product.dto.js";
+import { GetProductWithImagesAndVariantsDto } from "./dto/request/get-product-with-images-and-variants.dto.js";
+import { GetProductDto } from "./dto/request/get-product.dto.js";
+import { UpdateProductDto } from "./dto/request/update-product.dto.js";
+import { ProductWithVariantsDto } from "./dto/response/product-with-variant.dto.js";
+import { ProductDto } from "./dto/response/product.dto.js";
 import { ProductService } from "./product.service.js";
-import { CreateProductDto } from "./request/create-product.dto.js";
-import { UpdateProductDto } from "./request/update-product.dto.js";
-import { TransformPlainToInstance } from "class-transformer";
-import { ProductDto } from "./response/product.dto.js";
-import { GetProductDto } from "./request/get-product.dto.js";
-import { GetParamsDecerator } from "../common/deceretors/get-params.decerator.js";
-import type { GetUserDto } from "../user/dto/request/get-user.dto.js";
+import type { UserDto } from "../user/dto/response/user.dto.js";
 
 @Controller("products")
 export class ProductController {
   constructor(private readonly service: ProductService) {}
 
-  @Post("/:userId")
+  @Post()
+  @ApiBody({ type: CreateProductDto })
+  @ApiOperation({ operationId: "createProduct" })
+  @ApiResponse(ProductDto)
   async createProduct(
+    @CurrentUser() user: UserDto,
     @Body() product: CreateProductDto,
-    @GetParamsDecerator("userId") user: GetUserDto,
   ) {
     return await this.service.createProduct(product, user.id);
   }
 
   @Get()
-  @TransformPlainToInstance(ProductDto)
+  @ApiOperation({ operationId: "getAllProducts" })
+  @ApiResponse(ProductDto, true)
   async getAllProducts() {
     return await this.service.findAll();
   }
 
   @Get("/:id")
-  @TransformPlainToInstance(ProductDto)
-  async getProductById(@Param() product: GetProductDto) {
-    return product.context;
+  @ApiOperation({ operationId: "getProductById" })
+  @ApiParam({ name: "id", type: Number })
+  @ApiResponse(ProductWithVariantsDto)
+  async getProductById(
+    @Param() { context }: GetProductWithImagesAndVariantsDto,
+  ) {
+    return context.product;
   }
 
+  @ApiBody({ type: UpdateProductDto })
+  @ApiParam({ name: "id", type: Number })
   @Patch("/:id")
+  @ApiOperation({ operationId: "updateProduct" })
+  @ApiResponse(ProductDto)
   async updateProduct(
-    @Param() product: GetProductDto,
+    @Param() product: GetProductWithImagesAndVariantsDto,
     @Body() body: UpdateProductDto,
+    @CurrentUser() user: UserDto,
   ) {
-    return await this.service.updateProduct(product.id, body);
+    return await this.service.updateProduct(product, body, user.id);
+  }
+
+  @Delete("/:id")
+  @ApiParam({ name: "id", type: Number })
+  @ApiOperation({ operationId: "deleteProduct" })
+  @ApiResponse(ProductDto)
+  async deleteProduct(@Param() product: GetProductDto) {
+    return await this.service.deleteProduct(product.id);
   }
 }

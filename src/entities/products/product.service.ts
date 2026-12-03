@@ -1,43 +1,73 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { PrismaService } from "../../prisma.service.js";
-import type { CreateProductDto } from "./request/create-product.dto.js";
-import type { UpdateProductDto } from "./request/update-product.dto.js";
 import { transformToIdArray } from "../common/functions/transform-array.js";
+import type { UpdateProductDto } from "./dto/request/update-product.dto.js";
+import type { CreateProductDto } from "./dto/request/create-product.dto.js";
+import type { GetProductDto } from "./dto/request/get-product.dto.js";
+import type { GetProductWithImagesDto } from "./dto/request/get-product-with-images.dto.js";
+import lodash from "lodash";
 
 @Injectable()
 export class ProductService {
   constructor(private readonly prisma: PrismaService) {}
+
   async findAll() {
-    return this.prisma.orm.Product.include("images").all();
+    return await this.prisma.orm.Product.include("images").all();
   }
 
-  async createProduct(product: CreateProductDto, id: number) {
-    return await this.prisma.orm.Product.create({ id, ...product });
+  async createProduct(
+    { imagesToAdd, ...product }: CreateProductDto,
+    createdById: number,
+  ) {
+    return await this.prisma.orm.Product.create({
+      createdById,
+      ...product,
+      images: (images) => images.connect(transformToIdArray(imagesToAdd)),
+    });
   }
 
   async updateProduct(
-    id: number,
-    { imagesToDelete, imagesToAdd, ...updates }: UpdateProductDto,
+    { id, context }: GetProductWithImagesDto,
+    { images, ...updates }: UpdateProductDto,
+    userId: number,
   ) {
-    new Date();
     let update;
+    const oldImages = context.product.images?.map((image) => image.id) ?? [];
+
+    let imagesToDelete: number[] = [];
+    let imagesToAdd: number[] = [];
+    if (images) {
+      imagesToDelete = lodash.difference(oldImages, images);
+      imagesToAdd = lodash.difference(images, oldImages);
+    }
+
     await this.prisma.db.transaction(async (tx) => {
-      update = await tx.orm.public.Product.where({ id: id }).update({
+      update = await tx.orm.public.Product.where({ id }).update({
         ...updates,
-        updatedAt: new Date(),
+        updatedById: userId,
       });
 
-      if (imagesToDelete)
+      if (imagesToDelete?.length) {
         update = await tx.orm.public.Product.where({ id }).update({
           images: (images) =>
             images.disconnect(transformToIdArray(imagesToDelete)),
         });
+      }
 
-      if (imagesToAdd)
-        update = await tx.orm.public.Product.where({ id }).update({
-          images: (images) => images.connect(transformToIdArray(imagesToAdd)),
-        });
+      if (imagesToAdd.length) {
+        update = await tx.orm.public.Product.where({ id })
+          .include("images")
+          .update({
+            images: (images) => images.connect(transformToIdArray(imagesToAdd)),
+          });
+      }
     });
     return update;
+  }
+
+  async deleteProduct(id: number) {
+    return await this.prisma.orm.Product.where({ id: id }).update({
+      deletedAt: new Date(),
+    });
   }
 }
