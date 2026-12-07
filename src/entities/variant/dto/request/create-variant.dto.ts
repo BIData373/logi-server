@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { IsArray, IsBoolean, IsPositive, IsString } from "class-validator";
-import { EntityExist } from "../../../common/decorators/entity-exsist.decorator.js";
 import { TransformToBoolean } from "../../../common/decorators/transform-to-boolean.decorator.js";
+import { EntityExists } from "../../../common/decorators/entity-exists.decorator.js";
 
 export class CreateVariantDto {
   @ApiProperty()
@@ -20,4 +20,9 @@ export class CreateVariantDto {
   @TransformToBoolean()
   @IsBoolean()
   isPrivate: boolean;
+
+  @ApiProperty({ type: Number })
+  @EntityExists("Product")
+  @IsPositive()
+  productId: number;
 }

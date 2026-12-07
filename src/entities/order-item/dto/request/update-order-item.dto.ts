@@ -6,7 +6,7 @@ export class UpdateOrderItemDto {
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
-  status: string;
+  status: Status;
 
   @ApiPropertyOptional()
   @IsOptional()

@@ -1,23 +1,18 @@
 import { Exclude, Type } from "class-transformer";
 import { ExposeProperty } from "../../../common/decorators/expose-property.decorator.js";
 import { OrderItemDto } from "../../../order-item/dto/response/order-item.dto.js";
+import { MetaFieldsDto } from "../../../common/dto/response/meta-fields.dto.js";
 
 @Exclude()
-export class OrderDto {
+export class OrderDto extends MetaFieldsDto {
   @ExposeProperty()
   id: number;
-
-  @ExposeProperty()
-  createdBy: number;
 
   @ExposeProperty()
   estimatedDate: Date;
 
   @ExposeProperty()
   status: string;
-
-  @ExposeProperty()
-  createdAt: Date;
 
   @ExposeProperty()
   deletedAt: Date;

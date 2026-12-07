@@ -7,34 +7,27 @@ import type { UpdateVariantDto } from "./dto/request/update-variant.dto.js";
 export class VariantService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async createVariant(
-    variant: CreateVariantDto,
-    createdBy: number,
-    productId: number,
-  ) {
+  async createVariant(variant: CreateVariantDto, createdById: number) {
     return await this.prisma.orm.Variant.create({
-      createdBy,
+      createdById,
       ...variant,
-      productId,
     });
   }
 
-  async updateVariant(id: number, updates: UpdateVariantDto) {
-    new Date();
-    let update;
-    update = await this.prisma.orm.Variant.where({ id: id }).update({
+  async updateVariant(
+    id: number,
+    updates: UpdateVariantDto,
+    updatedById: number,
+  ) {
+    return await this.prisma.orm.Variant.where({ id: id }).update({
       ...updates,
-      updatedAt: new Date(),
+      updatedById,
     });
-    return update;
   }
 
   async deleteVariant(id: number) {
-    new Date();
-    let update;
-    update = await this.prisma.orm.Variant.where({ id: id }).update({
+    return await this.prisma.orm.Variant.where({ id: id }).update({
       deletedAt: new Date(),
     });
-    return update;
   }
 }

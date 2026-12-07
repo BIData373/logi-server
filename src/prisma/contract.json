@@ -53,7 +53,7 @@
                   }
                 }
               },
-              "createdBy": {
+              "createdById": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -110,12 +110,12 @@
               }
             },
             "relations": {
-              "user": {
+              "createdBy": {
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
                   "localFields": [
-                    "createdBy"
+                    "createdById"
                   ],
                   "targetFields": [
                     "id"
@@ -148,7 +148,7 @@
                 "createdAt": {
                   "column": "created_at"
                 },
-                "createdBy": {
+                "createdById": {
                   "column": "created_by"
                 },
                 "deletedAt": {
@@ -351,7 +351,7 @@
                   }
                 }
               },
-              "createdBy": {
+              "createdById": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -406,6 +406,13 @@
                   }
                 }
               },
+              "updatedById": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
               "url": {
                 "nullable": false,
                 "type": {
@@ -431,6 +438,22 @@
                   "namespace": "public"
                 }
               },
+              "createdBy": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "createdById"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              },
               "product": {
                 "cardinality": "N:1",
                 "nullable": true,
@@ -447,12 +470,12 @@
                   "namespace": "public"
                 }
               },
-              "user": {
+              "updatedBy": {
                 "cardinality": "N:1",
-                "nullable": false,
+                "nullable": true,
                 "on": {
                   "localFields": [
-                    "createdBy"
+                    "updatedById"
                   ],
                   "targetFields": [
                     "id"
@@ -472,7 +495,7 @@
                 "createdAt": {
                   "column": "created_at"
                 },
-                "createdBy": {
+                "createdById": {
                   "column": "created_by"
                 },
                 "deletedAt": {
@@ -492,6 +515,9 @@
                 },
                 "updatedAt": {
                   "column": "updated_at"
+                },
+                "updatedById": {
+                  "column": "updated_by"
                 },
                 "url": {
                   "column": "url"
@@ -513,7 +539,7 @@
                   }
                 }
               },
-              "createdBy": {
+              "createdById": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -563,9 +589,32 @@
                     "precision": 3
                   }
                 }
+              },
+              "updatedById": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {
+              "createdBy": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "createdById"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              },
               "orderItems": {
                 "cardinality": "1:N",
                 "on": {
@@ -581,12 +630,12 @@
                   "namespace": "public"
                 }
               },
-              "user": {
+              "updatedBy": {
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
                   "localFields": [
-                    "createdBy"
+                    "updatedById"
                   ],
                   "targetFields": [
                     "id"
@@ -603,7 +652,7 @@
                 "createdAt": {
                   "column": "created_at"
                 },
-                "createdBy": {
+                "createdById": {
                   "column": "created_by"
                 },
                 "deletedAt": {
@@ -620,6 +669,9 @@
                 },
                 "updatedAt": {
                   "column": "updated_at"
+                },
+                "updatedById": {
+                  "column": "updated_by"
                 }
               },
               "namespaceId": "public",
@@ -817,7 +869,7 @@
                   }
                 }
               },
-              "createdBy": {
+              "createdById": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -864,6 +916,13 @@
                     "precision": 3
                   }
                 }
+              },
+              "updatedById": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {
@@ -883,6 +942,22 @@
                   "namespace": "public"
                 }
               },
+              "createdBy": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "createdById"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              },
               "images": {
                 "cardinality": "1:N",
                 "on": {
@@ -898,12 +973,12 @@
                   "namespace": "public"
                 }
               },
-              "user": {
+              "updatedBy": {
                 "cardinality": "N:1",
-                "nullable": false,
+                "nullable": true,
                 "on": {
                   "localFields": [
-                    "createdBy"
+                    "updatedById"
                   ],
                   "targetFields": [
                     "id"
@@ -938,7 +1013,7 @@
                 "createdAt": {
                   "column": "created_at"
                 },
-                "createdBy": {
+                "createdById": {
                   "column": "created_by"
                 },
                 "deletedAt": {
@@ -955,6 +1030,9 @@
                 },
                 "updatedAt": {
                   "column": "updated_at"
+                },
+                "updatedById": {
+                  "column": "updated_by"
                 }
               },
               "namespaceId": "public",
@@ -1013,14 +1091,14 @@
               }
             },
             "relations": {
-              "cartItems": {
+              "cart": {
                 "cardinality": "1:N",
                 "on": {
                   "localFields": [
                     "id"
                   ],
                   "targetFields": [
-                    "createdBy"
+                    "createdById"
                   ]
                 },
                 "to": {
@@ -1035,7 +1113,7 @@
                     "id"
                   ],
                   "targetFields": [
-                    "createdBy"
+                    "createdById"
                   ]
                 },
                 "to": {
@@ -1050,7 +1128,7 @@
                     "id"
                   ],
                   "targetFields": [
-                    "createdBy"
+                    "createdById"
                   ]
                 },
                 "to": {
@@ -1065,11 +1143,86 @@
                     "id"
                   ],
                   "targetFields": [
-                    "createdBy"
+                    "createdById"
                   ]
                 },
                 "to": {
                   "model": "Product",
+                  "namespace": "public"
+                }
+              },
+              "updatedImages": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "updatedById"
+                  ]
+                },
+                "to": {
+                  "model": "Image",
+                  "namespace": "public"
+                }
+              },
+              "updatedOrders": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "updatedById"
+                  ]
+                },
+                "to": {
+                  "model": "Order",
+                  "namespace": "public"
+                }
+              },
+              "updatedProducts": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "updatedById"
+                  ]
+                },
+                "to": {
+                  "model": "Product",
+                  "namespace": "public"
+                }
+              },
+              "updatedVariants": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "updatedById"
+                  ]
+                },
+                "to": {
+                  "model": "Variant",
+                  "namespace": "public"
+                }
+              },
+              "variants": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "createdById"
+                  ]
+                },
+                "to": {
+                  "model": "Variant",
                   "namespace": "public"
                 }
               }
@@ -1111,7 +1264,7 @@
                   }
                 }
               },
-              "createdBy": {
+              "createdById": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -1179,9 +1332,32 @@
                     "precision": 3
                   }
                 }
+              },
+              "updatedById": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {
+              "createdBy": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "createdById"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              },
               "product": {
                 "cardinality": "N:1",
                 "nullable": false,
@@ -1198,12 +1374,12 @@
                   "namespace": "public"
                 }
               },
-              "user": {
+              "updatedBy": {
                 "cardinality": "N:1",
-                "nullable": false,
+                "nullable": true,
                 "on": {
                   "localFields": [
-                    "createdBy"
+                    "updatedById"
                   ],
                   "targetFields": [
                     "id"
@@ -1220,7 +1396,7 @@
                 "createdAt": {
                   "column": "created_at"
                 },
-                "createdBy": {
+                "createdById": {
                   "column": "created_by"
                 },
                 "deletedAt": {
@@ -1246,6 +1422,9 @@
                 },
                 "updatedAt": {
                   "column": "updated_at"
+                },
+                "updatedById": {
+                  "column": "updated_by"
                 }
               },
               "namespaceId": "public",
@@ -1266,10 +1445,6 @@
                 "created_at": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
-                  "default": {
-                    "expression": "now()",
-                    "kind": "function"
-                  },
                   "nullable": false,
                   "typeParams": {
                     "precision": 3
@@ -1585,6 +1760,11 @@
                     "precision": 3
                   }
                 },
+                "updated_by": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
                 "url": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -1592,26 +1772,6 @@
                 }
               },
               "foreignKeys": [
-                {
-                  "index": {
-                    "name": "images_created_by_idx_e13bb8bf"
-                  },
-                  "name": "images_created_by_fkey",
-                  "source": {
-                    "columns": [
-                      "created_by"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "images"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "users"
-                  }
-                },
                 {
                   "index": {
                     "name": "images_product_id_idx_22a2b7d2"
@@ -1651,6 +1811,46 @@
                     "namespaceId": "public",
                     "tableName": "category"
                   }
+                },
+                {
+                  "index": {
+                    "name": "images_created_by_idx_e13bb8bf"
+                  },
+                  "name": "images_created_by_fkey",
+                  "source": {
+                    "columns": [
+                      "created_by"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "images"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "images_updated_by_idx_65a72f86"
+                  },
+                  "name": "images_updated_by_fkey",
+                  "source": {
+                    "columns": [
+                      "updated_by"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "images"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
                 }
               ],
               "indexes": [
@@ -1677,6 +1877,14 @@
                   "name": "images_product_id_idx_22a2b7d2",
                   "prefix": "images_product_id_idx",
                   "unique": false
+                },
+                {
+                  "columns": [
+                    "updated_by"
+                  ],
+                  "name": "images_updated_by_idx_65a72f86",
+                  "prefix": "images_updated_by_idx",
+                  "unique": false
                 }
               ],
               "primaryKey": {
@@ -1692,10 +1900,6 @@
                 "created_at": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
-                  "default": {
-                    "expression": "now()",
-                    "kind": "function"
-                  },
                   "nullable": false,
                   "typeParams": {
                     "precision": 3
@@ -1911,6 +2115,11 @@
                   "typeParams": {
                     "precision": 3
                   }
+                },
+                "updated_by": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
                 }
               },
               "foreignKeys": [
@@ -1932,6 +2141,25 @@
                     "namespaceId": "public",
                     "tableName": "users"
                   }
+                },
+                {
+                  "index": {
+                    "name": "order_updated_by_65a72f86"
+                  },
+                  "source": {
+                    "columns": [
+                      "updated_by"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "orders"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
                 }
               ],
               "indexes": [
@@ -1941,6 +2169,14 @@
                   ],
                   "name": "order_created_By_e13bb8bf",
                   "prefix": "order_created_By",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "updated_by"
+                  ],
+                  "name": "order_updated_by_65a72f86",
+                  "prefix": "order_updated_by",
                   "unique": false
                 }
               ],
@@ -1961,10 +2197,6 @@
                 "created_at": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
-                  "default": {
-                    "expression": "now()",
-                    "kind": "function"
-                  },
                   "nullable": false,
                   "typeParams": {
                     "precision": 3
@@ -2009,6 +2241,11 @@
                   "typeParams": {
                     "precision": 3
                   }
+                },
+                "updated_by": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
                 }
               },
               "foreignKeys": [
@@ -2020,6 +2257,26 @@
                   "source": {
                     "columns": [
                       "created_by"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "products"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "products_updated_by_idx_65a72f86"
+                  },
+                  "name": "products_updated_by_fkey",
+                  "source": {
+                    "columns": [
+                      "updated_by"
                     ],
                     "namespaceId": "public",
                     "tableName": "products"
@@ -2069,6 +2326,14 @@
                   "name": "products_created_by_idx_e13bb8bf",
                   "prefix": "products_created_by_idx",
                   "unique": false
+                },
+                {
+                  "columns": [
+                    "updated_by"
+                  ],
+                  "name": "products_updated_by_idx_65a72f86",
+                  "prefix": "products_updated_by_idx",
+                  "unique": false
                 }
               ],
               "primaryKey": {
@@ -2084,10 +2349,6 @@
                 "created_at": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
-                  "default": {
-                    "expression": "now()",
-                    "kind": "function"
-                  },
                   "nullable": false,
                   "typeParams": {
                     "precision": 3
@@ -2211,12 +2472,17 @@
                   "typeParams": {
                     "precision": 3
                   }
+                },
+                "updated_by": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
                 }
               },
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "varient_created_By_e13bb8bf"
+                    "name": "variant_created_by_e13bb8bf"
                   },
                   "source": {
                     "columns": [
@@ -2235,7 +2501,26 @@
                 },
                 {
                   "index": {
-                    "name": "varient_created_from_22a2b7d2"
+                    "name": "variants_updated_by_idx_65a72f86"
+                  },
+                  "source": {
+                    "columns": [
+                      "updated_by"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "variants"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "variant_created_from_22a2b7d2"
                   },
                   "source": {
                     "columns": [
@@ -2258,16 +2543,24 @@
                   "columns": [
                     "created_by"
                   ],
-                  "name": "varient_created_By_e13bb8bf",
-                  "prefix": "varient_created_By",
+                  "name": "variant_created_by_e13bb8bf",
+                  "prefix": "variant_created_by",
                   "unique": false
                 },
                 {
                   "columns": [
                     "product_id"
                   ],
-                  "name": "varient_created_from_22a2b7d2",
-                  "prefix": "varient_created_from",
+                  "name": "variant_created_from_22a2b7d2",
+                  "prefix": "variant_created_from",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "updated_by"
+                  ],
+                  "name": "variants_updated_by_idx_65a72f86",
+                  "prefix": "variants_updated_by_idx",
                   "unique": false
                 }
               ],
@@ -2291,7 +2584,210 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "b470495aa12f2b03b778bee927519ef210eb135d28b575e56a1af19a615056a5"
+    "storageHash": "efb7886358bb40d14dd32881d1f49e0f94891cdb00f4f412ae08f3d9b9fb81bc"
+  },
+  "execution": {
+    "executionHash": "fe96dfcbe0890ab0f6edc32a3d4c0d44bc0b956164aca5a656742f91c68f418c",
+    "mutations": {
+      "defaults": [
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "cart_items",
+            "field": "created_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "cart_items",
+            "field": "updated_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "images",
+            "field": "created_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "images",
+            "field": "updated_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "order_items",
+            "field": "created_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "order_items",
+            "field": "updated_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "orders",
+            "field": "created_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "orders",
+            "field": "updated_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "products",
+            "field": "created_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "products",
+            "field": "updated_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "users",
+            "field": "created_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "users",
+            "field": "updated_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "variants",
+            "field": "created_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "variants",
+            "field": "updated_at",
+            "namespace": "public"
+          }
+        }
+      ]
+    }
   },
   "capabilities": {
     "postgres": {

@@ -37,12 +37,15 @@ async function bootstrap() {
     }),
   );
   const config = new DocumentBuilder()
-    .setTitle("logi-sawgger")
-    .setDescription("The cats API description")
+    .setTitle("Logi")
+    .setDescription("API for  logistics, and order management.")
     .setVersion("1.0")
     .build();
-  const documentFactory = () => SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup("api", app, documentFactory);
+  const swaggerEnabled = process.env.SWAGGER_ENABLED === "true";
+  if (swaggerEnabled) {
+    const documentFactory = () => SwaggerModule.createDocument(app, config);
+    SwaggerModule.setup("api", app, documentFactory);
+  }
   await app.listen(port);
   console.log(`Server running at http://localhost:${port}`);
 }

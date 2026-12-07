@@ -3,15 +3,27 @@
 
 model User {
   id        Int        @id(map: "users_pkey") @default(autoincrement())
-  createdAt DateTime   @default(now()) @map("created_at")
-  email     String     @unique(map: "users_email_key")
-  name      String
-  updatedAt DateTime?   @map("updated_at")
+
   username  String
-  images    Image[]?
-  products  Product[]?
-  orders    Order[]?
-  cartItems    CartItem[]?
+  name      String
+  email     String     @unique(map: "users_email_key")
+
+  createdAt DateTime   @onCreate(now()) @map("created_at")
+  updatedAt DateTime?  @onUpdate(now()) @map("updated_at")
+
+  images    Image[]? @relation("image_created_by")
+  updatedImages    Image[]? @relation("image_updated_by")
+
+  products Product[]? @relation("product_created_by")
+  updatedProducts Product[]? @relation("product_updated_by")
+
+  variants Variant[]? @relation("variant_created_by")
+  updatedVariants Variant[]? @relation("variant_updated_by")
+  
+  orders    Order[]?  @relation("order_created_by")
+  updatedOrders    Order[]?  @relation("order_updated_by")
+
+  cart    CartItem[]? @relation("cart_item_created_by")
 
   @@map("users")
 }

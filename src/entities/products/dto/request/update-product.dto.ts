@@ -1,6 +1,6 @@
 import { ApiPropertyOptional } from "@nestjs/swagger";
 import { IsArray, IsOptional, IsPositive, IsString } from "class-validator";
-import { EntityExist } from "../../../common/decorators/entity-exsist.decorator.js";
+import { EntityExists } from "../../../common/decorators/entity-exists.decorator.js";
 
 export class UpdateProductDto {
   @ApiPropertyOptional()
@@ -17,13 +17,6 @@ export class UpdateProductDto {
   @IsOptional()
   @IsArray()
   @IsPositive({ each: true })
-  @EntityExist("Image", { each: true })
-  imagesToDelete: number[];
-
-  @ApiPropertyOptional({ type: Number, isArray: true })
-  @IsOptional()
-  @IsArray()
-  @IsPositive({ each: true })
-  @EntityExist("Image", { each: true })
-  imagesToAdd: number[];
+  @EntityExists("Image", { each: true })
+  images: number[];
 }

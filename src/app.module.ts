@@ -4,7 +4,7 @@ import {
   type NestModule,
 } from "@nestjs/common";
 import { AppController } from "./app.controller.js";
-import { entityExistsConstraint } from "./entities/common/decorators/entity-exsist.decorator.js";
+import { entityExistsConstraint } from "./entities/common/decorators/entity-exists.decorator.js";
 import { ImageController } from "./entities/images/image.controller.js";
 import { ImageService } from "./entities/images/image.service.js";
 import { ProductController } from "./entities/products/product.controller.js";
@@ -22,11 +22,12 @@ import { OrderItemController } from "./entities/order-item/order-item.controller
 import { CartItemService } from "./entities/cart-item/cart-item.service.js";
 import { CartItemController } from "./entities/cart-item/cart-item.controller.js";
 import { AuthMiddleware } from "./entities/common/middleware/auth.middleware.js";
-import { CategoriesService } from "./entities/categories/categories.service.js";
+import { PrismaModule } from "./prisma.module.js";
 import { CategoriesController } from "./entities/categories/categories.controller.js";
+import { CategoriesService } from "./entities/categories/categories.service.js";
 
 @Module({
-  imports: [],
+  imports: [PrismaModule],
   controllers: [
     AppController,
     UserController,
@@ -39,7 +40,6 @@ import { CategoriesController } from "./entities/categories/categories.controlle
     CategoriesController,
   ],
   providers: [
-    PrismaService,
     UserService,
     ProductService,
     ImageService,
