@@ -10,7 +10,7 @@ import {
 } from "class-validator";
 import { TransformToBoolean } from "../../../common/decorators/transform-to-boolean.decorator.js";
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
-import { EntityExist } from "../../../common/decorators/entity-exsist.decorator.js";
+import { EntityExists } from "../../../common/decorators/entity-exists.decorator.js";
 
 export class UpdateCategoryDto {
   @ApiProperty()
@@ -22,7 +22,7 @@ export class UpdateCategoryDto {
   name: string;
 
   @ApiPropertyOptional({ type: Number })
-  @EntityExist("Image")
+  @EntityExists("Image")
   @IsPositive()
   imageId: number;
 }

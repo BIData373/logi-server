@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Param, Post } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
 import { CartItemDto } from "../cart-item/dto/response/cart-item.dto.js";
-import { ApiResponse } from "../common/decorators/to-swagger-and-instace.decorator.js";
+import { ApiResponse } from "../common/decorators/api-response.decorator.js";
 import { OrderDto } from "../order/dto/response/order.dto.js";
 import { CreateUserDto } from "./dto/request/create-user.dto.js";
 import type { UserWithOrdersDto } from "./dto/response/user-with-orders.dto.js";

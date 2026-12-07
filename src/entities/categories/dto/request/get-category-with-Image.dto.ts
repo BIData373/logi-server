@@ -1,11 +1,14 @@
 import { Type } from "class-transformer";
 import { IsPositive } from "class-validator";
 import { GetContextDto } from "../../../common/dto/request/get-context.dto.js";
-import { EntityExist } from "../../../common/decorators/entity-exsist.decorator.js";
+import type { CategoryWithImageDto } from "../response/category-with-image.dto.js";
+import { EntityExists } from "../../../common/decorators/entity-exists.decorator.js";
 
-export class GetCategoryWithImageDto extends GetContextDto {
+export class GetCategoryWithImageDto extends GetContextDto<{
+  category: CategoryWithImageDto;
+}> {
   @Type(() => Number)
   @IsPositive()
-  @EntityExist("Category", {}, ["image"])
+  @EntityExists("Category", {}, ["image"])
   id: number;
 }
