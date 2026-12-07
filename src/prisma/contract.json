@@ -186,7 +186,7 @@
                   }
                 }
               },
-              "createdBy": {
+              "createdById": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -241,7 +241,7 @@
                   }
                 }
               },
-              "updatedBy": {
+              "updatedById": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -250,6 +250,22 @@
               }
             },
             "relations": {
+              "createdBy": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "createdById"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              },
               "image": {
                 "cardinality": "N:1",
                 "nullable": false,
@@ -281,12 +297,12 @@
                   "namespace": "public"
                 }
               },
-              "user": {
+              "updatedBy": {
                 "cardinality": "N:1",
-                "nullable": false,
+                "nullable": true,
                 "on": {
                   "localFields": [
-                    "createdBy"
+                    "updatedById"
                   ],
                   "targetFields": [
                     "id"
@@ -303,7 +319,7 @@
                 "createdAt": {
                   "column": "created_at"
                 },
-                "createdBy": {
+                "createdById": {
                   "column": "created_by"
                 },
                 "deletedAt": {
@@ -324,7 +340,7 @@
                 "updatedAt": {
                   "column": "updated_at"
                 },
-                "updatedBy": {
+                "updatedById": {
                   "column": "updated_by"
                 }
               },
@@ -591,7 +607,7 @@
                 }
               },
               "updatedById": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
@@ -632,7 +648,7 @@
               },
               "updatedBy": {
                 "cardinality": "N:1",
-                "nullable": false,
+                "nullable": true,
                 "on": {
                   "localFields": [
                     "updatedById"
@@ -1631,6 +1647,26 @@
               "foreignKeys": [
                 {
                   "index": {
+                    "name": "category_image_id_idx_07d46388"
+                  },
+                  "name": "category_image_fkey",
+                  "source": {
+                    "columns": [
+                      "image_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "category"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "images"
+                  }
+                },
+                {
+                  "index": {
                     "name": "category_created_by_idx_e13bb8bf"
                   },
                   "name": "category_created_by_fkey",
@@ -1651,12 +1687,12 @@
                 },
                 {
                   "index": {
-                    "name": "category_image_id_idx_07d46388"
+                    "name": "category_updated_by_idx_65a72f86"
                   },
-                  "name": "category_image_fkey",
+                  "name": "category_updated_by_fkey",
                   "source": {
                     "columns": [
-                      "image_id"
+                      "updated_by"
                     ],
                     "namespaceId": "public",
                     "tableName": "category"
@@ -1666,7 +1702,7 @@
                       "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "images"
+                    "tableName": "users"
                   }
                 }
               ],
@@ -1685,6 +1721,14 @@
                   ],
                   "name": "category_image_id_idx_07d46388",
                   "prefix": "category_image_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "updated_by"
+                  ],
+                  "name": "category_updated_by_idx_65a72f86",
+                  "prefix": "category_updated_by_idx",
                   "unique": false
                 }
               ],
@@ -2119,7 +2163,7 @@
                 "updated_by": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
-                  "nullable": false
+                  "nullable": true
                 }
               },
               "foreignKeys": [
@@ -2584,7 +2628,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "efb7886358bb40d14dd32881d1f49e0f94891cdb00f4f412ae08f3d9b9fb81bc"
+    "storageHash": "8e22b2137f45061cfe9398338deeac07319ecce88428759b34aaff4b1bf17b65"
   },
   "execution": {
     "executionHash": "fe96dfcbe0890ab0f6edc32a3d4c0d44bc0b956164aca5a656742f91c68f418c",

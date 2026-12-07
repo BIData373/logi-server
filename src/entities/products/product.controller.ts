@@ -27,7 +27,7 @@ export class ProductController {
   @Post()
   @ApiBody({ type: CreateProductDto })
   @ApiOperation({ operationId: "createProduct" })
-  @ApiResponse(ProductDto)
+  @ApiResponse(ProductDto, false, 201)
   async createProduct(
     @CurrentUser() user: UserDto,
     @Body() product: CreateProductDto,

@@ -15,7 +15,7 @@ export class UserController {
   @Post()
   @ApiOperation({ operationId: "createUser" })
   @ApiBody({ type: CreateUserDto })
-  @ApiResponse(UserDto)
+  @ApiResponse(UserDto, false, 201)
   async createUser(@Body() user: CreateUserDto) {
     return await this.service.createUser(user);
   }

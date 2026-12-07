@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'efb7886358bb40d14dd32881d1f49e0f94891cdb00f4f412ae08f3d9b9fb81bc'>;
+  StorageHashBase<'8e22b2137f45061cfe9398338deeac07319ecce88428759b34aaff4b1bf17b65'>;
 export type ExecutionHash =
   ExecutionHashBase<'fe96dfcbe0890ab0f6edc32a3d4c0d44bc0b956164aca5a656742f91c68f418c'>;
 export type ProfileHash =
@@ -324,18 +324,19 @@ export namespace Models {
   };
   export type public_Category = {
     createdAt: FieldOutputTypes['public']['Category']['createdAt'];
-    createdBy: FieldOutputTypes['public']['Category']['createdBy'];
+    createdById: FieldOutputTypes['public']['Category']['createdById'];
     deletedAt: FieldOutputTypes['public']['Category']['deletedAt'];
     id: FieldOutputTypes['public']['Category']['id'];
     imageId: FieldOutputTypes['public']['Category']['imageId'];
     name: FieldOutputTypes['public']['Category']['name'];
     slug: FieldOutputTypes['public']['Category']['slug'];
     updatedAt: FieldOutputTypes['public']['Category']['updatedAt'];
-    updatedBy: FieldOutputTypes['public']['Category']['updatedBy'];
+    updatedById: FieldOutputTypes['public']['Category']['updatedById'];
+    createdBy: public_User;
     image: public_Image;
     products: public_Product[];
-    user: public_User;
-    readonly [RelationKeys]?: 'image' | 'products' | 'user';
+    updatedBy: public_User | null;
+    readonly [RelationKeys]?: 'createdBy' | 'image' | 'products' | 'updatedBy';
   };
   export type public_Image = {
     categoryId: FieldOutputTypes['public']['Image']['categoryId'];
@@ -366,7 +367,7 @@ export namespace Models {
     updatedById: FieldOutputTypes['public']['Order']['updatedById'];
     createdBy: public_User;
     orderItems: public_OrderItem[];
-    updatedBy: public_User;
+    updatedBy: public_User | null;
     readonly [RelationKeys]?: 'createdBy' | 'orderItems' | 'updatedBy';
   };
   export type public_OrderItem = {
@@ -662,8 +663,27 @@ type ContractBase = Omit<
                   readonly columns: readonly ['image_id'];
                   readonly unique: false;
                 },
+                {
+                  readonly name: 'category_updated_by_idx_65a72f86';
+                  readonly prefix: 'category_updated_by_idx';
+                  readonly columns: readonly ['updated_by'];
+                  readonly unique: false;
+                },
               ];
               foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'category';
+                    readonly columns: readonly ['image_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'images';
+                    readonly columns: readonly ['id'];
+                  };
+                  readonly name: 'category_image_fkey';
+                },
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
@@ -681,14 +701,14 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
                     readonly tableName: 'category';
-                    readonly columns: readonly ['image_id'];
+                    readonly columns: readonly ['updated_by'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'images';
+                    readonly tableName: 'users';
                     readonly columns: readonly ['id'];
                   };
-                  readonly name: 'category_image_fkey';
+                  readonly name: 'category_updated_by_fkey';
                 },
               ];
             };
@@ -1043,7 +1063,7 @@ type ContractBase = Omit<
                 readonly updated_by: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
+                  readonly nullable: true;
                   readonly many: false;
                 };
               };
@@ -1530,7 +1550,7 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly createdBy: {
+              readonly createdById: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
@@ -1566,12 +1586,21 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly updatedBy: {
+              readonly updatedById: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
             };
             readonly relations: {
+              readonly createdBy: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['createdById'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
               readonly image: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -1595,12 +1624,12 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['categoryId'];
                 };
               };
-              readonly user: {
+              readonly updatedBy: {
                 readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
                 readonly cardinality: 'N:1';
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly on: {
-                  readonly localFields: readonly ['createdBy'];
+                  readonly localFields: readonly ['updatedById'];
                   readonly targetFields: readonly ['id'];
                 };
               };
@@ -1610,14 +1639,14 @@ type ContractBase = Omit<
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly createdAt: { readonly column: 'created_at' };
-                readonly createdBy: { readonly column: 'created_by' };
+                readonly createdById: { readonly column: 'created_by' };
                 readonly deletedAt: { readonly column: 'deleted_at' };
                 readonly id: { readonly column: 'id' };
                 readonly imageId: { readonly column: 'image_id' };
                 readonly name: { readonly column: 'name' };
                 readonly slug: { readonly column: 'slug' };
                 readonly updatedAt: { readonly column: 'updated_at' };
-                readonly updatedBy: { readonly column: 'updated_by' };
+                readonly updatedById: { readonly column: 'updated_by' };
               };
             };
           };
@@ -1789,7 +1818,7 @@ type ContractBase = Omit<
                 };
               };
               readonly updatedById: {
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
             };
@@ -1817,7 +1846,7 @@ type ContractBase = Omit<
               readonly updatedBy: {
                 readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
                 readonly cardinality: 'N:1';
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly on: {
                   readonly localFields: readonly ['updatedById'];
                   readonly targetFields: readonly ['id'];

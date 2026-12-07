@@ -25,7 +25,7 @@ export class OrderController {
   @Post()
   @ApiBody({ type: CreateOrderDto })
   @ApiOperation({ operationId: "createOrder" })
-  @ApiResponse(OrderDto)
+  @ApiResponse(OrderDto, false, 201)
   async createOrder(
     @Body() order: CreateOrderDto,
     @CurrentUser() user: UserDto,

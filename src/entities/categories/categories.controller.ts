@@ -8,29 +8,28 @@ import {
   Post,
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
-import { GetParamsDecerator } from "../common/decorators/get-params.decorator.js";
-import { GetUserDto } from "../user/dto/request/get-user.dto.js";
+import { ApiResponse } from "../common/decorators/api-response.decorator.js";
+import { CurrentUser } from "../common/decorators/current-user.decorator.js";
+import type { UserDto } from "../user/dto/response/user.dto.js";
 import { CategoriesService } from "./categories.service.js";
 import { CreateCategoryDto } from "./dto/request/create-category.dto.js";
 import { GetCategoryWithImageDto } from "./dto/request/get-category-with-Image.dto.js";
+import { GetCategoryDto } from "./dto/request/get-category.dto.js";
+import { UpdateCategoryDto } from "./dto/request/update-category.dto.js";
 import { CategoryWithImageDto } from "./dto/response/category-with-image.dto.js";
 import { CategoryDto } from "./dto/response/category.dto.js";
-import { UpdateCategoryDto } from "./dto/request/update-category.dto.js";
-import { GetCategoryDto } from "./dto/request/get-category.dto.js";
-import { ApiResponse } from "../common/decorators/api-response.decorator.js";
 
 @Controller("categories")
 export class CategoriesController {
   constructor(private readonly categoryService: CategoriesService) {}
 
-  @Post("/:createdBy")
+  @Post()
   @ApiBody({ type: CreateCategoryDto })
   @ApiOperation({ operationId: "createCategory" })
-  @ApiParam({ name: "createdBy", type: Number })
-  @ApiResponse(CategoryDto)
+  @ApiResponse(CategoryDto, false, 201)
   async createCategory(
     @Body() category: CreateCategoryDto,
-    @GetParamsDecerator("createdBy") user: GetUserDto,
+    @CurrentUser() user: UserDto,
   ) {
     return await this.categoryService.createCategory(category, user.id);
   }

@@ -7,10 +7,10 @@ import type { UpdateCategoryDto } from "./dto/request/update-category.dto.js";
 export class CategoriesService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async createCategory(category: CreateCategoryDto, createdBy: number) {
+  async createCategory(category: CreateCategoryDto, createdById: number) {
     return await this.prisma.orm.Category.create({
       ...category,
-      createdBy,
+      createdById,
     });
   }
 

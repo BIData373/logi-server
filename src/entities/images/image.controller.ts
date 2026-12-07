@@ -13,7 +13,7 @@ export class ImageController {
   @Post()
   @ApiBody({ type: CreateImageDto })
   @ApiOperation({ operationId: "createImage" })
-  @ApiResponse(ImageDto)
+  @ApiResponse(ImageDto, false, 201)
   async createImage(
     @Body() image: CreateImageDto,
     @CurrentUser() user: UserDto,

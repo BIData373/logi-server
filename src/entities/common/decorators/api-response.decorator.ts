@@ -1,10 +1,14 @@
 import { applyDecorators, type Type } from "@nestjs/common";
-import { ApiOkResponse } from "@nestjs/swagger";
+import { ApiResponse as Response } from "@nestjs/swagger";
 import { TransformPlainToInstance } from "class-transformer";
 
-export function ApiResponse<T>(object: Type<T>, isArray: boolean = false) {
+export function ApiResponse<T>(
+  object: Type<T>,
+  isArray: boolean = false,
+  status: number = 200,
+) {
   return applyDecorators(
     TransformPlainToInstance(object),
-    ApiOkResponse({ type: object, isArray }),
+    Response({ type: object, isArray, status }),
   );
 }

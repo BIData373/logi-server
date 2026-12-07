@@ -1,6 +1,6 @@
 #!/usr/bin/env -S node
-import type { Contract as End } from '../../snapshots/efb7886358bb40d14dd32881d1f49e0f94891cdb00f4f412ae08f3d9b9fb81bc/contract';
-import endContract from '../../snapshots/efb7886358bb40d14dd32881d1f49e0f94891cdb00f4f412ae08f3d9b9fb81bc/contract.json' with { type: 'json' };
+import type { Contract as End } from '../../snapshots/8e22b2137f45061cfe9398338deeac07319ecce88428759b34aaff4b1bf17b65/contract';
+import endContract from '../../snapshots/8e22b2137f45061cfe9398338deeac07319ecce88428759b34aaff4b1bf17b65/contract.json' with { type: 'json' };
 import type { Contract as Start } from '../../snapshots/fee2588115b5dc8da918637d978273b435722cf54aac01743c917ab851b0f832/contract';
 import startContract from '../../snapshots/fee2588115b5dc8da918637d978273b435722cf54aac01743c917ab851b0f832/contract.json' with { type: 'json' };
 import { Migration, MigrationCLI, col, fn, primaryKey, sql } from '@prisma/orm-postgres/migration';
@@ -40,6 +40,7 @@ export default class M extends Migration<Start, End> {
         table: 'images',
         column: col('category_id', 'int4', { codecRef: { codecId: 'pg/int4@1' } }),
       }),
+      this.dropNotNull({ schema: 'public', table: 'orders', column: 'updated_by' }),
       this.addRequiredColumnToEmptyTable({
         schema: 'public',
         table: 'products',
@@ -60,6 +61,12 @@ export default class M extends Migration<Start, End> {
       }),
       this.createIndex({
         schema: 'public',
+        table: 'category',
+        index: 'category_updated_by_idx_65a72f86',
+        columns: ['updated_by'],
+      }),
+      this.createIndex({
+        schema: 'public',
         table: 'images',
         index: 'images_category_id_idx_da7213d4',
         columns: ['category_id'],
@@ -74,6 +81,15 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'category',
         foreignKey: {
+          name: 'category_image_fkey',
+          columns: ['image_id'],
+          references: { schema: 'public', table: 'images', columns: ['id'] },
+        },
+      }),
+      this.addForeignKey({
+        schema: 'public',
+        table: 'category',
+        foreignKey: {
           name: 'category_created_by_fkey',
           columns: ['created_by'],
           references: { schema: 'public', table: 'users', columns: ['id'] },
@@ -83,9 +99,9 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'category',
         foreignKey: {
-          name: 'category_image_fkey',
-          columns: ['image_id'],
-          references: { schema: 'public', table: 'images', columns: ['id'] },
+          name: 'category_updated_by_fkey',
+          columns: ['updated_by'],
+          references: { schema: 'public', table: 'users', columns: ['id'] },
         },
       }),
       this.addForeignKey({

@@ -109,6 +109,53 @@
     ]
   },
   {
+    "id": "alterNullability.dropNotNull.orders.updated_by",
+    "label": "Drop NOT NULL on \"orders\".\"updated_by\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "updated_by",
+        "table": "orders"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"updated_by\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "updated_by"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"updated_by\" on \"orders\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop NOT NULL on \"updated_by\"",
+        "sql": "ALTER TABLE \"public\".\"orders\" ALTER COLUMN \"updated_by\" DROP NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"updated_by\" is nullable",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "updated_by",
+          "YES"
+        ]
+      }
+    ]
+  },
+  {
     "id": "column.products.category_id",
     "label": "Add column category_id to products",
     "summary": "Adds column category_id to table products",
@@ -288,6 +335,54 @@
     ]
   },
   {
+    "id": "index.category.category_updated_by_idx_65a72f86",
+    "label": "Create index \"category_updated_by_idx_65a72f86\" on \"category\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "category_updated_by_idx_65a72f86",
+        "table": "category"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"category_updated_by_idx_65a72f86\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"category_updated_by_idx_65a72f86\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"category_updated_by_idx_65a72f86\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"category_updated_by_idx_65a72f86\"",
+        "sql": "CREATE INDEX \"category_updated_by_idx_65a72f86\" ON \"public\".\"category\" (\"updated_by\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"category_updated_by_idx_65a72f86\" exists on \"category\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"category_updated_by_idx_65a72f86\"",
+          "i",
+          "I",
+          "\"public\".\"category\"",
+          "btree",
+          "[\"updated_by\"]"
+        ]
+      }
+    ]
+  },
+  {
     "id": "index.images.images_category_id_idx_da7213d4",
     "label": "Create index \"images_category_id_idx_da7213d4\" on \"images\"",
     "operationClass": "additive",
@@ -384,6 +479,58 @@
     ]
   },
   {
+    "id": "foreignKey.category.category_image_fkey",
+    "label": "Add foreign key \"category_image_fkey\" on \"category\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "category_image_fkey",
+        "table": "category"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"category_image_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "category_image_fkey",
+          "public",
+          "\"public\".\"category\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"category_image_fkey\" on \"category\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"category_image_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"category\"\nADD CONSTRAINT \"category_image_fkey\"\nFOREIGN KEY (\"image_id\")\nREFERENCES \"public\".\"images\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"category_image_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "category_image_fkey",
+          "public",
+          "\"public\".\"category\"",
+          "f",
+          "[\"image_id\"]",
+          "\"public\".\"images\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
     "id": "foreignKey.category.category_created_by_fkey",
     "label": "Add foreign key \"category_created_by_fkey\" on \"category\"",
     "operationClass": "additive",
@@ -436,50 +583,50 @@
     ]
   },
   {
-    "id": "foreignKey.category.category_image_fkey",
-    "label": "Add foreign key \"category_image_fkey\" on \"category\"",
+    "id": "foreignKey.category.category_updated_by_fkey",
+    "label": "Add foreign key \"category_updated_by_fkey\" on \"category\"",
     "operationClass": "additive",
     "target": {
       "id": "postgres",
       "details": {
         "schema": "public",
         "objectType": "foreignKey",
-        "name": "category_image_fkey",
+        "name": "category_updated_by_fkey",
         "table": "category"
       }
     },
     "precheck": [
       {
-        "description": "ensure FK \"category_image_fkey\" does not exist",
+        "description": "ensure FK \"category_updated_by_fkey\" does not exist",
         "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
         "params": [
-          "category_image_fkey",
+          "category_updated_by_fkey",
           "public",
           "\"public\".\"category\""
         ],
         "expectation": {
           "expects": "absent",
-          "object": "FK \"category_image_fkey\" on \"category\""
+          "object": "FK \"category_updated_by_fkey\" on \"category\""
         }
       }
     ],
     "execute": [
       {
-        "description": "add FK \"category_image_fkey\"",
-        "sql": "ALTER TABLE \"public\".\"category\"\nADD CONSTRAINT \"category_image_fkey\"\nFOREIGN KEY (\"image_id\")\nREFERENCES \"public\".\"images\" (\"id\")"
+        "description": "add FK \"category_updated_by_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"category\"\nADD CONSTRAINT \"category_updated_by_fkey\"\nFOREIGN KEY (\"updated_by\")\nREFERENCES \"public\".\"users\" (\"id\")"
       }
     ],
     "postcheck": [
       {
-        "description": "verify FK \"category_image_fkey\" exists with the planned columns, referenced table and actions",
+        "description": "verify FK \"category_updated_by_fkey\" exists with the planned columns, referenced table and actions",
         "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
         "params": [
-          "category_image_fkey",
+          "category_updated_by_fkey",
           "public",
           "\"public\".\"category\"",
           "f",
-          "[\"image_id\"]",
-          "\"public\".\"images\"",
+          "[\"updated_by\"]",
+          "\"public\".\"users\"",
           "[\"id\"]",
           "a",
           "a"
