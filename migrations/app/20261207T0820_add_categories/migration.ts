@@ -1,8 +1,8 @@
 #!/usr/bin/env -S node
-import type { Contract as Start } from '../../snapshots/a7f2b7b91702d1b16207faadaf1a36e99e417e0c29ba83ad2b69c99a6ebdcf8d/contract';
-import startContract from '../../snapshots/a7f2b7b91702d1b16207faadaf1a36e99e417e0c29ba83ad2b69c99a6ebdcf8d/contract.json' with { type: 'json' };
-import type { Contract as End } from '../../snapshots/cba04c622d84c6408f1bb11ec097d405936b72fbef45910e3f83fea13b168d8e/contract';
-import endContract from '../../snapshots/cba04c622d84c6408f1bb11ec097d405936b72fbef45910e3f83fea13b168d8e/contract.json' with { type: 'json' };
+import type { Contract as End } from '../../snapshots/efb7886358bb40d14dd32881d1f49e0f94891cdb00f4f412ae08f3d9b9fb81bc/contract';
+import endContract from '../../snapshots/efb7886358bb40d14dd32881d1f49e0f94891cdb00f4f412ae08f3d9b9fb81bc/contract.json' with { type: 'json' };
+import type { Contract as Start } from '../../snapshots/fee2588115b5dc8da918637d978273b435722cf54aac01743c917ab851b0f832/contract';
+import startContract from '../../snapshots/fee2588115b5dc8da918637d978273b435722cf54aac01743c917ab851b0f832/contract.json' with { type: 'json' };
 import { Migration, MigrationCLI, col, fn, primaryKey, sql } from '@prisma/orm-postgres/migration';
 
 export default class M extends Migration<Start, End> {
@@ -31,9 +31,7 @@ export default class M extends Migration<Start, End> {
           col('updated_at', 'timestamptz(3)', {
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('updated_by', 'timestamptz(3)', {
-            codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
-          }),
+          col('updated_by', 'int4', { codecRef: { codecId: 'pg/int4@1' } }),
         ],
         constraints: [primaryKey(['id'], { name: 'category_pkey' })],
       }),
@@ -41,6 +39,12 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'images',
         column: col('category_id', 'int4', { codecRef: { codecId: 'pg/int4@1' } }),
+      }),
+      this.addRequiredColumnToEmptyTable({
+        schema: 'public',
+        table: 'products',
+        column: 'category_id',
+        type: 'int4',
       }),
       this.createIndex({
         schema: 'public',
@@ -58,6 +62,12 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'images',
         index: 'images_category_id_idx_da7213d4',
+        columns: ['category_id'],
+      }),
+      this.createIndex({
+        schema: 'public',
+        table: 'products',
+        index: 'products_category_id_idx_da7213d4',
         columns: ['category_id'],
       }),
       this.addForeignKey({
@@ -83,6 +93,15 @@ export default class M extends Migration<Start, End> {
         table: 'images',
         foreignKey: {
           name: 'images_category_id_fkey',
+          columns: ['category_id'],
+          references: { schema: 'public', table: 'category', columns: ['id'] },
+        },
+      }),
+      this.addForeignKey({
+        schema: 'public',
+        table: 'products',
+        foreignKey: {
+          name: 'products_category_fkey',
           columns: ['category_id'],
           references: { schema: 'public', table: 'category', columns: ['id'] },
         },
