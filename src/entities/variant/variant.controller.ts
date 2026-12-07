@@ -8,9 +8,10 @@ import {
   Post,
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
+import { ApiResponse } from "../common/decorators/api-response.decorator.js";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
-import { ApiResponse } from "../common/decorators/to-swagger-and-instace.decorator.js";
 import { GetUserDto } from "../user/dto/request/get-user.dto.js";
+import type { UserDto } from "../user/dto/response/user.dto.js";
 import { CreateVariantDto } from "./dto/request/create-variant.dto.js";
 import { GetVariantDto } from "./dto/request/get-variant.dto.js";
 import { UpdateVariantDto } from "./dto/request/update-variant.dto.js";
@@ -24,10 +25,10 @@ export class VariantController {
   @ApiBody({ type: CreateVariantDto })
   @ApiOperation({ operationId: "createVariant" })
   @ApiParam({ name: "productId", type: Number })
-  @ApiResponse(VariantDto)
+  @ApiResponse(VariantDto, false, 201)
   async createVariant(
     @Body() variant: CreateVariantDto,
-    @CurrentUser() user: GetUserDto,
+    @CurrentUser() user: UserDto,
   ) {
     return await this.variantService.createVariant(variant, user.id);
   }
@@ -41,7 +42,6 @@ export class VariantController {
   }
 
   @Patch("/:id")
-  @ApiBody({ type: UpdateVariantDto })
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "updateVariant" })
   @ApiResponse(VariantDto)

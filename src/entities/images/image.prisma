@@ -9,13 +9,15 @@ model Image {
 
   isPrimary Boolean   @map("is_primary")
   
-
   createdAt DateTime @onCreate(now()) @default(now()) @map("created_at")
   updatedAt DateTime?  @onUpdate(now()) @map("updated_at")
   deletedAt DateTime? @map("deleted_at")
   
   productId Int?       @map("product_id")
   product   Product?  @relation(fields: [productId], references: [id], map: "images_product_id_fkey")
+
+  categoryId Int?       @map("category_id")
+  category   Category?  @relation(fields: [categoryId], references: [id], map: "images_category_id_fkey")
 
   createdById Int       @map("created_by")
   createdBy     User     @relation("image_created_by",fields: [createdById], references: [id], map: "images_created_by_fkey")

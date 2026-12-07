@@ -9,7 +9,7 @@ import {
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
-import { ApiResponse } from "../common/decorators/to-swagger-and-instace.decorator.js";
+import { ApiResponse } from "../common/decorators/api-response.decorator.js";
 import { GetUserDto } from "../user/dto/request/get-user.dto.js";
 import { CreateProductDto } from "./dto/request/create-product.dto.js";
 import { GetProductWithImagesAndVariantsDto } from "./dto/request/get-product-with-images-and-variants.dto.js";
@@ -27,7 +27,7 @@ export class ProductController {
   @Post()
   @ApiBody({ type: CreateProductDto })
   @ApiOperation({ operationId: "createProduct" })
-  @ApiResponse(ProductDto)
+  @ApiResponse(ProductDto, false, 201)
   async createProduct(
     @CurrentUser() user: UserDto,
     @Body() product: CreateProductDto,

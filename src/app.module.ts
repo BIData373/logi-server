@@ -23,6 +23,8 @@ import { CartItemService } from "./entities/cart-item/cart-item.service.js";
 import { CartItemController } from "./entities/cart-item/cart-item.controller.js";
 import { AuthMiddleware } from "./entities/common/middleware/auth.middleware.js";
 import { PrismaModule } from "./prisma.module.js";
+import { CategoriesController } from "./entities/categories/categories.controller.js";
+import { CategoriesService } from "./entities/categories/categories.service.js";
 
 @Module({
   imports: [PrismaModule],
@@ -35,6 +37,7 @@ import { PrismaModule } from "./prisma.module.js";
     OrderController,
     OrderItemController,
     CartItemController,
+    CategoriesController,
   ],
   providers: [
     UserService,
@@ -45,6 +48,7 @@ import { PrismaModule } from "./prisma.module.js";
     OrderService,
     OrderItemService,
     CartItemService,
+    CategoriesService,
   ],
 })
 export class AppModule implements NestModule {

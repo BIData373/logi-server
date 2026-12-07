@@ -9,7 +9,7 @@ import {
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
-import { ApiResponse } from "../common/decorators/to-swagger-and-instace.decorator.js";
+import { ApiResponse } from "../common/decorators/api-response.decorator.js";
 import { GetUserDto } from "../user/dto/request/get-user.dto.js";
 import { CreateOrderItemDto } from "./dto/request/create-order-item.dto.js";
 import { GetOrderItemDto } from "./dto/request/get-order-item.dto.js";
@@ -34,7 +34,7 @@ export class OrderItemController {
   }
 
   @Get(":id")
-  @ApiOperation({ operationId: "getOrderItemById" })
+  @ApiOperation({ operationId: "getOrderItem" })
   @ApiParam({ name: "id", type: Number })
   @ApiResponse(OrderItemDto)
   async getOrderItemById(@Param() { context }: GetOrderItemDto) {
