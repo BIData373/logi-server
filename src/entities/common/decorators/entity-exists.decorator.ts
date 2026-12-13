@@ -20,7 +20,7 @@ type ModelAccessor = {
 export class entityExistsConstraint implements ValidatorConstraintInterface {
   constructor(private readonly prisma: PrismaService) {}
   async validate(id: number, validationArguments?: ValidationArguments) {
-    if (!Number.isInteger(id) || id < 1 || id > 2_147_483_647) {
+    if (!Number.isInteger(id) && id > 0) {
       return false;
     }
     const [entityClass, includes] = validationArguments?.constraints as [

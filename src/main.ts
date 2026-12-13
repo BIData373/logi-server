@@ -1,10 +1,10 @@
+import "reflect-metadata";
 import { ValidationPipe } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { ExpressAdapter } from "@nestjs/platform-express";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { useContainer } from "class-validator";
 import express from "express";
-import "reflect-metadata";
 import { AppModule } from "./app.module.js";
 import { isDev } from "./common/consts/env.js";
 

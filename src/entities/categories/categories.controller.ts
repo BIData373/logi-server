@@ -35,7 +35,7 @@ export class CategoriesController {
   }
 
   @Get("/:id")
-  @ApiOperation({ operationId: "getCategoryById" })
+  @ApiOperation({ operationId: "getCategory" })
   @ApiParam({ name: "id", type: Number })
   @ApiResponse(CategoryWithImageDto)
   async getCategoryById(@Param() category: GetCategoryWithImageDto) {
@@ -43,7 +43,7 @@ export class CategoriesController {
   }
 
   @Get()
-  @ApiOperation({ operationId: "getAllCategories" })
+  @ApiOperation({ operationId: "listCategories" })
   @ApiResponse(CategoryWithImageDto, true)
   async getAll() {
     return this.categoryService.getAll();
@@ -53,7 +53,6 @@ export class CategoriesController {
   @ApiBody({ type: UpdateCategoryDto })
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "updateCategory" })
-  @ApiParam({ name: "id", type: Number })
   @ApiResponse(CategoryWithImageDto)
   async updateCategory(
     @Param() category: GetCategoryDto,
