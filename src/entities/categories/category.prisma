@@ -11,14 +11,14 @@ model Category{
     updatedAt  DateTime?  @map("updated_at")
 
     
-    imageId     Int     @map("image_id")
+    imageId     Int     @map("image_id") @unique
     image      Image     @relation(fields: [imageId], references: [id], map: "category_image_fkey")
 
     createdById  Int       @map("created_by")
     createdBy      User     @relation(fields: [createdById], references: [id], map: "category_created_by_fkey")
     
     updatedById   Int?  @map("updated_by")
-    updatedBy      User?     @relation(fields: [updatedById], references: [id], map: "category_updated_by_fkey")
+    updatedBy      User?    @onUpdate(now()) @relation(fields: [updatedById], references: [id], map: "category_updated_by_fkey")
 
     products    Product[]
 

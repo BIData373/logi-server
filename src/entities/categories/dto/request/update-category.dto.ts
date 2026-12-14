@@ -1,28 +1,6 @@
-import { Transform, Type } from "class-transformer";
-import {
-  IsBoolean,
-  IsEmail,
-  IsNumber,
-  IsOptional,
-  IsPositive,
-  IsString,
-  IsUrl,
-} from "class-validator";
-import { TransformToBoolean } from "../../../common/decorators/transform-to-boolean.decorator.js";
-import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+import { ApiProperty, ApiPropertyOptional, PartialType } from "@nestjs/swagger";
+import { IsPositive, IsString } from "class-validator";
 import { EntityExists } from "../../../common/decorators/entity-exists.decorator.js";
+import { CreateCategoryDto } from "./create-category.dto.js";
 
-export class UpdateCategoryDto {
-  @ApiProperty()
-  @IsString()
-  slug: string;
-
-  @ApiProperty()
-  @IsString()
-  name: string;
-
-  @ApiPropertyOptional({ type: Number })
-  @EntityExists("Image")
-  @IsPositive()
-  imageId: number;
-}
+export class UpdateCategoryDto extends PartialType(CreateCategoryDto) {}

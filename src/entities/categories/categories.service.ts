@@ -18,10 +18,14 @@ export class CategoriesService {
     return await this.prisma.orm.Category.include("image").all();
   }
 
-  async updateCategory(id: number, updates: UpdateCategoryDto) {
+  async updateCategory(
+    id: number,
+    updates: UpdateCategoryDto,
+    updatedBy: number,
+  ) {
     return await this.prisma.orm.Category.where({ id: id }).update({
       ...updates,
-      updatedAt: new Date(),
+      updatedBy: (user) => user.connect({ id: updatedBy }),
     });
   }
   async deleteCategory(id: number) {

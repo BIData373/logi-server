@@ -21,7 +21,7 @@ model Product {
   updatedBy      User?     @relation(name:"product_updated_by",fields: [updatedById], references: [id], map: "products_updated_by_fkey")
 
   categoryId  Int @map("category_id")
-  Category      Category     @relation(fields: [categoryId], references: [id], map: "products_category_fkey")
+  category      Category     @relation(fields: [categoryId], references: [id], map: "products_category_fkey")
 
   @@index([createdById], name: "products_created_by_idx")
   @@map("products")
