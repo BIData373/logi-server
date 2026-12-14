@@ -3,12 +3,13 @@ import {
   Controller,
   Delete,
   Get,
+  HttpStatus,
   Param,
   Patch,
   Post,
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
-import { ApiResponse } from "../common/decorators/api-response.decorator.js";
+import { ApiResponseDecorator } from "../common/decorators/api-response.decorator.js";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
 import type { UserDto } from "../user/dto/response/user.dto.js";
 import { CategoriesService } from "./categories.service.js";
@@ -26,7 +27,7 @@ export class CategoriesController {
   @Post()
   @ApiBody({ type: CreateCategoryDto })
   @ApiOperation({ operationId: "createCategory" })
-  @ApiResponse(CategoryDto, false, 201)
+  @ApiResponseDecorator(CategoryDto, HttpStatus.CREATED)
   async createCategory(
     @Body() category: CreateCategoryDto,
     @CurrentUser() user: UserDto,
@@ -37,14 +38,14 @@ export class CategoriesController {
   @Get("/:id")
   @ApiOperation({ operationId: "getCategory" })
   @ApiParam({ name: "id", type: Number })
-  @ApiResponse(CategoryWithImageDto)
+  @ApiResponseDecorator(CategoryWithImageDto)
   async getCategoryById(@Param() category: GetCategoryWithImageDto) {
     return category.context;
   }
 
   @Get()
   @ApiOperation({ operationId: "listCategories" })
-  @ApiResponse(CategoryWithImageDto, true)
+  @ApiResponseDecorator([CategoryWithImageDto])
   async getAll() {
     return this.categoryService.getAll();
   }
@@ -53,7 +54,7 @@ export class CategoriesController {
   @ApiBody({ type: UpdateCategoryDto })
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "updateCategory" })
-  @ApiResponse(CategoryWithImageDto)
+  @ApiResponseDecorator(CategoryWithImageDto)
   async updateCategory(
     @Param() category: GetCategoryDto,
     @Body() newCategory: UpdateCategoryDto,
@@ -64,7 +65,7 @@ export class CategoriesController {
   @Delete("/:id")
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "deleteCategory" })
-  @ApiResponse(CategoryDto)
+  @ApiResponseDecorator(CategoryDto)
   async deleteCategory(@Param() category: GetCategoryDto) {
     return await this.categoryService.deleteCategory(category.id);
   }

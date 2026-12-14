@@ -1,7 +1,7 @@
-import { Body, Controller, Get, Param, Post } from "@nestjs/common";
+import { Body, Controller, Get, HttpStatus, Param, Post } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
 import { CartItemDto } from "../cart-item/dto/response/cart-item.dto.js";
-import { ApiResponse } from "../common/decorators/api-response.decorator.js";
+import { ApiResponseDecorator } from "../common/decorators/api-response.decorator.js";
 import { OrderDto } from "../order/dto/response/order.dto.js";
 import { CreateUserDto } from "./dto/request/create-user.dto.js";
 import type { UserWithOrdersDto } from "./dto/response/user-with-orders.dto.js";
@@ -15,7 +15,7 @@ export class UserController {
   @Post()
   @ApiOperation({ operationId: "createUser" })
   @ApiBody({ type: CreateUserDto })
-  @ApiResponse(UserDto, false, 201)
+  @ApiResponseDecorator(UserDto, HttpStatus.CREATED)
   async createUser(@Body() user: CreateUserDto) {
     return await this.service.createUser(user);
   }
@@ -23,7 +23,7 @@ export class UserController {
   @Get(":id/orders")
   @ApiOperation({ operationId: "getUserOrders" })
   @ApiParam({ name: "id", type: Number })
-  @ApiResponse(OrderDto, true)
+  @ApiResponseDecorator([OrderDto])
   async getUserOrders(@Param("id") id: number) {
     return await this.service.getUserOrdersById(id);
   }
@@ -31,7 +31,7 @@ export class UserController {
   @Get(":id/cart")
   @ApiOperation({ operationId: "getUserCart" })
   @ApiParam({ name: "id", type: Number })
-  @ApiResponse(CartItemDto, true)
+  @ApiResponseDecorator([CartItemDto])
   async getUserCart(@Param("id") id: number) {
     return await this.service.getUserCart(id);
   }

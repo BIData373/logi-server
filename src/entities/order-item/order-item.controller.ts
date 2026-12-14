@@ -9,7 +9,7 @@ import {
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
-import { ApiResponse } from "../common/decorators/api-response.decorator.js";
+import { ApiResponseDecorator } from "../common/decorators/api-response.decorator.js";
 import { GetUserDto } from "../user/dto/request/get-user.dto.js";
 import { CreateOrderItemDto } from "./dto/request/create-order-item.dto.js";
 import { GetOrderItemDto } from "./dto/request/get-order-item.dto.js";
@@ -25,7 +25,7 @@ export class OrderItemController {
   @Post()
   @ApiBody({ type: CreateOrderItemDto })
   @ApiOperation({ operationId: "createOrderItem" })
-  @ApiResponse(OrderItemDto)
+  @ApiResponseDecorator(OrderItemDto)
   async createOrderItem(
     @Body() orderItem: CreateOrderItemDto,
     @CurrentUser() user: UserDto,
@@ -36,7 +36,7 @@ export class OrderItemController {
   @Get(":id")
   @ApiOperation({ operationId: "getOrderItem" })
   @ApiParam({ name: "id", type: Number })
-  @ApiResponse(OrderItemDto)
+  @ApiResponseDecorator(OrderItemDto)
   async getOrderItemById(@Param() { context }: GetOrderItemDto) {
     return context.order;
   }
@@ -45,7 +45,7 @@ export class OrderItemController {
   @ApiBody({ type: UpdateOrderItemDto })
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "updateOrderItem" })
-  @ApiResponse(OrderItemDto)
+  @ApiResponseDecorator(OrderItemDto)
   async updateOrderItem(
     @Param() orderItem: GetOrderItemDto,
     @Body() updates: UpdateOrderItemDto,
@@ -56,7 +56,7 @@ export class OrderItemController {
   @Delete("/:id")
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "deleteOrderItem" })
-  @ApiResponse(OrderItemDto)
+  @ApiResponseDecorator(OrderItemDto)
   async deleteOrderItem(@Param() orderItem: GetOrderItemDto) {
     return await this.orderItemService.deleteOrderItem(orderItem.id);
   }

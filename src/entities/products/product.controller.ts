@@ -3,13 +3,14 @@ import {
   Controller,
   Delete,
   Get,
+  HttpStatus,
   Param,
   Patch,
   Post,
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
-import { ApiResponse } from "../common/decorators/api-response.decorator.js";
+import { ApiResponseDecorator } from "../common/decorators/api-response.decorator.js";
 import { GetUserDto } from "../user/dto/request/get-user.dto.js";
 import { CreateProductDto } from "./dto/request/create-product.dto.js";
 import { GetProductWithImagesAndVariantsDto } from "./dto/request/get-product-with-images-and-variants.dto.js";
@@ -27,7 +28,7 @@ export class ProductController {
   @Post()
   @ApiBody({ type: CreateProductDto })
   @ApiOperation({ operationId: "createProduct" })
-  @ApiResponse(ProductDto, false, 201)
+  @ApiResponseDecorator(ProductDto, HttpStatus.CREATED)
   async createProduct(
     @CurrentUser() user: UserDto,
     @Body() product: CreateProductDto,
@@ -37,7 +38,7 @@ export class ProductController {
 
   @Get()
   @ApiOperation({ operationId: "getAllProducts" })
-  @ApiResponse(ProductDto, true)
+  @ApiResponseDecorator([ProductDto])
   async getAllProducts() {
     return await this.service.findAll();
   }
@@ -45,7 +46,7 @@ export class ProductController {
   @Get("/:id")
   @ApiOperation({ operationId: "getProductById" })
   @ApiParam({ name: "id", type: Number })
-  @ApiResponse(ProductWithVariantsDto)
+  @ApiResponseDecorator(ProductWithVariantsDto)
   async getProductById(
     @Param() { context }: GetProductWithImagesAndVariantsDto,
   ) {
@@ -56,7 +57,7 @@ export class ProductController {
   @ApiParam({ name: "id", type: Number })
   @Patch("/:id")
   @ApiOperation({ operationId: "updateProduct" })
-  @ApiResponse(ProductDto)
+  @ApiResponseDecorator(ProductDto)
   async updateProduct(
     @Param() product: GetProductWithImagesAndVariantsDto,
     @Body() body: UpdateProductDto,
@@ -68,7 +69,7 @@ export class ProductController {
   @Delete("/:id")
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "deleteProduct" })
-  @ApiResponse(ProductDto)
+  @ApiResponseDecorator(ProductDto)
   async deleteProduct(@Param() product: GetProductDto) {
     return await this.service.deleteProduct(product.id);
   }

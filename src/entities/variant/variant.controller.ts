@@ -3,12 +3,13 @@ import {
   Controller,
   Delete,
   Get,
+  HttpStatus,
   Param,
   Patch,
   Post,
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
-import { ApiResponse } from "../common/decorators/api-response.decorator.js";
+import { ApiResponseDecorator } from "../common/decorators/api-response.decorator.js";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
 import { GetUserDto } from "../user/dto/request/get-user.dto.js";
 import type { UserDto } from "../user/dto/response/user.dto.js";
@@ -25,7 +26,7 @@ export class VariantController {
   @ApiBody({ type: CreateVariantDto })
   @ApiOperation({ operationId: "createVariant" })
   @ApiParam({ name: "productId", type: Number })
-  @ApiResponse(VariantDto, false, 201)
+  @ApiResponseDecorator(VariantDto, HttpStatus.CREATED)
   async createVariant(
     @Body() variant: CreateVariantDto,
     @CurrentUser() user: UserDto,
@@ -36,7 +37,7 @@ export class VariantController {
   @Get("/:id")
   @ApiOperation({ operationId: "getVariantById" })
   @ApiParam({ name: "id", type: Number })
-  @ApiResponse(VariantDto)
+  @ApiResponseDecorator(VariantDto)
   async getVariantById(@Param() { context }: GetVariantDto) {
     return context.variant;
   }
@@ -44,7 +45,8 @@ export class VariantController {
   @Patch("/:id")
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "updateVariant" })
-  @ApiResponse(VariantDto)
+  @ApiBody({ type: UpdateVariantDto })
+  @ApiResponseDecorator(VariantDto)
   async updateVariant(
     @Param() variant: GetVariantDto,
     @Body() newVariant: UpdateVariantDto,
@@ -60,7 +62,7 @@ export class VariantController {
   @Delete("/:id")
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "deleteVariant" })
-  @ApiResponse(VariantDto)
+  @ApiResponseDecorator(VariantDto)
   async deleteVariant(@Param() variant: GetVariantDto) {
     return await this.variantService.deleteVariant(variant.id);
   }
