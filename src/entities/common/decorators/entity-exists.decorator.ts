@@ -7,7 +7,7 @@ import {
   type ValidatorConstraintInterface,
 } from "class-validator";
 import { PrismaService } from "../../../prisma.service.js";
-import { type ModelName } from "../types/model-name.type.js";
+import { type ModelName } from "../types/models.type.js";
 import { GetContextDto } from "../dto/request/get-context.dto.js";
 import type { Relations } from "../types/relation-name.type.js";
 import type { IContext } from "../intrfaces/context.interface.js";
