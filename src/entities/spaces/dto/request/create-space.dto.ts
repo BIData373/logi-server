@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsPositive, IsString } from "class-validator";
+import { IsInt, IsPositive, IsString } from "class-validator";
 import { EntityExists } from "../../../common/decorators/entity-exists.decorator.js";
 
 export class CreateSpaceDto {
@@ -12,7 +12,7 @@ export class CreateSpaceDto {
   urlName: string;
 
   @ApiProperty()
-  @IsPositive()
+  @IsInt()
   @EntityExists("Image")
   image: number;
 }
