@@ -9,6 +9,7 @@
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
   "scripts": {
+    "gen:entity": "sh -c 'nest g mo entities/$1 && nest g co entities/$1 --no-spec && nest g s entities/$1 --no-spec' _",
     "build": "tsc -p tsconfig.json",
     "composer:deploy": "prisma deploy",
     "composer:dev": "prisma dev",

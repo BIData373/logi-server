@@ -1,0 +1,60 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpStatus,
+  Param,
+  Patch,
+  Post,
+} from "@nestjs/common";
+import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
+import { ApiResponseDecorator } from "../common/decorators/api-response.decorator.js";
+import { CurrentUser } from "../common/decorators/current-user.decorator.js";
+import type { UserDto } from "../user/dto/response/user.dto.js";
+import { CreateSpaceDto } from "./dto/request/create-space.dto.js";
+import { SpaceDto } from "./dto/response/space.dto.js";
+import { SpacesService } from "./spaces.service.js";
+import { UpdateSpaceDto } from "./dto/request/update-space.dto.js";
+import { GetSpaceWithRelationsDto } from "./dto/request/get-space-with-relations.dto.js";
+import type { GetSpaceDto } from "./dto/request/get-space.dto.js";
+
+@Controller("spaces")
+export class SpacesController {
+  constructor(private readonly spacesService: SpacesService) {}
+  @Post()
+  @ApiBody({ type: CreateSpaceDto })
+  @ApiOperation({ operationId: "createSpace" })
+  @ApiResponseDecorator(SpaceDto, HttpStatus.CREATED)
+  async create(@CurrentUser() user: UserDto, @Body() space: CreateSpaceDto) {
+    return await this.spacesService.create(space, user.id);
+  }
+
+  @Get()
+  @ApiOperation({ operationId: "getAllSpaces" })
+  @ApiResponseDecorator([SpaceDto])
+  async getAllProducts() {
+    return await this.spacesService.findAll();
+  }
+
+  @Patch("/:id")
+  @ApiBody({ type: UpdateSpaceDto })
+  @ApiParam({ name: "id", type: Number })
+  @ApiOperation({ operationId: "updateSpace" })
+  @ApiResponseDecorator(SpaceDto)
+  async updateProduct(
+    @Param() space: GetSpaceWithRelationsDto,
+    @Body() body: UpdateSpaceDto,
+    @CurrentUser() user: UserDto,
+  ) {
+    return await this.spacesService.update(space, body, user.id);
+  }
+
+  @Delete("/:id")
+  @ApiParam({ name: "id", type: Number })
+  @ApiOperation({ operationId: "deleteSpace" })
+  @ApiResponseDecorator(SpaceDto)
+  async deleteProduct(@Param() space: GetSpaceDto) {
+    return await this.spacesService.deleteProduct(space.id);
+  }
+}

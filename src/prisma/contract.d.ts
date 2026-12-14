@@ -23,9 +23,9 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'8284f21078707020412ad4bb9e2ff78d6316d3af81b997dced464f9779650e6c'>;
+  StorageHashBase<'b53ef5534e33cafd5505bcfbac79bba002d49e52ea418b7b844083e7fbcdea4f'>;
 export type ExecutionHash =
-  ExecutionHashBase<'fe96dfcbe0890ab0f6edc32a3d4c0d44bc0b956164aca5a656742f91c68f418c'>;
+  ExecutionHashBase<'94a22774bb547c83a674430784adb676b92b02f2c4aa57213db45f17b0c57a94'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -402,6 +402,33 @@ export namespace Models {
     variants: public_Variant[];
     readonly [RelationKeys]?: 'category' | 'createdBy' | 'images' | 'updatedBy' | 'variants';
   };
+  export type public_Space = {
+    createdAt: FieldOutputTypes['public']['Space']['createdAt'];
+    createdById: FieldOutputTypes['public']['Space']['createdById'];
+    deletedAt: FieldOutputTypes['public']['Space']['deletedAt'];
+    id: FieldOutputTypes['public']['Space']['id'];
+    imageId: FieldOutputTypes['public']['Space']['imageId'];
+    name: FieldOutputTypes['public']['Space']['name'];
+    parentSpaceId: FieldOutputTypes['public']['Space']['parentSpaceId'];
+    updatedAt: FieldOutputTypes['public']['Space']['updatedAt'];
+    updatedById: FieldOutputTypes['public']['Space']['updatedById'];
+    urlName: FieldOutputTypes['public']['Space']['urlName'];
+    childSpaces: public_Space[];
+    createdBy: public_User;
+    image: public_Image;
+    parentSpace: public_Space | null;
+    updatedBy: public_User | null;
+    users: public_User[];
+    readonly [RelationKeys]?:
+      'childSpaces' | 'createdBy' | 'image' | 'parentSpace' | 'updatedBy' | 'users';
+  };
+  export type public_SpaceUser = {
+    spaceId: FieldOutputTypes['public']['SpaceUser']['spaceId'];
+    userId: FieldOutputTypes['public']['SpaceUser']['userId'];
+    space: public_Space;
+    user: public_User;
+    readonly [RelationKeys]?: 'space' | 'user';
+  };
   export type public_User = {
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
     email: FieldOutputTypes['public']['User']['email'];
@@ -413,6 +440,7 @@ export namespace Models {
     images: public_Image[];
     orders: public_Order[];
     products: public_Product[];
+    space: public_Space[];
     updatedImages: public_Image[];
     updatedOrders: public_Order[];
     updatedProducts: public_Product[];
@@ -423,6 +451,7 @@ export namespace Models {
       | 'images'
       | 'orders'
       | 'products'
+      | 'space'
       | 'updatedImages'
       | 'updatedOrders'
       | 'updatedProducts'
@@ -456,6 +485,8 @@ export declare const models: {
     Order: Models.public_Order;
     OrderItem: Models.public_OrderItem;
     Product: Models.public_Product;
+    Space: Models.public_Space;
+    SpaceUser: Models.public_SpaceUser;
     User: Models.public_User;
     Variant: Models.public_Variant;
   };
@@ -1206,6 +1237,216 @@ type ContractBase = Omit<
                 },
               ];
             };
+            readonly space_users: {
+              columns: {
+                readonly space_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly user_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['user_id', 'space_id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'space_users_space_id_idx_5ce13788';
+                  readonly prefix: 'space_users_space_id_idx';
+                  readonly columns: readonly ['space_id'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'space_users_user_id_idx_6c952402';
+                  readonly prefix: 'space_users_user_id_idx';
+                  readonly columns: readonly ['user_id'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'space_users';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'space_users';
+                    readonly columns: readonly ['space_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'spaces';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly spaces: {
+              columns: {
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly created_by: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly deleted_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly image_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly parent_space_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly updated_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly updated_by: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly url_name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id']; readonly name: 'space_pkey' };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'spaces_created_by_idx_e13bb8bf';
+                  readonly prefix: 'spaces_created_by_idx';
+                  readonly columns: readonly ['created_by'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'spaces_image_id_idx_07d46388';
+                  readonly prefix: 'spaces_image_id_idx';
+                  readonly columns: readonly ['image_id'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'spaces_parent_space_id_idx_985fa070';
+                  readonly prefix: 'spaces_parent_space_id_idx';
+                  readonly columns: readonly ['parent_space_id'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'spaces_updated_by_idx_65a72f86';
+                  readonly prefix: 'spaces_updated_by_idx';
+                  readonly columns: readonly ['updated_by'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'spaces';
+                    readonly columns: readonly ['image_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'images';
+                    readonly columns: readonly ['id'];
+                  };
+                  readonly name: 'group_image_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'spaces';
+                    readonly columns: readonly ['created_by'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                  readonly name: 'space_created_by_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'spaces';
+                    readonly columns: readonly ['updated_by'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                  readonly name: 'space_updated_by_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'spaces';
+                    readonly columns: readonly ['parent_space_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'spaces';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly users: {
               columns: {
                 readonly created_at: {
@@ -1416,6 +1657,11 @@ type ContractBase = Omit<
     };
     readonly orders: { readonly namespace: 'public' & NamespaceId; readonly model: 'Order' };
     readonly products: { readonly namespace: 'public' & NamespaceId; readonly model: 'Product' };
+    readonly space_users: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'SpaceUser';
+    };
+    readonly spaces: { readonly namespace: 'public' & NamespaceId; readonly model: 'Space' };
     readonly users: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
     readonly variants: { readonly namespace: 'public' & NamespaceId; readonly model: 'Variant' };
   };
@@ -2063,6 +2309,191 @@ type ContractBase = Omit<
               };
             };
           };
+          readonly Space: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly createdById: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly deletedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly imageId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly parentSpaceId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly updatedById: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly urlName: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly childSpaces: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Space';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['parentSpaceId'];
+                };
+              };
+              readonly createdBy: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['createdById'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly image: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Image';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['imageId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly parentSpace: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Space';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['parentSpaceId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly updatedBy: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['updatedById'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly users: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:M';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['space_id'];
+                };
+                readonly through: {
+                  readonly table: 'space_users';
+                  readonly namespaceId: 'public';
+                  readonly parentColumns: readonly ['space_id'];
+                  readonly childColumns: readonly ['user_id'];
+                  readonly targetColumns: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'spaces';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly createdById: { readonly column: 'created_by' };
+                readonly deletedAt: { readonly column: 'deleted_at' };
+                readonly id: { readonly column: 'id' };
+                readonly imageId: { readonly column: 'image_id' };
+                readonly name: { readonly column: 'name' };
+                readonly parentSpaceId: { readonly column: 'parent_space_id' };
+                readonly updatedAt: { readonly column: 'updated_at' };
+                readonly updatedById: { readonly column: 'updated_by' };
+                readonly urlName: { readonly column: 'url_name' };
+              };
+            };
+          };
+          readonly SpaceUser: {
+            readonly fields: {
+              readonly spaceId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+            };
+            readonly relations: {
+              readonly space: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Space';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['spaceId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly user: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'space_users';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly spaceId: { readonly column: 'space_id' };
+                readonly userId: { readonly column: 'user_id' };
+              };
+            };
+          };
           readonly User: {
             readonly fields: {
               readonly createdAt: {
@@ -2141,6 +2572,24 @@ type ContractBase = Omit<
                 readonly on: {
                   readonly localFields: readonly ['id'];
                   readonly targetFields: readonly ['createdById'];
+                };
+              };
+              readonly space: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Space';
+                };
+                readonly cardinality: 'N:M';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['user_id'];
+                };
+                readonly through: {
+                  readonly table: 'space_users';
+                  readonly namespaceId: 'public';
+                  readonly parentColumns: readonly ['user_id'];
+                  readonly childColumns: readonly ['space_id'];
+                  readonly targetColumns: readonly ['id'];
                 };
               };
               readonly updatedImages: {
@@ -2474,6 +2923,30 @@ type ContractBase = Omit<
           };
           readonly ref: {
             readonly entry: 'products';
+            readonly field: 'updated_at';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'spaces';
+            readonly field: 'created_at';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'spaces';
             readonly field: 'updated_at';
             readonly namespace: 'public';
           };
