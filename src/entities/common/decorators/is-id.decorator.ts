@@ -9,6 +9,6 @@ export function IsId(validationOptions?: ValidationOptions) {
     ApiProperty({
       type: "integer",
     }),
-    IsPositive(),
+    IsPositive(validationOptions),
   );
 }

@@ -59,7 +59,7 @@ export class SpacesService {
     return update;
   }
 
-  async deleteProduct(id: number) {
+  async delete(id: number) {
     return await this.prisma.orm.Space.where({ id: id }).update({
       deletedAt: new Date(),
     });
