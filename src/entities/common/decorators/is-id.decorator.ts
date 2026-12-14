@@ -8,11 +8,7 @@ export function IsId() {
   return applyDecorators(
     ApiProperty({
       type: "integer",
-      minimum: 1,
-      maximum: 2147483647,
     }),
     IsPositive(),
-    Min(1),
-    Max(2147483647),
   );
 }

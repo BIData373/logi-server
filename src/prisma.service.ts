@@ -17,11 +17,4 @@ export class PrismaService {
         : model;
     },
   });
-
-  readonly sql = db.sql.public;
-  // GetOrm<T extends softDeleteModels>(modelName:T ) {
-  //   db.orm.public.CartItem.where({ deletedAt: null });
-  //   const model= db.orm.public[modelName]as {where:(filter{deletedAt:null})}=> ReturnType<PublicOrm[T]["where"]
-  //   return model.where({ deletedAt: null } as never);
-  // }
 }
