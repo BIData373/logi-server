@@ -17,7 +17,7 @@ import { SpaceDto } from "./dto/response/space.dto.js";
 import { SpacesService } from "./spaces.service.js";
 import { UpdateSpaceDto } from "./dto/request/update-space.dto.js";
 import { GetSpaceWithRelationsDto } from "./dto/request/get-space-with-relations.dto.js";
-import type { GetSpaceDto } from "./dto/request/get-space.dto.js";
+import { GetSpaceDto } from "./dto/request/get-space.dto.js";
 
 @Controller("spaces")
 export class SpacesController {
@@ -31,9 +31,9 @@ export class SpacesController {
   }
 
   @Get()
-  @ApiOperation({ operationId: "getAllSpaces" })
+  @ApiOperation({ operationId: "listSpaces" })
   @ApiResponseDecorator([SpaceDto])
-  async getAllProducts() {
+  async getAll() {
     return await this.spacesService.findAll();
   }
 
@@ -42,7 +42,7 @@ export class SpacesController {
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "updateSpace" })
   @ApiResponseDecorator(SpaceDto)
-  async updateProduct(
+  async update(
     @Param() space: GetSpaceWithRelationsDto,
     @Body() body: UpdateSpaceDto,
     @CurrentUser() user: UserDto,
@@ -54,7 +54,7 @@ export class SpacesController {
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "deleteSpace" })
   @ApiResponseDecorator(SpaceDto)
-  async deleteProduct(@Param() space: GetSpaceDto) {
-    return await this.spacesService.deleteProduct(space.id);
+  async delete(@Param() space: GetSpaceDto) {
+    return await this.spacesService.delete(space.id);
   }
 }

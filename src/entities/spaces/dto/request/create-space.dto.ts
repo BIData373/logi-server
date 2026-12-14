@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsArray, IsPositive, IsString } from "class-validator";
+import { IsPositive, IsString } from "class-validator";
 import { EntityExists } from "../../../common/decorators/entity-exists.decorator.js";
 
 export class CreateSpaceDto {
