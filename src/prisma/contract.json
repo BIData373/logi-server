@@ -350,13 +350,6 @@
           },
           "Image": {
             "fields": {
-              "categoryId": {
-                "nullable": true,
-                "type": {
-                  "codecId": "pg/int4@1",
-                  "kind": "scalar"
-                }
-              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -439,14 +432,14 @@
             },
             "relations": {
               "category": {
-                "cardinality": "N:1",
+                "cardinality": "1:1",
                 "nullable": true,
                 "on": {
                   "localFields": [
-                    "categoryId"
+                    "id"
                   ],
                   "targetFields": [
-                    "id"
+                    "imageId"
                   ]
                 },
                 "to": {
@@ -505,9 +498,6 @@
             },
             "storage": {
               "fields": {
-                "categoryId": {
-                  "column": "category_id"
-                },
                 "createdAt": {
                   "column": "created_at"
                 },
@@ -942,7 +932,7 @@
               }
             },
             "relations": {
-              "Category": {
+              "category": {
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
@@ -1647,7 +1637,9 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "category_image_id_idx_07d46388"
+                    "unique": [
+                      "image_id"
+                    ]
                   },
                   "name": "category_image_fkey",
                   "source": {
@@ -1717,14 +1709,6 @@
                 },
                 {
                   "columns": [
-                    "image_id"
-                  ],
-                  "name": "category_image_id_idx_07d46388",
-                  "prefix": "category_image_id_idx",
-                  "unique": false
-                },
-                {
-                  "columns": [
                     "updated_by"
                   ],
                   "name": "category_updated_by_idx_65a72f86",
@@ -1738,15 +1722,16 @@
                 ],
                 "name": "category_pkey"
               },
-              "uniques": []
+              "uniques": [
+                {
+                  "columns": [
+                    "image_id"
+                  ]
+                }
+              ]
             },
             "images": {
               "columns": {
-                "category_id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "nullable": true
-                },
                 "created_at": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -1838,26 +1823,6 @@
                 },
                 {
                   "index": {
-                    "name": "images_category_id_idx_da7213d4"
-                  },
-                  "name": "images_category_id_fkey",
-                  "source": {
-                    "columns": [
-                      "category_id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "images"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "category"
-                  }
-                },
-                {
-                  "index": {
                     "name": "images_created_by_idx_e13bb8bf"
                   },
                   "name": "images_created_by_fkey",
@@ -1898,14 +1863,6 @@
                 }
               ],
               "indexes": [
-                {
-                  "columns": [
-                    "category_id"
-                  ],
-                  "name": "images_category_id_idx_da7213d4",
-                  "prefix": "images_category_id_idx",
-                  "unique": false
-                },
                 {
                   "columns": [
                     "created_by"
@@ -2628,7 +2585,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "8e22b2137f45061cfe9398338deeac07319ecce88428759b34aaff4b1bf17b65"
+    "storageHash": "8284f21078707020412ad4bb9e2ff78d6316d3af81b997dced464f9779650e6c"
   },
   "execution": {
     "executionHash": "fe96dfcbe0890ab0f6edc32a3d4c0d44bc0b956164aca5a656742f91c68f418c",
