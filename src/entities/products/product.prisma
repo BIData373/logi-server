@@ -23,6 +23,5 @@ model Product {
   categoryId  Int @map("category_id")
   category      Category     @relation(fields: [categoryId], references: [id], map: "products_category_fkey")
 
-  @@index([createdById], name: "products_created_by_idx")
   @@map("products")
 }
