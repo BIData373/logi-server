@@ -71,10 +71,7 @@ export class CategoriesController {
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "deleteCategory" })
   @ApiResponseDecorator(CategoryDto)
-  async deleteCategory(
-    @Param() category: GetCategoryDto,
-    @CurrentUser() user: UserDto,
-  ) {
+  async deleteCategory(@Param() category: GetCategoryDto) {
     return await this.categoryService.deleteCategory(category.id);
   }
 }
