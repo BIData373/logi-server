@@ -37,6 +37,14 @@ export class SpacesController {
     return await this.spacesService.findAll();
   }
 
+  @Get(":id")
+  @ApiParam({ name: "id", type: Number })
+  @ApiOperation({ operationId: "GetSpace" })
+  @ApiResponseDecorator(SpaceDto)
+  async getSpace(@Param() space: GetSpaceWithRelationsDto) {
+    return await space.context.space;
+  }
+
   @Patch("/:id")
   @ApiBody({ type: UpdateSpaceDto })
   @ApiParam({ name: "id", type: Number })
