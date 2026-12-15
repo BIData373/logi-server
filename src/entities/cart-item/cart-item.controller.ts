@@ -60,4 +60,11 @@ export class CartItemController {
   async deleteCartItem(@Param() cartItem: GetCartItemDto) {
     return await this.cartItemService.deleteCartItem(cartItem.id);
   }
+
+  @Get("mine")
+  @ApiOperation({ operationId: "getUserCart" })
+  @ApiResponseDecorator([CartItemDto])
+  async getUserCart(@CurrentUser() user: UserDto) {
+    return await this.cartItemService.getUserCart(user.id);
+  }
 }

@@ -23,6 +23,8 @@ model Image {
 
   updatedById Int?       @map("updated_by")
   updatedBy     User?     @relation("image_updated_by",fields: [updatedById], references: [id], map: "images_updated_by_fkey")
+
+  spaces Space[] @relation("group_image")
   
   @@map("images")
 }

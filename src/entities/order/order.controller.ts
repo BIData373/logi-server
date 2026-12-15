@@ -21,6 +21,14 @@ import { OrderService } from "./order.service.js";
 @Controller("orders")
 export class OrderController {
   constructor(private readonly orderService: OrderService) {}
+
+  @Get("mine")
+  @ApiOperation({ operationId: "getUserOrders" })
+  @ApiResponseDecorator([OrderDto])
+  async getUserOrders(@CurrentUser() user: UserDto) {
+    return await this.orderService.getUserOrdersById(user.id);
+  }
+
   @Post()
   @ApiBody({ type: CreateOrderDto })
   @ApiOperation({ operationId: "createOrder" })

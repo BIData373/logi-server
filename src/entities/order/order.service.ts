@@ -29,4 +29,16 @@ export class OrderService {
       deletedAt: new Date(),
     });
   }
+
+  async getUserOrdersById(userId: number) {
+    return await this.prisma.orm.Order.where((order) =>
+      order.createdById.eq(userId),
+    )
+      .include("orderItems", (orderItems) =>
+        orderItems.include("variant", (variant) =>
+          variant.include("product", (product) => product.include("images")),
+        ),
+      )
+      .all();
+  }
 }
