@@ -25,7 +25,6 @@ export class SpacesService {
   async findAll() {
     return await this.prisma.orm.Space.include("image")
       .include("users")
-      .include("parentSpace")
       .include("childSpaces")
       .all();
   }
