@@ -1,0 +1,244 @@
+[
+  {
+    "id": "dropConstraint.images.images_category_id_fkey",
+    "label": "Drop constraint \"images_category_id_fkey\" on \"images\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "images_category_id_fkey",
+        "table": "images"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"images_category_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "images_category_id_fkey",
+          "public",
+          "\"public\".\"images\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"images_category_id_fkey\" on \"images\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop constraint \"images_category_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"images\" DROP CONSTRAINT \"images_category_id_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"images_category_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "images_category_id_fkey",
+          "public",
+          "\"public\".\"images\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"images_category_id_fkey\" on \"images\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropIndex.category.category_image_id_idx_07d46388",
+    "label": "Drop index \"category_image_id_idx_07d46388\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "category_image_id_idx_07d46388",
+        "table": "category"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"category_image_id_idx_07d46388\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"category_image_id_idx_07d46388\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"category_image_id_idx_07d46388\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop index \"category_image_id_idx_07d46388\"",
+        "sql": "DROP INDEX \"public\".\"category_image_id_idx_07d46388\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"category_image_id_idx_07d46388\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"category_image_id_idx_07d46388\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"category_image_id_idx_07d46388\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropIndex.images.images_category_id_idx_da7213d4",
+    "label": "Drop index \"images_category_id_idx_da7213d4\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "images_category_id_idx_da7213d4",
+        "table": "images"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"images_category_id_idx_da7213d4\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"images_category_id_idx_da7213d4\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"images_category_id_idx_da7213d4\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop index \"images_category_id_idx_da7213d4\"",
+        "sql": "DROP INDEX \"public\".\"images_category_id_idx_da7213d4\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"images_category_id_idx_da7213d4\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"images_category_id_idx_da7213d4\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"images_category_id_idx_da7213d4\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.images.category_id",
+    "label": "Drop column \"category_id\" from \"images\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "category_id",
+        "table": "images"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"category_id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "images",
+          "category_id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"category_id\" on \"images\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"category_id\"",
+        "sql": "ALTER TABLE \"public\".\"images\" DROP COLUMN \"category_id\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"category_id\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "images",
+          "category_id"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"category_id\" on \"images\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.category.category_image_id_key",
+    "label": "Add unique constraint on \"category\" (image_id)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "category_image_id_key",
+        "table": "category"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"category_image_id_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "category_image_id_key",
+          "public",
+          "\"public\".\"category\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"category_image_id_key\" on \"category\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"category_image_id_key\"",
+        "sql": "ALTER TABLE \"public\".\"category\" ADD CONSTRAINT \"category_image_id_key\" UNIQUE (\"image_id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"category_image_id_key\" exists on (image_id)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "category_image_id_key",
+          "public",
+          "\"public\".\"category\"",
+          "u",
+          "[\"image_id\"]"
+        ]
+      }
+    ]
+  }
+]

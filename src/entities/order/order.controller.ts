@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  HttpStatus,
   Param,
   Patch,
   Post,
@@ -10,7 +11,7 @@ import {
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
 import { OrderService } from "./order.service.js";
 import { CreateOrderDto } from "./dto/request/create-order.dto.js";
-import { ApiResponse } from "../common/decorators/to-swagger-and-instace.decorator.js";
+import { ApiResponseDecorator } from "../common/decorators/api-response.decorator.js";
 import { OrderDto } from "./dto/response/order.dto.js";
 import { GetUserDto } from "../user/dto/request/get-user.dto.js";
 import { GetParamsDecerator } from "../common/decorators/get-params.decorator.js";
@@ -25,7 +26,7 @@ export class OrderController {
   @Post()
   @ApiBody({ type: CreateOrderDto })
   @ApiOperation({ operationId: "createOrder" })
-  @ApiResponse(OrderDto)
+  @ApiResponseDecorator(OrderDto, HttpStatus.CREATED)
   async createOrder(
     @Body() order: CreateOrderDto,
     @CurrentUser() user: UserDto,
@@ -36,7 +37,7 @@ export class OrderController {
   @Get(":id")
   @ApiOperation({ operationId: "getOrderById" })
   @ApiParam({ name: "id", type: Number })
-  @ApiResponse(OrderDto)
+  @ApiResponseDecorator(OrderDto)
   async getOrderById(@Param("id") id: number) {
     return await this.orderService.getOrderById(id);
   }
@@ -45,7 +46,7 @@ export class OrderController {
   @ApiBody({ type: UpdateOrderDto })
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "updateOrder" })
-  @ApiResponse(OrderDto)
+  @ApiResponseDecorator(OrderDto)
   async updateOrder(
     @Param() order: GetOrderDto,
     @Body() updatedOrder: UpdateOrderDto,
@@ -57,7 +58,7 @@ export class OrderController {
   @Delete("/:id")
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "deleteOrder" })
-  @ApiResponse(OrderDto)
+  @ApiResponseDecorator(OrderDto)
   async deleteOrder(@Param() order: GetOrderDto) {
     return await this.orderService.deleteOrder(order.id);
   }

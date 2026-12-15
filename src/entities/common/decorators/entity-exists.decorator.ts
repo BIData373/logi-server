@@ -7,7 +7,7 @@ import {
   type ValidatorConstraintInterface,
 } from "class-validator";
 import { PrismaService } from "../../../prisma.service.js";
-import { type ModelName } from "../types/model-name.type.js";
+import { type ModelName } from "../types/models.type.js";
 import { GetContextDto } from "../dto/request/get-context.dto.js";
 import type { Relations } from "../types/relation-name.type.js";
 import type { IContext } from "../intrfaces/context.interface.js";
@@ -20,7 +20,9 @@ type ModelAccessor = {
 export class entityExistsConstraint implements ValidatorConstraintInterface {
   constructor(private readonly prisma: PrismaService) {}
   async validate(id: number, validationArguments?: ValidationArguments) {
-    if (typeof id != "number") return false;
+    if (!Number.isInteger(id) && id > 0) {
+      return false;
+    }
     const [entityClass, includes] = validationArguments?.constraints as [
       ModelName,
       ModelName[],

@@ -6,6 +6,7 @@ import "temporal-polyfill/global";
 import type { Contract } from "./contract.d.ts";
 import contractJson from "./contract.json" with { type: "json" };
 import service from "../service.js";
+import { collections } from "./soft-delete-collection.js";
 
 if (!process.env.DATABASE_URL) {
   try {
@@ -23,8 +24,8 @@ function loadComposerDatabase() {
   }
 }
 
-export const db =
-  loadComposerDatabase() ??
-  (process.env.DATABASE_URL
-    ? postgres({ contract, url: process.env.DATABASE_URL })
-    : postgres({ contract }));
+export const db = postgres({
+  contract,
+  collections,
+  ...(process.env.DATABASE_URL ? { url: process.env.DATABASE_URL } : {}),
+});
