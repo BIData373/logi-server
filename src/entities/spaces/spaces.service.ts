@@ -9,22 +9,30 @@ import { transformToIdArray } from "../common/functions/transform-array.js";
 @Injectable()
 export class SpacesService {
   constructor(private readonly prisma: PrismaService) {}
-  async create({ image, ...space }: CreateSpaceDto, createdById: number) {
+  async create(
+    { parentSpace: parentSpaceId, image, ...space }: CreateSpaceDto,
+    createdById: number,
+  ) {
     return await this.prisma.orm.Space.create({
       createdById,
       ...space,
       imageId: image,
       users: (users) => users.connect({ id: createdById }),
+      parentSpace: (parentSpace) => parentSpace.connect({ id: parentSpaceId }),
     });
   }
 
   async findAll() {
-    return await this.prisma.orm.Space.include("image").include("users").all();
+    return await this.prisma.orm.Space.include("image")
+      .include("users")
+      .include("parentSpace")
+      .include("childSpaces")
+      .all();
   }
 
   async update(
     { id, context }: GetSpaceWithRelationsDto,
-    { users, image: imageId, ...updates }: UpdateSpaceDto,
+    { users, image: imageId, parentSpace, ...updates }: UpdateSpaceDto,
     userId: number,
   ) {
     let update;

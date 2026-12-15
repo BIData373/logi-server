@@ -22,4 +22,16 @@ export class SpaceDto extends MetaFieldsDto {
   @ExposeProperty({ type: UserDto, isArray: true })
   @Type(() => UserDto)
   users: UserDto[];
+
+  @ExposeProperty({ type: () => SpaceDto, nullable: true, required: false })
+  @Type(() => SpaceDto)
+  parentSpace?: SpaceDto | null;
+
+  @ExposeProperty({
+    type: () => SpaceDto,
+    isArray: true,
+    required: false,
+  })
+  @Type(() => SpaceDto)
+  childSpaces: SpaceDto[];
 }
