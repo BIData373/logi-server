@@ -19,8 +19,5 @@ model Order {
     updatedById   Int?       @map("updated_by")
     updatedBy      User?     @relation("order_updated_by",fields: [updatedById], references: [id])
 
-    @@index([createdById], name: "order_created_By")
-    @@index([updatedById], name: "order_updated_by")
-
     @@map("orders")
 }
