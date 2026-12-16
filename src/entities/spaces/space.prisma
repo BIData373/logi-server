@@ -28,6 +28,8 @@ model Space {
 
   childSpaces    Space[] @relation("SpaceHierarchy") 
 
+  inventory Inventory?
+
   @@map("spaces")
 }
 model SpaceUser

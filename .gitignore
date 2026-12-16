@@ -6,6 +6,7 @@ dist/
 vscode/
 # Generated Swagger files
 /openapi.json
+plop/
 
 # Schemathesis test output
 /.schemathesis/

@@ -16,6 +16,14 @@
       "model": "Image",
       "namespace": "public"
     },
+    "inventories": {
+      "model": "Inventory",
+      "namespace": "public"
+    },
+    "inventory_variants": {
+      "model": "InventoryVariants",
+      "namespace": "public"
+    },
     "order_items": {
       "model": "OrderItem",
       "namespace": "public"
@@ -554,6 +562,247 @@
               },
               "namespaceId": "public",
               "table": "images"
+            }
+          },
+          "Inventory": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "createdById": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "deletedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "spaceId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "updatedById": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "createdBy": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "createdById"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              },
+              "space": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "spaceId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Space",
+                  "namespace": "public"
+                }
+              },
+              "updatedBy": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "updatedById"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              },
+              "variants": {
+                "cardinality": "N:M",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "inventory_id"
+                  ]
+                },
+                "through": {
+                  "childColumns": [
+                    "variant_id"
+                  ],
+                  "namespaceId": "public",
+                  "parentColumns": [
+                    "inventory_id"
+                  ],
+                  "table": "inventory_variants",
+                  "targetColumns": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Variant",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "createdById": {
+                  "column": "created_by"
+                },
+                "deletedAt": {
+                  "column": "deleted_at"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "name": {
+                  "column": "name"
+                },
+                "spaceId": {
+                  "column": "space_id"
+                },
+                "updatedAt": {
+                  "column": "updated_at"
+                },
+                "updatedById": {
+                  "column": "updated_by"
+                }
+              },
+              "namespaceId": "public",
+              "table": "inventories"
+            }
+          },
+          "InventoryVariants": {
+            "fields": {
+              "inventoryId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "variantId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "inventory": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "inventoryId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Inventory",
+                  "namespace": "public"
+                }
+              },
+              "variant": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "variantId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Variant",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "inventoryId": {
+                  "column": "inventory_id"
+                },
+                "variantId": {
+                  "column": "variant_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "inventory_variants"
             }
           },
           "Order": {
@@ -1224,6 +1473,22 @@
                   "namespace": "public"
                 }
               },
+              "inventory": {
+                "cardinality": "1:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "spaceId"
+                  ]
+                },
+                "to": {
+                  "model": "Inventory",
+                  "namespace": "public"
+                }
+              },
               "orders": {
                 "cardinality": "1:N",
                 "on": {
@@ -1745,6 +2010,34 @@
                 },
                 "to": {
                   "model": "User",
+                  "namespace": "public"
+                }
+              },
+              "inventories": {
+                "cardinality": "N:M",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "variant_id"
+                  ]
+                },
+                "through": {
+                  "childColumns": [
+                    "inventory_id"
+                  ],
+                  "namespaceId": "public",
+                  "parentColumns": [
+                    "variant_id"
+                  ],
+                  "table": "inventory_variants",
+                  "targetColumns": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Inventory",
                   "namespace": "public"
                 }
               },
@@ -2277,6 +2570,236 @@
                   "id"
                 ],
                 "name": "images_pkey"
+              },
+              "uniques": []
+            },
+            "inventories": {
+              "columns": {
+                "created_at": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "created_by": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "deleted_at": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "space_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "updated_at": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "updated_by": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "inventories_created_by_idx_e13bb8bf"
+                  },
+                  "name": "inventories_created_by_fkey",
+                  "source": {
+                    "columns": [
+                      "created_by"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "inventories"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "inventories_updated_by_idx_65a72f86"
+                  },
+                  "name": "inventories_updated_by_fkey",
+                  "source": {
+                    "columns": [
+                      "updated_by"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "inventories"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                },
+                {
+                  "index": {
+                    "unique": [
+                      "space_id"
+                    ]
+                  },
+                  "source": {
+                    "columns": [
+                      "space_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "inventories"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "spaces"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "created_by"
+                  ],
+                  "name": "inventories_created_by_idx_e13bb8bf",
+                  "prefix": "inventories_created_by_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "updated_by"
+                  ],
+                  "name": "inventories_updated_by_idx_65a72f86",
+                  "prefix": "inventories_updated_by_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ],
+                "name": "inventories_pkey"
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "space_id"
+                  ]
+                }
+              ]
+            },
+            "inventory_variants": {
+              "columns": {
+                "inventory_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "variant_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "inventory_variants_variant_id_idx_4a7fac73"
+                  },
+                  "source": {
+                    "columns": [
+                      "variant_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "inventory_variants"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "variants"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "inventory_variants_inventory_id_idx_d5937af2"
+                  },
+                  "source": {
+                    "columns": [
+                      "inventory_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "inventory_variants"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "inventories"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "inventory_id"
+                  ],
+                  "name": "inventory_variants_inventory_id_idx_d5937af2",
+                  "prefix": "inventory_variants_inventory_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "variant_id"
+                  ],
+                  "name": "inventory_variants_variant_id_idx_4a7fac73",
+                  "prefix": "inventory_variants_variant_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "variant_id",
+                  "inventory_id"
+                ]
               },
               "uniques": []
             },
@@ -3273,10 +3796,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "833644d47f827095316a6bae9a1da750dec435d81cd1cdf293e508ed23aaed6f"
+    "storageHash": "86504c1a9c38394dcd9340de77acde7e35e156dced3b071023fe2e639abd2f48"
   },
   "execution": {
-    "executionHash": "94a22774bb547c83a674430784adb676b92b02f2c4aa57213db45f17b0c57a94",
+    "executionHash": "0466dbafe16439e77294e6162c4620b8ff07b4f5037d12106cce44e47a436d94",
     "mutations": {
       "defaults": [
         {
@@ -3331,6 +3854,34 @@
           },
           "ref": {
             "entry": "images",
+            "field": "updated_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "inventories",
+            "field": "created_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "inventories",
             "field": "updated_at",
             "namespace": "public"
           }

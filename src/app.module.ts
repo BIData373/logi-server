@@ -17,6 +17,7 @@ import { UserModule } from "./entities/user/user.module.js";
 import { VariantModule } from "./entities/variant/variant.module.js";
 import { PrismaModule } from "./prisma.module.js";
 import { isInSpaceConstraint } from "./entities/common/decorators/is-in-space.js";
+import { InventoryModule } from "./entities/inventories/inventory.module.js";
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { isInSpaceConstraint } from "./entities/common/decorators/is-in-space.js
     OrderItemModule,
     CartItemModule,
     SpacesModule,
+    InventoryModule,
   ],
   controllers: [AppController],
   providers: [entityExistsConstraint, isInSpaceConstraint],

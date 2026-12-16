@@ -23,9 +23,9 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'833644d47f827095316a6bae9a1da750dec435d81cd1cdf293e508ed23aaed6f'>;
+  StorageHashBase<'86504c1a9c38394dcd9340de77acde7e35e156dced3b071023fe2e639abd2f48'>;
 export type ExecutionHash =
-  ExecutionHashBase<'94a22774bb547c83a674430784adb676b92b02f2c4aa57213db45f17b0c57a94'>;
+  ExecutionHashBase<'0466dbafe16439e77294e6162c4620b8ff07b4f5037d12106cce44e47a436d94'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -356,6 +356,28 @@ export namespace Models {
     updatedBy: public_User | null;
     readonly [RelationKeys]?: 'category' | 'createdBy' | 'product' | 'spaces' | 'updatedBy';
   };
+  export type public_Inventory = {
+    createdAt: FieldOutputTypes['public']['Inventory']['createdAt'];
+    createdById: FieldOutputTypes['public']['Inventory']['createdById'];
+    deletedAt: FieldOutputTypes['public']['Inventory']['deletedAt'];
+    id: FieldOutputTypes['public']['Inventory']['id'];
+    name: FieldOutputTypes['public']['Inventory']['name'];
+    spaceId: FieldOutputTypes['public']['Inventory']['spaceId'];
+    updatedAt: FieldOutputTypes['public']['Inventory']['updatedAt'];
+    updatedById: FieldOutputTypes['public']['Inventory']['updatedById'];
+    createdBy: public_User;
+    space: public_Space;
+    updatedBy: public_User | null;
+    variants: public_Variant[];
+    readonly [RelationKeys]?: 'createdBy' | 'space' | 'updatedBy' | 'variants';
+  };
+  export type public_InventoryVariants = {
+    inventoryId: FieldOutputTypes['public']['InventoryVariants']['inventoryId'];
+    variantId: FieldOutputTypes['public']['InventoryVariants']['variantId'];
+    inventory: public_Inventory;
+    variant: public_Variant;
+    readonly [RelationKeys]?: 'inventory' | 'variant';
+  };
   export type public_Order = {
     createdAt: FieldOutputTypes['public']['Order']['createdAt'];
     createdById: FieldOutputTypes['public']['Order']['createdById'];
@@ -419,12 +441,20 @@ export namespace Models {
     childSpaces: public_Space[];
     createdBy: public_User;
     image: public_Image;
+    inventory: public_Inventory | null;
     orders: public_Order[];
     parentSpace: public_Space | null;
     updatedBy: public_User | null;
     users: public_User[];
     readonly [RelationKeys]?:
-      'childSpaces' | 'createdBy' | 'image' | 'orders' | 'parentSpace' | 'updatedBy' | 'users';
+      | 'childSpaces'
+      | 'createdBy'
+      | 'image'
+      | 'inventory'
+      | 'orders'
+      | 'parentSpace'
+      | 'updatedBy'
+      | 'users';
   };
   export type public_SpaceUser = {
     spaceId: FieldOutputTypes['public']['SpaceUser']['spaceId'];
@@ -475,9 +505,10 @@ export namespace Models {
     updatedAt: FieldOutputTypes['public']['Variant']['updatedAt'];
     updatedById: FieldOutputTypes['public']['Variant']['updatedById'];
     createdBy: public_User;
+    inventories: public_Inventory[];
     product: public_Product;
     updatedBy: public_User | null;
-    readonly [RelationKeys]?: 'createdBy' | 'product' | 'updatedBy';
+    readonly [RelationKeys]?: 'createdBy' | 'inventories' | 'product' | 'updatedBy';
   };
 }
 
@@ -486,6 +517,8 @@ export declare const models: {
     CartItem: Models.public_CartItem;
     Category: Models.public_Category;
     Image: Models.public_Image;
+    Inventory: Models.public_Inventory;
+    InventoryVariants: Models.public_InventoryVariants;
     Order: Models.public_Order;
     OrderItem: Models.public_OrderItem;
     Product: Models.public_Product;
@@ -872,6 +905,179 @@ type ContractBase = Omit<
                     readonly columns: readonly ['id'];
                   };
                   readonly name: 'images_updated_by_fkey';
+                },
+              ];
+            };
+            readonly inventories: {
+              columns: {
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly created_by: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly deleted_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly space_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updated_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly updated_by: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id']; readonly name: 'inventories_pkey' };
+              uniques: readonly [{ readonly columns: readonly ['space_id'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'inventories_created_by_idx_e13bb8bf';
+                  readonly prefix: 'inventories_created_by_idx';
+                  readonly columns: readonly ['created_by'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'inventories_updated_by_idx_65a72f86';
+                  readonly prefix: 'inventories_updated_by_idx';
+                  readonly columns: readonly ['updated_by'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'inventories';
+                    readonly columns: readonly ['created_by'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                  readonly name: 'inventories_created_by_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'inventories';
+                    readonly columns: readonly ['updated_by'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                  readonly name: 'inventories_updated_by_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'inventories';
+                    readonly columns: readonly ['space_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'spaces';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly inventory_variants: {
+              columns: {
+                readonly inventory_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly variant_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['variant_id', 'inventory_id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'inventory_variants_inventory_id_idx_d5937af2';
+                  readonly prefix: 'inventory_variants_inventory_id_idx';
+                  readonly columns: readonly ['inventory_id'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'inventory_variants_variant_id_idx_4a7fac73';
+                  readonly prefix: 'inventory_variants_variant_id_idx';
+                  readonly columns: readonly ['variant_id'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'inventory_variants';
+                    readonly columns: readonly ['variant_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'variants';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'inventory_variants';
+                    readonly columns: readonly ['inventory_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'inventories';
+                    readonly columns: readonly ['id'];
+                  };
                 },
               ];
             };
@@ -1683,6 +1889,14 @@ type ContractBase = Omit<
     readonly cart_items: { readonly namespace: 'public' & NamespaceId; readonly model: 'CartItem' };
     readonly category: { readonly namespace: 'public' & NamespaceId; readonly model: 'Category' };
     readonly images: { readonly namespace: 'public' & NamespaceId; readonly model: 'Image' };
+    readonly inventories: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'Inventory';
+    };
+    readonly inventory_variants: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'InventoryVariants';
+    };
     readonly order_items: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'OrderItem';
@@ -2020,6 +2234,164 @@ type ContractBase = Omit<
                 readonly updatedAt: { readonly column: 'updated_at' };
                 readonly updatedById: { readonly column: 'updated_by' };
                 readonly url: { readonly column: 'url' };
+              };
+            };
+          };
+          readonly Inventory: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly createdById: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly deletedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly spaceId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly updatedById: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+            };
+            readonly relations: {
+              readonly createdBy: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['createdById'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly space: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Space';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['spaceId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly updatedBy: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['updatedById'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly variants: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Variant';
+                };
+                readonly cardinality: 'N:M';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['inventory_id'];
+                };
+                readonly through: {
+                  readonly table: 'inventory_variants';
+                  readonly namespaceId: 'public';
+                  readonly parentColumns: readonly ['inventory_id'];
+                  readonly childColumns: readonly ['variant_id'];
+                  readonly targetColumns: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'inventories';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly createdById: { readonly column: 'created_by' };
+                readonly deletedAt: { readonly column: 'deleted_at' };
+                readonly id: { readonly column: 'id' };
+                readonly name: { readonly column: 'name' };
+                readonly spaceId: { readonly column: 'space_id' };
+                readonly updatedAt: { readonly column: 'updated_at' };
+                readonly updatedById: { readonly column: 'updated_by' };
+              };
+            };
+          };
+          readonly InventoryVariants: {
+            readonly fields: {
+              readonly inventoryId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly variantId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+            };
+            readonly relations: {
+              readonly inventory: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Inventory';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['inventoryId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly variant: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Variant';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['variantId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'inventory_variants';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly inventoryId: { readonly column: 'inventory_id' };
+                readonly variantId: { readonly column: 'variant_id' };
               };
             };
           };
@@ -2457,6 +2829,18 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['id'];
                 };
               };
+              readonly inventory: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Inventory';
+                };
+                readonly cardinality: '1:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['spaceId'];
+                };
+              };
               readonly orders: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -2801,6 +3185,24 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['id'];
                 };
               };
+              readonly inventories: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Inventory';
+                };
+                readonly cardinality: 'N:M';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['variant_id'];
+                };
+                readonly through: {
+                  readonly table: 'inventory_variants';
+                  readonly namespaceId: 'public';
+                  readonly parentColumns: readonly ['variant_id'];
+                  readonly childColumns: readonly ['inventory_id'];
+                  readonly targetColumns: readonly ['id'];
+                };
+              };
               readonly product: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -2922,6 +3324,30 @@ type ContractBase = Omit<
           };
           readonly ref: {
             readonly entry: 'images';
+            readonly field: 'updated_at';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'inventories';
+            readonly field: 'created_at';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'inventories';
             readonly field: 'updated_at';
             readonly namespace: 'public';
           };
