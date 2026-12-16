@@ -58,11 +58,11 @@ export class entityExistsConstraint implements ValidatorConstraintInterface {
         entities.map((item) => item.id),
       );
       if (notExists.length > 0)
-        throw new NotFoundException(`users not exists ${notExists} `);
+        throw new NotFoundException(`entities not exists ${notExists} `);
       if (validationArguments?.object instanceof GetContextDto) {
         let object;
         let str = "";
-        if (entities.length > 0) {
+        if (entities.length > 1) {
           str = "s";
           object = entities;
         } else object = entities[0];
