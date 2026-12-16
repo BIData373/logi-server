@@ -16,7 +16,7 @@ export class ProductService {
   }
 
   async createProduct(
-    { imagesToAdd, ...product }: CreateProductDto,
+    { images: imagesToAdd, ...product }: CreateProductDto,
     createdById: number,
   ) {
     return await this.prisma.orm.Product.create({
