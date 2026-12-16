@@ -7,6 +7,7 @@ import {
   Param,
   Patch,
   Post,
+  UseInterceptors,
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
 import { ApiResponseDecorator } from "../common/decorators/api-response.decorator.js";
@@ -18,6 +19,8 @@ import { SpacesService } from "./spaces.service.js";
 import { UpdateSpaceDto } from "./dto/request/update-space.dto.js";
 import { GetSpaceWithRelationsDto } from "./dto/request/get-space-with-relations.dto.js";
 import { GetSpaceDto } from "./dto/request/get-space.dto.js";
+import { addUserToContext } from "../common/interceptors/add-user-to-context.interceptor.js";
+import type { GetSpaceWithRelationsWithCheckDto } from "./dto/request/get-space-with-relations-with-check.dto.js";
 
 @Controller("spaces")
 export class SpacesController {
@@ -38,10 +41,11 @@ export class SpacesController {
   }
 
   @Get(":id")
+  @UseInterceptors(addUserToContext)
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "GetSpace" })
   @ApiResponseDecorator(SpaceDto)
-  async getSpace(@Param() space: GetSpaceWithRelationsDto) {
+  async getSpace(@Param() space: GetSpaceWithRelationsWithCheckDto) {
     return await space.context.space;
   }
 

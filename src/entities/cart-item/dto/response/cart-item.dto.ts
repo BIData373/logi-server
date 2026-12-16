@@ -11,6 +11,9 @@ export class CartItemDto {
   createdBy: number;
 
   @ExposeProperty()
+  variantId: number;
+
+  @ExposeProperty()
   status: string;
 
   @ExposeProperty()

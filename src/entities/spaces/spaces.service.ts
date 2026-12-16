@@ -44,11 +44,6 @@ export class SpacesService {
     }
 
     await this.prisma.db.transaction(async (tx) => {
-      update = await tx.orm.public.Space.where({ id }).update({
-        ...updates,
-        updatedById: userId,
-        imageId,
-      });
       if (usersToDelete?.length) {
         update = await tx.orm.public.Space.where({ id }).update({
           users: (user) => user.disconnect(transformToIdArray(usersToDelete)),
@@ -56,12 +51,17 @@ export class SpacesService {
       }
 
       if (usersToAdd.length) {
-        update = await tx.orm.public.Space.where({ id })
-          .include("users")
-          .update({
-            users: (users) => users.connect(transformToIdArray(usersToAdd)),
-          });
+        update = await tx.orm.public.Space.where({ id }).update({
+          users: (users) => users.connect(transformToIdArray(usersToAdd)),
+        });
       }
+      update = await tx.orm.public.Space.where({ id })
+        .include("users")
+        .update({
+          ...updates,
+          updatedById: userId,
+          imageId,
+        });
     });
     return update;
   }

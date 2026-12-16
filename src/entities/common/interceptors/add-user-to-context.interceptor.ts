@@ -1,15 +1,21 @@
-import { type ClassConstructor } from "class-transformer";
-import { DtoToAdd, RequestTarget } from "../functions/transform";
-import { UserDto } from "../../user/dto/response/user.dto";
-import { Injectable, type CallHandler, type ExecutionContext, type NestInterceptor } from "@nestjs/common";
+import {
+  Injectable,
+  type CallHandler,
+  type ExecutionContext,
+  type NestInterceptor,
+} from "@nestjs/common";
 import type { Observable } from "rxjs";
 
-const fields: RequestTarget[] = ["params", "query", "body"];
-
 @Injectable()
-export class LoggingInterceptor implements NestInterceptor {
+export class addUserToContext implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
-    const req:Request=context.switchToHttp().getRequest()
-    req.
+    const req = context.switchToHttp().getRequest();
+    if (req.user) {
+      const user = { user: req.user };
+      if (req.body) req.body.context = user;
+      if (req.params) req.params.context = user;
+      if (req.query) req.query.context = user;
+    }
+    return next.handle();
   }
 }

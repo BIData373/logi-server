@@ -12,6 +12,7 @@ model Space {
   deletedAt  DateTime? @map("deleted_at")
   
   users     User[]  
+  orders  Order[]
 
   imageId  Int       @map("image_id")
   image      Image     @relation(name:"group_image",fields: [imageId], references: [id], map: "group_image_fkey")

@@ -25,7 +25,6 @@ export class VariantController {
   @Post()
   @ApiBody({ type: CreateVariantDto })
   @ApiOperation({ operationId: "createVariant" })
-  @ApiParam({ name: "productId", type: Number })
   @ApiResponseDecorator(VariantDto, HttpStatus.CREATED)
   async createVariant(
     @Body() variant: CreateVariantDto,
