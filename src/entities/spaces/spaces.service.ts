@@ -33,7 +33,7 @@ export class SpacesService {
       .include("inventory", (inventory) => inventory.include("variants"))
       .include("childSpaces")
       .where({ id: SpaceId })
-      .all();
+      .first();
   }
 
   async update(

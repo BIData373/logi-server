@@ -7,19 +7,17 @@ import {
   Param,
   Patch,
   Post,
-  UseInterceptors,
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
 import { ApiResponseDecorator } from "../common/decorators/api-response.decorator.js";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
 import type { UserDto } from "../user/dto/response/user.dto.js";
 import { CreateInventoryDto } from "./dto/request/create-inventory.dto.js";
+import { GetInventoryWithVariantsDto } from "./dto/request/get-inventory-with-variants.dto.js";
 import { GetInventoryDto } from "./dto/request/get-inventory.dto.js";
 import { UpdateInventoryDto } from "./dto/request/update-inventory.dto.js";
 import { InventoryDto } from "./dto/response/inventory.dto.js";
 import { InventoryService } from "./inventory.service.js";
-import { GetInventoryWithVariantsDto } from "./dto/request/get-inventory-with-variants.dto.js";
-import { addUserToContext } from "../common/interceptors/add-user-to-context.interceptor.js";
 
 @Controller("inventories")
 export class InventoryController {
@@ -46,7 +44,7 @@ export class InventoryController {
   @Get("/:id")
   @ApiOperation({ operationId: "getInventoryById" })
   @ApiParam({ name: "id", type: Number })
-  @ApiResponseDecorator(GetInventoryWithVariantsDto)
+  @ApiResponseDecorator(InventoryDto)
   async getInventoryById(@Param() { context }: GetInventoryWithVariantsDto) {
     return context.inventory;
   }
