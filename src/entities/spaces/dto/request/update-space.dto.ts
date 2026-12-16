@@ -9,6 +9,6 @@ export class UpdateSpaceDto extends PartialType(CreateSpaceDto) {
   @IsOptional()
   @IsArray()
   @IsId({ each: true })
-  @EntityExists("User", { each: true })
+  @EntityExists("User")
   users: number[];
 }

@@ -20,7 +20,7 @@ import { UpdateSpaceDto } from "./dto/request/update-space.dto.js";
 import { GetSpaceWithRelationsDto } from "./dto/request/get-space-with-relations.dto.js";
 import { GetSpaceDto } from "./dto/request/get-space.dto.js";
 import { addUserToContext } from "../common/interceptors/add-user-to-context.interceptor.js";
-import type { GetSpaceWithRelationsWithCheckDto } from "./dto/request/get-space-with-relations-with-check.dto.js";
+import { GetSpaceWithRelationsWithCheckDto } from "./dto/request/get-space-with-relations-with-check.dto.js";
 
 @Controller("spaces")
 export class SpacesController {

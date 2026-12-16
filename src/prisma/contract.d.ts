@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'b53ef5534e33cafd5505bcfbac79bba002d49e52ea418b7b844083e7fbcdea4f'>;
+  StorageHashBase<'833644d47f827095316a6bae9a1da750dec435d81cd1cdf293e508ed23aaed6f'>;
 export type ExecutionHash =
   ExecutionHashBase<'94a22774bb547c83a674430784adb676b92b02f2c4aa57213db45f17b0c57a94'>;
 export type ProfileHash =
@@ -352,8 +352,9 @@ export namespace Models {
     category: public_Category | null;
     createdBy: public_User;
     product: public_Product | null;
+    spaces: public_Space[];
     updatedBy: public_User | null;
-    readonly [RelationKeys]?: 'category' | 'createdBy' | 'product' | 'updatedBy';
+    readonly [RelationKeys]?: 'category' | 'createdBy' | 'product' | 'spaces' | 'updatedBy';
   };
   export type public_Order = {
     createdAt: FieldOutputTypes['public']['Order']['createdAt'];
@@ -361,13 +362,15 @@ export namespace Models {
     deletedAt: FieldOutputTypes['public']['Order']['deletedAt'];
     estimatedDate: FieldOutputTypes['public']['Order']['estimatedDate'];
     id: FieldOutputTypes['public']['Order']['id'];
+    spaceId: FieldOutputTypes['public']['Order']['spaceId'];
     status: FieldOutputTypes['public']['Order']['status'];
     updatedAt: FieldOutputTypes['public']['Order']['updatedAt'];
     updatedById: FieldOutputTypes['public']['Order']['updatedById'];
     createdBy: public_User;
     orderItems: public_OrderItem[];
+    space: public_Space;
     updatedBy: public_User | null;
-    readonly [RelationKeys]?: 'createdBy' | 'orderItems' | 'updatedBy';
+    readonly [RelationKeys]?: 'createdBy' | 'orderItems' | 'space' | 'updatedBy';
   };
   export type public_OrderItem = {
     createdAt: FieldOutputTypes['public']['OrderItem']['createdAt'];
@@ -416,11 +419,12 @@ export namespace Models {
     childSpaces: public_Space[];
     createdBy: public_User;
     image: public_Image;
+    orders: public_Order[];
     parentSpace: public_Space | null;
     updatedBy: public_User | null;
     users: public_User[];
     readonly [RelationKeys]?:
-      'childSpaces' | 'createdBy' | 'image' | 'parentSpace' | 'updatedBy' | 'users';
+      'childSpaces' | 'createdBy' | 'image' | 'orders' | 'parentSpace' | 'updatedBy' | 'users';
   };
   export type public_SpaceUser = {
     spaceId: FieldOutputTypes['public']['SpaceUser']['spaceId'];
@@ -1046,6 +1050,16 @@ type ContractBase = Omit<
                   };
                   readonly many: false;
                 };
+                readonly space_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/int4@1', 1>;
+                  };
+                  readonly many: false;
+                };
                 readonly status: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -1070,19 +1084,37 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'order_created_By_e13bb8bf';
-                  readonly prefix: 'order_created_By';
+                  readonly name: 'orders_created_by_idx_e13bb8bf';
+                  readonly prefix: 'orders_created_by_idx';
                   readonly columns: readonly ['created_by'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'order_updated_by_65a72f86';
-                  readonly prefix: 'order_updated_by';
+                  readonly name: 'orders_space_id_idx_5ce13788';
+                  readonly prefix: 'orders_space_id_idx';
+                  readonly columns: readonly ['space_id'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'orders_updated_by_idx_65a72f86';
+                  readonly prefix: 'orders_updated_by_idx';
                   readonly columns: readonly ['updated_by'];
                   readonly unique: false;
                 },
               ];
               foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'orders';
+                    readonly columns: readonly ['space_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'spaces';
+                    readonly columns: readonly ['id'];
+                  };
+                },
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
@@ -1580,14 +1612,14 @@ type ContractBase = Omit<
               uniques: readonly [{ readonly columns: readonly ['sku'] }];
               indexes: readonly [
                 {
-                  readonly name: 'variant_created_by_e13bb8bf';
-                  readonly prefix: 'variant_created_by';
+                  readonly name: 'variants_created_by_idx_e13bb8bf';
+                  readonly prefix: 'variants_created_by_idx';
                   readonly columns: readonly ['created_by'];
                   readonly unique: false;
                 },
                 {
-                  readonly name: 'variant_created_from_22a2b7d2';
-                  readonly prefix: 'variant_created_from';
+                  readonly name: 'variants_product_id_idx_22a2b7d2';
+                  readonly prefix: 'variants_product_id_idx';
                   readonly columns: readonly ['product_id'];
                   readonly unique: false;
                 },
@@ -1953,6 +1985,17 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['id'];
                 };
               };
+              readonly spaces: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Space';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['imageId'];
+                };
+              };
               readonly updatedBy: {
                 readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
                 readonly cardinality: 'N:1';
@@ -2014,6 +2057,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
+              readonly spaceId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
               readonly status: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -2052,6 +2099,18 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['orderId'];
                 };
               };
+              readonly space: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Space';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['spaceId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
               readonly updatedBy: {
                 readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
                 readonly cardinality: 'N:1';
@@ -2071,6 +2130,7 @@ type ContractBase = Omit<
                 readonly deletedAt: { readonly column: 'deleted_at' };
                 readonly estimatedDate: { readonly column: 'estimated_date' };
                 readonly id: { readonly column: 'id' };
+                readonly spaceId: { readonly column: 'space_id' };
                 readonly status: { readonly column: 'status' };
                 readonly updatedAt: { readonly column: 'updated_at' };
                 readonly updatedById: { readonly column: 'updated_by' };
@@ -2395,6 +2455,17 @@ type ContractBase = Omit<
                 readonly on: {
                   readonly localFields: readonly ['imageId'];
                   readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly orders: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Order';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['spaceId'];
                 };
               };
               readonly parentSpace: {

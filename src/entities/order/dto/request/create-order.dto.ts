@@ -5,6 +5,7 @@ import { EntityExists } from "../../../common/decorators/entity-exists.decorator
 import { GetContextDto } from "../../../common/dto/request/get-context.dto.js";
 import { IsId } from "../../../common/decorators/is-id.decorator.js";
 import { ApiProperty } from "@nestjs/swagger";
+import { IsUserInSpace } from "../../../common/decorators/is-in-space.js";
 
 export class CreateOrderDto extends GetContextDto<ICartItemsContext> {
   @EntityExists("CartItem")
@@ -12,4 +13,10 @@ export class CreateOrderDto extends GetContextDto<ICartItemsContext> {
   @IsArray()
   @IsId({ each: true })
   cartItems: number[];
+
+  @IsUserInSpace()
+  @ApiProperty()
+  @IsArray()
+  @IsId()
+  spaceId: number;
 }

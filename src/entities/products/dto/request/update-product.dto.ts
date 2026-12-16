@@ -17,6 +17,6 @@ export class UpdateProductDto {
   @IsOptional()
   @IsArray()
   @IsPositive({ each: true })
-  @EntityExists("Image", { each: true })
+  @EntityExists("Image")
   images: number[];
 }
