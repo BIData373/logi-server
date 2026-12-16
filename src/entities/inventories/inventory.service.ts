@@ -19,6 +19,7 @@ export class InventoryService {
     { variants: variantsToAdd, ...inventory }: CreateInventoryDto,
     createdById: number,
   ) {
+    if (!Array.isArray(variantsToAdd)) variantsToAdd = [];
     return await this.prisma.orm.Inventory.create({
       createdById,
       ...inventory,
@@ -32,7 +33,7 @@ export class InventoryService {
     { variants, ...updates }: UpdateInventoryDto,
     userId: number,
   ) {
-    let update;
+    const update = {};
     const oldvariants =
       context.inventory.variants?.map((variant) => variant.id) ?? [];
 
@@ -44,25 +45,34 @@ export class InventoryService {
     }
 
     await this.prisma.db.transaction(async (tx) => {
-      update = await tx.orm.public.Inventory.where({ id }).update({
-        ...updates,
-        updatedById: userId,
-      });
+      Object.assign(
+        update,
+        await tx.orm.public.Inventory.where({ id }).update({
+          ...updates,
+          updatedById: userId,
+        }),
+      );
 
       if (variantsToDelete?.length) {
-        update = await tx.orm.public.Inventory.where({ id }).update({
-          variants: (variants) =>
-            variants.disconnect(transformToIdArray(variantsToDelete)),
-        });
+        Object.assign(
+          update,
+          await tx.orm.public.Inventory.where({ id }).update({
+            variants: (variants) =>
+              variants.disconnect(transformToIdArray(variantsToDelete)),
+          }),
+        );
       }
 
       if (variantsToAdd.length) {
-        update = await tx.orm.public.Inventory.where({ id })
-          .include("variants")
-          .update({
-            variants: (variants) =>
-              variants.connect(transformToIdArray(variantsToAdd)),
-          });
+        Object.assign(
+          update,
+          await tx.orm.public.Inventory.where({ id })
+            .include("variants")
+            .update({
+              variants: (variants) =>
+                variants.connect(transformToIdArray(variantsToAdd)),
+            }),
+        );
       }
     });
     return update;

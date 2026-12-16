@@ -44,7 +44,7 @@ export class InventoryController {
   @Get("/:id")
   @ApiOperation({ operationId: "getInventoryById" })
   @ApiParam({ name: "id", type: Number })
-  @ApiResponseDecorator(GetInventoryWithVariantsDto)
+  @ApiResponseDecorator(InventoryDto)
   async getInventoryById(@Param() { context }: GetInventoryWithVariantsDto) {
     return context.inventory;
   }
