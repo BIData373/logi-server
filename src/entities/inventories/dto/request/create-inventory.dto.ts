@@ -13,7 +13,7 @@ export class CreateInventoryDto {
   @IsArray()
   @IsId({ each: true })
   @EntityExists("Variant")
-  variantsToAdd: number[];
+  variants: number[];
 
   @ApiProperty()
   @IsId()

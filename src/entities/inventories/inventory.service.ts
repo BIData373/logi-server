@@ -16,7 +16,7 @@ export class InventoryService {
   }
 
   async createInventory(
-    { variantsToAdd, ...inventory }: CreateInventoryDto,
+    { variants: variantsToAdd, ...inventory }: CreateInventoryDto,
     createdById: number,
   ) {
     return await this.prisma.orm.Inventory.create({
