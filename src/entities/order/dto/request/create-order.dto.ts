@@ -16,7 +16,6 @@ export class CreateOrderDto extends GetContextDto<ICartItemsContext> {
 
   @IsUserInSpace()
   @ApiProperty()
-  @IsArray()
   @IsId()
   spaceId: number;
 }
