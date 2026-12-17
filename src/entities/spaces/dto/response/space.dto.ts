@@ -15,11 +15,11 @@ export class SpaceDto extends MetaFieldsDto {
   @ExposeProperty()
   urlName: string;
 
-  @ExposeProperty({ type: ImageDto })
+  @ExposeProperty({ type: () => ImageDto })
   @Type(() => ImageDto)
   image: ImageDto;
 
-  @ExposeProperty({ type: UserDto, isArray: true })
+  @ExposeProperty({ type: () => UserDto, isArray: true })
   @Type(() => UserDto)
   users: UserDto[];
 
@@ -30,7 +30,6 @@ export class SpaceDto extends MetaFieldsDto {
   @ExposeProperty({
     type: () => SpaceDto,
     isArray: true,
-    required: false,
   })
   @Type(() => SpaceDto)
   childSpaces: SpaceDto[];
