@@ -9,44 +9,35 @@ import type { CartItemDto } from "../cart-item/dto/response/cart-item.dto.js";
 @Injectable()
 export class OrderService {
   transformCartItemToOrderItems(
-    arr: CartItemDto[],
+    cartItems: CartItemDto[],
     createdBy: number,
   ): CreateOrderItemInOrderDto[] {
-    return arr.map((item) =>
-      Object.assign(CreateOrderItemInOrderDto, {
-        quantity: item.quantity,
-        variantId: item.variantId,
-        status: "created",
-        createdBy,
-      }),
-    );
+    return cartItems.map(({ quantity, variantId }) => ({
+      quantity,
+      variantId,
+      status: "created",
+      createdBy,
+    }));
   }
 
   constructor(private readonly prisma: PrismaService) {}
   async createOrder(createdById: number, order: CreateOrderDto) {
-    const update: {} = {};
     return await this.prisma.db.transaction(async (tx) => {
-      Object.assign(
-        update,
-        await tx.orm.public.Order.create({
-          createdById,
-          status: "created",
-          orderItems: (orderitems) =>
-            orderitems.create(
-              this.transformCartItemToOrderItems(
-                order.context.cartItems,
-                createdById,
-              ),
+      const createdOrder = await tx.orm.public.Order.create({
+        createdById,
+        status: "created",
+        orderItems: (orderitems) =>
+          orderitems.create(
+            this.transformCartItemToOrderItems(
+              order.context.cartItems,
+              createdById,
             ),
-        }),
-      );
-      Object.assign(
-        update,
-        await tx.orm.public.CartItem.where((p) =>
-          p.id.in(order.cartItems),
-        ).deleteAll(),
-      );
-      return update;
+          ),
+      });
+      const deletedCartItems = await tx.orm.public.CartItem.where((p) =>
+        p.id.in(order.cartItems),
+      ).deleteAll();
+      return { order: createdOrder, deletedCartItems };
     });
   }
 
