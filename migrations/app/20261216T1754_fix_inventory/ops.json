@@ -1,0 +1,199 @@
+[
+  {
+    "id": "dropConstraint.inventories.inventories_category_fkey",
+    "label": "Drop constraint \"inventories_category_fkey\" on \"inventories\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "inventories_category_fkey",
+        "table": "inventories"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"inventories_category_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "inventories_category_fkey",
+          "public",
+          "\"public\".\"inventories\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"inventories_category_fkey\" on \"inventories\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop constraint \"inventories_category_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"inventories\" DROP CONSTRAINT \"inventories_category_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"inventories_category_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "inventories_category_fkey",
+          "public",
+          "\"public\".\"inventories\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"inventories_category_fkey\" on \"inventories\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.inventories.description",
+    "label": "Drop column \"description\" from \"inventories\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "description",
+        "table": "inventories"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"description\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "inventories",
+          "description"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"description\" on \"inventories\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"description\"",
+        "sql": "ALTER TABLE \"public\".\"inventories\" DROP COLUMN \"description\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"description\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "inventories",
+          "description"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"description\" on \"inventories\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropIndex.inventories.inventories_category_id_idx_da7213d4",
+    "label": "Drop index \"inventories_category_id_idx_da7213d4\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "inventories_category_id_idx_da7213d4",
+        "table": "inventories"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"inventories_category_id_idx_da7213d4\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"inventories_category_id_idx_da7213d4\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"inventories_category_id_idx_da7213d4\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop index \"inventories_category_id_idx_da7213d4\"",
+        "sql": "DROP INDEX \"public\".\"inventories_category_id_idx_da7213d4\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"inventories_category_id_idx_da7213d4\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"inventories_category_id_idx_da7213d4\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"inventories_category_id_idx_da7213d4\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.inventories.category_id",
+    "label": "Drop column \"category_id\" from \"inventories\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "category_id",
+        "table": "inventories"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"category_id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "inventories",
+          "category_id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"category_id\" on \"inventories\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"category_id\"",
+        "sql": "ALTER TABLE \"public\".\"inventories\" DROP COLUMN \"category_id\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"category_id\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "inventories",
+          "category_id"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"category_id\" on \"inventories\""
+        }
+      }
+    ]
+  }
+]

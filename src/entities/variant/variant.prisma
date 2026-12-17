@@ -23,5 +23,7 @@ model Variant {
   productId   Int @map("product_id")
   product   Product    @relation(fields: [productId], references: [id])
 
+  inventories Inventory[]
+
   @@map("variants")
 }
