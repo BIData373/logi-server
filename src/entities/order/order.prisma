@@ -13,7 +13,7 @@ model Order {
     
     orderItems OrderItem[]
 
-    spaceId   Int       @map("space_id") @default(1)
+    spaceId   Int       @map("space_id")
     space   Space @relation("order_created_in",fields: [spaceId],references: [id])
 
     createdById   Int       @map("created_by")
