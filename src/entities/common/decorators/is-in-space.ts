@@ -25,9 +25,11 @@ export class isInSpaceConstraint implements ValidatorConstraintInterface {
     }
 
     const object = validationArguments?.object as ISpaceUserContext;
+    const users = object.context.space.users;
+
     if (
       object.context.space.users.length === 0 ||
-      !object.context.space.users.some((u) => u.id === object.context.user.id)
+      !users.some((u) => u.id === object.context.user.id)
     )
       throw new ForbiddenException("user not in space");
     else return true;
