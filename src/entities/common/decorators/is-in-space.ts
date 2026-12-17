@@ -39,12 +39,12 @@ export class isInSpaceConstraint implements ValidatorConstraintInterface {
 }
 
 export function IsUserInSpace(
-  includes: Relations<"Space">[] = [],
+  spaceRelations: Relations<"Space">[] = [],
   options?: ValidationOptions,
 ) {
-  const relations = includes.includes("users")
-    ? includes
-    : [...includes, "users"];
+  const relations = spaceRelations.includes("users")
+    ? spaceRelations
+    : [...spaceRelations, "users"];
 
   return function (object: Object, propertyName: string) {
     registerDecorator({
