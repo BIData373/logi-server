@@ -20,5 +20,5 @@ export class CreateSpaceDto {
   @IsOptional()
   @IsInt()
   @EntityExists("Space")
-  parentSpace: number;
+  parentSpaceId: number;
 }

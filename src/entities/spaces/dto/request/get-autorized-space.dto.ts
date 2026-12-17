@@ -4,7 +4,7 @@ import { IsUserInSpace } from "../../../common/decorators/is-in-space.js";
 import { GetContextDto } from "../../../common/dto/request/get-context.dto.js";
 import type { ISpaceContext } from "../../interfaces/space-context.interface.js";
 
-export class GetSpaceWithRelationsWithCheckDto extends GetContextDto<ISpaceContext> {
+export class GetAuthorizedSpaceDto extends GetContextDto<ISpaceContext> {
   @IsUserInSpace(["image", "childSpaces", "parentSpace"])
   @Type(() => Number)
   @IsPositive()

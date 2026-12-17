@@ -10,7 +10,7 @@ import { transformToIdArray } from "../common/functions/transform-array.js";
 export class SpacesService {
   constructor(private readonly prisma: PrismaService) {}
   async create(
-    { parentSpace: parentSpaceId, image, ...space }: CreateSpaceDto,
+    { parentSpaceId, image, ...space }: CreateSpaceDto,
     createdById: number,
   ) {
     return await this.prisma.orm.Space.create({
@@ -31,7 +31,7 @@ export class SpacesService {
 
   async update(
     { id, context }: GetSpaceWithRelationsDto,
-    { users, image: imageId, parentSpace, ...updates }: UpdateSpaceDto,
+    { users, image: imageId, parentSpaceId, ...updates }: UpdateSpaceDto,
     userId: number,
   ) {
     let update;

@@ -20,7 +20,7 @@ import { UpdateSpaceDto } from "./dto/request/update-space.dto.js";
 import { GetSpaceWithRelationsDto } from "./dto/request/get-space-with-relations.dto.js";
 import { GetSpaceDto } from "./dto/request/get-space.dto.js";
 import { addUserToContext } from "../common/interceptors/add-user-to-context.interceptor.js";
-import { GetSpaceWithRelationsWithCheckDto } from "./dto/request/get-space-with-relations-with-check.dto.js";
+import { GetAuthorizedSpaceDto } from "./dto/request/get-autorized-space.dto.js";
 
 @Controller("spaces")
 export class SpacesController {
@@ -45,7 +45,7 @@ export class SpacesController {
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "GetSpace" })
   @ApiResponseDecorator(SpaceDto)
-  async getSpace(@Param() space: GetSpaceWithRelationsWithCheckDto) {
+  async getSpace(@Param() space: GetAuthorizedSpaceDto) {
     return await space.context.space;
   }
 
