@@ -1,0 +1,700 @@
+[
+  {
+    "id": "table.space_users",
+    "label": "Create table \"space_users\"",
+    "summary": "Creates table \"space_users\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "space_users"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"space_users\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"space_users\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"space_users\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"space_users\"",
+        "sql": "CREATE TABLE \"public\".\"space_users\" (\n  \"space_id\" int4 NOT NULL,\n  \"user_id\" int4 NOT NULL,\n  PRIMARY KEY (\"user_id\", \"space_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"space_users\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"space_users\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"space_users\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.spaces",
+    "label": "Create table \"spaces\"",
+    "summary": "Creates table \"spaces\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "spaces"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"spaces\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"spaces\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"spaces\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"spaces\"",
+        "sql": "CREATE TABLE \"public\".\"spaces\" (\n  \"created_at\" timestamptz(3) NOT NULL,\n  \"created_by\" int4 NOT NULL,\n  \"deleted_at\" timestamptz(3),\n  \"id\" SERIAL NOT NULL,\n  \"image_id\" int4 NOT NULL,\n  \"name\" text NOT NULL,\n  \"parent_space_id\" int4,\n  \"updated_at\" timestamptz(3),\n  \"updated_by\" int4,\n  \"url_name\" text NOT NULL,\n  CONSTRAINT \"space_pkey\" PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"spaces\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"spaces\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"spaces\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.space_users.space_users_space_id_idx_5ce13788",
+    "label": "Create index \"space_users_space_id_idx_5ce13788\" on \"space_users\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "space_users_space_id_idx_5ce13788",
+        "table": "space_users"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"space_users_space_id_idx_5ce13788\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"space_users_space_id_idx_5ce13788\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"space_users_space_id_idx_5ce13788\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"space_users_space_id_idx_5ce13788\"",
+        "sql": "CREATE INDEX \"space_users_space_id_idx_5ce13788\" ON \"public\".\"space_users\" (\"space_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"space_users_space_id_idx_5ce13788\" exists on \"space_users\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"space_users_space_id_idx_5ce13788\"",
+          "i",
+          "I",
+          "\"public\".\"space_users\"",
+          "btree",
+          "[\"space_id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.space_users.space_users_user_id_idx_6c952402",
+    "label": "Create index \"space_users_user_id_idx_6c952402\" on \"space_users\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "space_users_user_id_idx_6c952402",
+        "table": "space_users"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"space_users_user_id_idx_6c952402\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"space_users_user_id_idx_6c952402\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"space_users_user_id_idx_6c952402\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"space_users_user_id_idx_6c952402\"",
+        "sql": "CREATE INDEX \"space_users_user_id_idx_6c952402\" ON \"public\".\"space_users\" (\"user_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"space_users_user_id_idx_6c952402\" exists on \"space_users\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"space_users_user_id_idx_6c952402\"",
+          "i",
+          "I",
+          "\"public\".\"space_users\"",
+          "btree",
+          "[\"user_id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.spaces.spaces_created_by_idx_e13bb8bf",
+    "label": "Create index \"spaces_created_by_idx_e13bb8bf\" on \"spaces\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "spaces_created_by_idx_e13bb8bf",
+        "table": "spaces"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"spaces_created_by_idx_e13bb8bf\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"spaces_created_by_idx_e13bb8bf\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"spaces_created_by_idx_e13bb8bf\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"spaces_created_by_idx_e13bb8bf\"",
+        "sql": "CREATE INDEX \"spaces_created_by_idx_e13bb8bf\" ON \"public\".\"spaces\" (\"created_by\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"spaces_created_by_idx_e13bb8bf\" exists on \"spaces\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"spaces_created_by_idx_e13bb8bf\"",
+          "i",
+          "I",
+          "\"public\".\"spaces\"",
+          "btree",
+          "[\"created_by\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.spaces.spaces_image_id_idx_07d46388",
+    "label": "Create index \"spaces_image_id_idx_07d46388\" on \"spaces\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "spaces_image_id_idx_07d46388",
+        "table": "spaces"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"spaces_image_id_idx_07d46388\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"spaces_image_id_idx_07d46388\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"spaces_image_id_idx_07d46388\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"spaces_image_id_idx_07d46388\"",
+        "sql": "CREATE INDEX \"spaces_image_id_idx_07d46388\" ON \"public\".\"spaces\" (\"image_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"spaces_image_id_idx_07d46388\" exists on \"spaces\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"spaces_image_id_idx_07d46388\"",
+          "i",
+          "I",
+          "\"public\".\"spaces\"",
+          "btree",
+          "[\"image_id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.spaces.spaces_parent_space_id_idx_985fa070",
+    "label": "Create index \"spaces_parent_space_id_idx_985fa070\" on \"spaces\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "spaces_parent_space_id_idx_985fa070",
+        "table": "spaces"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"spaces_parent_space_id_idx_985fa070\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"spaces_parent_space_id_idx_985fa070\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"spaces_parent_space_id_idx_985fa070\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"spaces_parent_space_id_idx_985fa070\"",
+        "sql": "CREATE INDEX \"spaces_parent_space_id_idx_985fa070\" ON \"public\".\"spaces\" (\"parent_space_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"spaces_parent_space_id_idx_985fa070\" exists on \"spaces\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"spaces_parent_space_id_idx_985fa070\"",
+          "i",
+          "I",
+          "\"public\".\"spaces\"",
+          "btree",
+          "[\"parent_space_id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.spaces.spaces_updated_by_idx_65a72f86",
+    "label": "Create index \"spaces_updated_by_idx_65a72f86\" on \"spaces\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "spaces_updated_by_idx_65a72f86",
+        "table": "spaces"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"spaces_updated_by_idx_65a72f86\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"spaces_updated_by_idx_65a72f86\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"spaces_updated_by_idx_65a72f86\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"spaces_updated_by_idx_65a72f86\"",
+        "sql": "CREATE INDEX \"spaces_updated_by_idx_65a72f86\" ON \"public\".\"spaces\" (\"updated_by\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"spaces_updated_by_idx_65a72f86\" exists on \"spaces\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"spaces_updated_by_idx_65a72f86\"",
+          "i",
+          "I",
+          "\"public\".\"spaces\"",
+          "btree",
+          "[\"updated_by\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.space_users.space_users_user_id_fkey",
+    "label": "Add foreign key \"space_users_user_id_fkey\" on \"space_users\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "space_users_user_id_fkey",
+        "table": "space_users"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"space_users_user_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "space_users_user_id_fkey",
+          "public",
+          "\"public\".\"space_users\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"space_users_user_id_fkey\" on \"space_users\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"space_users_user_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"space_users\"\nADD CONSTRAINT \"space_users_user_id_fkey\"\nFOREIGN KEY (\"user_id\")\nREFERENCES \"public\".\"users\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"space_users_user_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "space_users_user_id_fkey",
+          "public",
+          "\"public\".\"space_users\"",
+          "f",
+          "[\"user_id\"]",
+          "\"public\".\"users\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.space_users.space_users_space_id_fkey",
+    "label": "Add foreign key \"space_users_space_id_fkey\" on \"space_users\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "space_users_space_id_fkey",
+        "table": "space_users"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"space_users_space_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "space_users_space_id_fkey",
+          "public",
+          "\"public\".\"space_users\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"space_users_space_id_fkey\" on \"space_users\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"space_users_space_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"space_users\"\nADD CONSTRAINT \"space_users_space_id_fkey\"\nFOREIGN KEY (\"space_id\")\nREFERENCES \"public\".\"spaces\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"space_users_space_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "space_users_space_id_fkey",
+          "public",
+          "\"public\".\"space_users\"",
+          "f",
+          "[\"space_id\"]",
+          "\"public\".\"spaces\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.spaces.group_image_fkey",
+    "label": "Add foreign key \"group_image_fkey\" on \"spaces\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "group_image_fkey",
+        "table": "spaces"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"group_image_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "group_image_fkey",
+          "public",
+          "\"public\".\"spaces\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"group_image_fkey\" on \"spaces\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"group_image_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"spaces\"\nADD CONSTRAINT \"group_image_fkey\"\nFOREIGN KEY (\"image_id\")\nREFERENCES \"public\".\"images\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"group_image_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "group_image_fkey",
+          "public",
+          "\"public\".\"spaces\"",
+          "f",
+          "[\"image_id\"]",
+          "\"public\".\"images\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.spaces.space_created_by_fkey",
+    "label": "Add foreign key \"space_created_by_fkey\" on \"spaces\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "space_created_by_fkey",
+        "table": "spaces"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"space_created_by_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "space_created_by_fkey",
+          "public",
+          "\"public\".\"spaces\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"space_created_by_fkey\" on \"spaces\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"space_created_by_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"spaces\"\nADD CONSTRAINT \"space_created_by_fkey\"\nFOREIGN KEY (\"created_by\")\nREFERENCES \"public\".\"users\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"space_created_by_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "space_created_by_fkey",
+          "public",
+          "\"public\".\"spaces\"",
+          "f",
+          "[\"created_by\"]",
+          "\"public\".\"users\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.spaces.space_updated_by_fkey",
+    "label": "Add foreign key \"space_updated_by_fkey\" on \"spaces\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "space_updated_by_fkey",
+        "table": "spaces"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"space_updated_by_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "space_updated_by_fkey",
+          "public",
+          "\"public\".\"spaces\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"space_updated_by_fkey\" on \"spaces\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"space_updated_by_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"spaces\"\nADD CONSTRAINT \"space_updated_by_fkey\"\nFOREIGN KEY (\"updated_by\")\nREFERENCES \"public\".\"users\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"space_updated_by_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "space_updated_by_fkey",
+          "public",
+          "\"public\".\"spaces\"",
+          "f",
+          "[\"updated_by\"]",
+          "\"public\".\"users\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.spaces.spaces_parent_space_id_fkey",
+    "label": "Add foreign key \"spaces_parent_space_id_fkey\" on \"spaces\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "spaces_parent_space_id_fkey",
+        "table": "spaces"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"spaces_parent_space_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "spaces_parent_space_id_fkey",
+          "public",
+          "\"public\".\"spaces\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"spaces_parent_space_id_fkey\" on \"spaces\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"spaces_parent_space_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"spaces\"\nADD CONSTRAINT \"spaces_parent_space_id_fkey\"\nFOREIGN KEY (\"parent_space_id\")\nREFERENCES \"public\".\"spaces\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"spaces_parent_space_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "spaces_parent_space_id_fkey",
+          "public",
+          "\"public\".\"spaces\"",
+          "f",
+          "[\"parent_space_id\"]",
+          "\"public\".\"spaces\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]

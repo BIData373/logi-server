@@ -1,0 +1,41 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+model Space {
+  id         Int       @id(map: "space_pkey") @default(autoincrement())
+
+  name       String
+  urlName   String  @map("url_name")
+  
+  createdAt  DateTime  @onCreate(now()) @map("created_at")
+  updatedAt  DateTime?  @onUpdate(now()) @map("updated_at")
+  deletedAt  DateTime? @map("deleted_at")
+  
+  users     User[]  
+  orders  Order[]
+
+  imageId  Int       @map("image_id")
+  image      Image     @relation(name:"group_image",fields: [imageId], references: [id], map: "group_image_fkey")
+  
+  createdById  Int       @map("created_by")
+  createdBy      User     @relation(name:"space_created_by",fields: [createdById], references: [id], map: "space_created_by_fkey")
+
+  updatedById  Int?       @map("updated_by")
+  updatedBy      User?     @relation(name:"space_updated_by",fields: [updatedById], references: [id], map: "space_updated_by_fkey")
+
+  parentSpaceId Int?  @map("parent_space_id")
+  parentSpace   Space? @relation("SpaceHierarchy",fields:[parentSpaceId], references:[id])
+
+  childSpaces    Space[] @relation("SpaceHierarchy") 
+
+  @@map("spaces")
+}
+model SpaceUser
+{
+  userId  Int       @map("user_id")
+  user      User     @relation("space_users",fields: [userId], references: [id])
+  spaceId  Int       @map("space_id")
+  space      Space     @relation(fields: [spaceId], references: [id])
+  @@id([userId,spaceId])
+  @@map("space_users")
+}

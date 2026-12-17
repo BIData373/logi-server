@@ -11,16 +11,16 @@ model Order {
     updatedAt   DateTime?  @onUpdate(now()) @map("updated_at")
     estimatedDate   DateTime?  @map("estimated_date")
     
-    orderItems OrderItem[]? 
+    orderItems OrderItem[]
+
+    spaceId   Int       @map("space_id")
+    space   Space @relation("order_created_in",fields: [spaceId],references: [id])
 
     createdById   Int       @map("created_by")
     createdBy      User     @relation("order_created_by",fields: [createdById], references: [id])
     
     updatedById   Int?       @map("updated_by")
     updatedBy      User?     @relation("order_updated_by",fields: [updatedById], references: [id])
-
-    @@index([createdById], name: "order_created_By")
-    @@index([updatedById], name: "order_updated_by")
 
     @@map("orders")
 }

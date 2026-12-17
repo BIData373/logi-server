@@ -1,7 +1,6 @@
 import { applyDecorators, HttpStatus, type Type } from "@nestjs/common";
 import { ApiResponse } from "@nestjs/swagger";
 import { TransformPlainToInstance } from "class-transformer";
-import { isArray } from "lodash";
 
 export function ApiResponseDecorator<T>(
   object: Type<T> | [Type<T>],

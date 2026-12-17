@@ -19,20 +19,4 @@ export class UserController {
   async createUser(@Body() user: CreateUserDto) {
     return await this.service.createUser(user);
   }
-
-  @Get(":id/orders")
-  @ApiOperation({ operationId: "getUserOrders" })
-  @ApiParam({ name: "id", type: Number })
-  @ApiResponseDecorator([OrderDto])
-  async getUserOrders(@Param("id") id: number) {
-    return await this.service.getUserOrdersById(id);
-  }
-
-  @Get(":id/cart")
-  @ApiOperation({ operationId: "getUserCart" })
-  @ApiParam({ name: "id", type: Number })
-  @ApiResponseDecorator([CartItemDto])
-  async getUserCart(@Param("id") id: number) {
-    return await this.service.getUserCart(id);
-  }
 }
