@@ -24,9 +24,9 @@ model Space {
   updatedBy      User?     @relation(name:"space_updated_by",fields: [updatedById], references: [id], map: "space_updated_by_fkey")
 
   parentSpaceId Int?  @map("parent_space_id")
-  parentSpace   Space? @relation("SpaceHierarchy",fields:[parentSpaceId], references:[id])
+  parentSpace   Space? @relation("space_hierarachy",fields:[parentSpaceId], references:[id])
 
-  childSpaces    Space[] @relation("SpaceHierarchy") 
+  childSpaces    Space[] @relation("space_hierarachy") 
 
   @@map("spaces")
 }
