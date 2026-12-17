@@ -1,6 +1,5 @@
 import { Injectable, type NestMiddleware } from "@nestjs/common";
 import type { Request, Response, NextFunction } from "express";
-import { CreateUserDto } from "../../user/dto/request/create-user.dto";
 import { UserService } from "../../user/user.service.js";
 
 @Injectable()

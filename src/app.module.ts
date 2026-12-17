@@ -12,9 +12,11 @@ import { ImageModule } from "./entities/images/image.module.js";
 import { OrderItemModule } from "./entities/order-item/order-item.module.js";
 import { OrderModule } from "./entities/order/order.module.js";
 import { ProductModule } from "./entities/products/product.module.js";
+import { SpacesModule } from "./entities/spaces/spaces.module.js";
 import { UserModule } from "./entities/user/user.module.js";
 import { VariantModule } from "./entities/variant/variant.module.js";
 import { PrismaModule } from "./prisma.module.js";
+import { isInSpaceConstraint } from "./entities/common/decorators/is-in-space.js";
 
 @Module({
   imports: [
@@ -27,9 +29,10 @@ import { PrismaModule } from "./prisma.module.js";
     OrderModule,
     OrderItemModule,
     CartItemModule,
+    SpacesModule,
   ],
   controllers: [AppController],
-  providers: [entityExistsConstraint],
+  providers: [entityExistsConstraint, isInSpaceConstraint],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

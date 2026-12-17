@@ -33,6 +33,13 @@ export class CartItemController {
     return await this.cartItemService.createCartItem(cartItem, user.id);
   }
 
+  @Get("mine")
+  @ApiOperation({ operationId: "getUserCart" })
+  @ApiResponseDecorator([CartItemDto])
+  async getUserCart(@CurrentUser() user: UserDto) {
+    return await this.cartItemService.getUserCart(user.id);
+  }
+
   @Get(":id")
   @ApiOperation({ operationId: "getCartItemById" })
   @ApiParam({ name: "id", type: Number })

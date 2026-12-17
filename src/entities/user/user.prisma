@@ -24,6 +24,6 @@ model User {
   updatedOrders    Order[]?  @relation("order_updated_by")
 
   cart    CartItem[]? @relation("cart_item_created_by")
-
+  space    Space[] @relation("space_users")
   @@map("users")
 }

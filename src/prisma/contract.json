@@ -28,6 +28,14 @@
       "model": "Product",
       "namespace": "public"
     },
+    "space_users": {
+      "model": "SpaceUser",
+      "namespace": "public"
+    },
+    "spaces": {
+      "model": "Space",
+      "namespace": "public"
+    },
     "users": {
       "model": "User",
       "namespace": "public"
@@ -479,6 +487,21 @@
                   "namespace": "public"
                 }
               },
+              "spaces": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "imageId"
+                  ]
+                },
+                "to": {
+                  "model": "Space",
+                  "namespace": "public"
+                }
+              },
               "updatedBy": {
                 "cardinality": "N:1",
                 "nullable": true,
@@ -579,6 +602,13 @@
                   "kind": "scalar"
                 }
               },
+              "spaceId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
               "status": {
                 "nullable": false,
                 "type": {
@@ -636,6 +666,22 @@
                   "namespace": "public"
                 }
               },
+              "space": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "spaceId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Space",
+                  "namespace": "public"
+                }
+              },
               "updatedBy": {
                 "cardinality": "N:1",
                 "nullable": true,
@@ -669,6 +715,9 @@
                 },
                 "id": {
                   "column": "id"
+                },
+                "spaceId": {
+                  "column": "space_id"
                 },
                 "status": {
                   "column": "status"
@@ -1045,6 +1094,313 @@
               "table": "products"
             }
           },
+          "Space": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "createdById": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "deletedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "imageId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "parentSpaceId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "updatedById": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "urlName": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "childSpaces": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "parentSpaceId"
+                  ]
+                },
+                "to": {
+                  "model": "Space",
+                  "namespace": "public"
+                }
+              },
+              "createdBy": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "createdById"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              },
+              "image": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "imageId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Image",
+                  "namespace": "public"
+                }
+              },
+              "orders": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "spaceId"
+                  ]
+                },
+                "to": {
+                  "model": "Order",
+                  "namespace": "public"
+                }
+              },
+              "parentSpace": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "parentSpaceId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Space",
+                  "namespace": "public"
+                }
+              },
+              "updatedBy": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "updatedById"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              },
+              "users": {
+                "cardinality": "N:M",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "space_id"
+                  ]
+                },
+                "through": {
+                  "childColumns": [
+                    "user_id"
+                  ],
+                  "namespaceId": "public",
+                  "parentColumns": [
+                    "space_id"
+                  ],
+                  "table": "space_users",
+                  "targetColumns": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "createdById": {
+                  "column": "created_by"
+                },
+                "deletedAt": {
+                  "column": "deleted_at"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "imageId": {
+                  "column": "image_id"
+                },
+                "name": {
+                  "column": "name"
+                },
+                "parentSpaceId": {
+                  "column": "parent_space_id"
+                },
+                "updatedAt": {
+                  "column": "updated_at"
+                },
+                "updatedById": {
+                  "column": "updated_by"
+                },
+                "urlName": {
+                  "column": "url_name"
+                }
+              },
+              "namespaceId": "public",
+              "table": "spaces"
+            }
+          },
+          "SpaceUser": {
+            "fields": {
+              "spaceId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "space": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "spaceId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Space",
+                  "namespace": "public"
+                }
+              },
+              "user": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "spaceId": {
+                  "column": "space_id"
+                },
+                "userId": {
+                  "column": "user_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "space_users"
+            }
+          },
           "User": {
             "fields": {
               "createdAt": {
@@ -1154,6 +1510,34 @@
                 },
                 "to": {
                   "model": "Product",
+                  "namespace": "public"
+                }
+              },
+              "space": {
+                "cardinality": "N:M",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "user_id"
+                  ]
+                },
+                "through": {
+                  "childColumns": [
+                    "space_id"
+                  ],
+                  "namespaceId": "public",
+                  "parentColumns": [
+                    "user_id"
+                  ],
+                  "table": "space_users",
+                  "targetColumns": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Space",
                   "namespace": "public"
                 }
               },
@@ -2104,6 +2488,15 @@
                   },
                   "nullable": false
                 },
+                "space_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 1
+                  },
+                  "nullable": false
+                },
                 "status": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -2126,7 +2519,26 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "order_created_By_e13bb8bf"
+                    "name": "orders_space_id_idx_5ce13788"
+                  },
+                  "source": {
+                    "columns": [
+                      "space_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "orders"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "spaces"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "orders_created_by_idx_e13bb8bf"
                   },
                   "source": {
                     "columns": [
@@ -2145,7 +2557,7 @@
                 },
                 {
                   "index": {
-                    "name": "order_updated_by_65a72f86"
+                    "name": "orders_updated_by_idx_65a72f86"
                   },
                   "source": {
                     "columns": [
@@ -2168,16 +2580,24 @@
                   "columns": [
                     "created_by"
                   ],
-                  "name": "order_created_By_e13bb8bf",
-                  "prefix": "order_created_By",
+                  "name": "orders_created_by_idx_e13bb8bf",
+                  "prefix": "orders_created_by_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "space_id"
+                  ],
+                  "name": "orders_space_id_idx_5ce13788",
+                  "prefix": "orders_space_id_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "updated_by"
                   ],
-                  "name": "order_updated_by_65a72f86",
-                  "prefix": "order_updated_by",
+                  "name": "orders_updated_by_idx_65a72f86",
+                  "prefix": "orders_updated_by_idx",
                   "unique": false
                 }
               ],
@@ -2345,6 +2765,274 @@
               },
               "uniques": []
             },
+            "space_users": {
+              "columns": {
+                "space_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "user_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "space_users_user_id_idx_6c952402"
+                  },
+                  "source": {
+                    "columns": [
+                      "user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "space_users"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "space_users_space_id_idx_5ce13788"
+                  },
+                  "source": {
+                    "columns": [
+                      "space_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "space_users"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "spaces"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "space_id"
+                  ],
+                  "name": "space_users_space_id_idx_5ce13788",
+                  "prefix": "space_users_space_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "user_id"
+                  ],
+                  "name": "space_users_user_id_idx_6c952402",
+                  "prefix": "space_users_user_id_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "user_id",
+                  "space_id"
+                ]
+              },
+              "uniques": []
+            },
+            "spaces": {
+              "columns": {
+                "created_at": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "created_by": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "deleted_at": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "image_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "parent_space_id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "updated_at": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "updated_by": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "url_name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "spaces_image_id_idx_07d46388"
+                  },
+                  "name": "group_image_fkey",
+                  "source": {
+                    "columns": [
+                      "image_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "spaces"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "images"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "spaces_created_by_idx_e13bb8bf"
+                  },
+                  "name": "space_created_by_fkey",
+                  "source": {
+                    "columns": [
+                      "created_by"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "spaces"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "spaces_updated_by_idx_65a72f86"
+                  },
+                  "name": "space_updated_by_fkey",
+                  "source": {
+                    "columns": [
+                      "updated_by"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "spaces"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "spaces_parent_space_id_idx_985fa070"
+                  },
+                  "source": {
+                    "columns": [
+                      "parent_space_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "spaces"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "spaces"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "created_by"
+                  ],
+                  "name": "spaces_created_by_idx_e13bb8bf",
+                  "prefix": "spaces_created_by_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "image_id"
+                  ],
+                  "name": "spaces_image_id_idx_07d46388",
+                  "prefix": "spaces_image_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "parent_space_id"
+                  ],
+                  "name": "spaces_parent_space_id_idx_985fa070",
+                  "prefix": "spaces_parent_space_id_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "updated_by"
+                  ],
+                  "name": "spaces_updated_by_idx_65a72f86",
+                  "prefix": "spaces_updated_by_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ],
+                "name": "space_pkey"
+              },
+              "uniques": []
+            },
             "users": {
               "columns": {
                 "created_at": {
@@ -2483,7 +3171,7 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "variant_created_by_e13bb8bf"
+                    "name": "variants_created_by_idx_e13bb8bf"
                   },
                   "source": {
                     "columns": [
@@ -2521,7 +3209,7 @@
                 },
                 {
                   "index": {
-                    "name": "variant_created_from_22a2b7d2"
+                    "name": "variants_product_id_idx_22a2b7d2"
                   },
                   "source": {
                     "columns": [
@@ -2544,16 +3232,16 @@
                   "columns": [
                     "created_by"
                   ],
-                  "name": "variant_created_by_e13bb8bf",
-                  "prefix": "variant_created_by",
+                  "name": "variants_created_by_idx_e13bb8bf",
+                  "prefix": "variants_created_by_idx",
                   "unique": false
                 },
                 {
                   "columns": [
                     "product_id"
                   ],
-                  "name": "variant_created_from_22a2b7d2",
-                  "prefix": "variant_created_from",
+                  "name": "variants_product_id_idx_22a2b7d2",
+                  "prefix": "variants_product_id_idx",
                   "unique": false
                 },
                 {
@@ -2585,10 +3273,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "8284f21078707020412ad4bb9e2ff78d6316d3af81b997dced464f9779650e6c"
+    "storageHash": "833644d47f827095316a6bae9a1da750dec435d81cd1cdf293e508ed23aaed6f"
   },
   "execution": {
-    "executionHash": "fe96dfcbe0890ab0f6edc32a3d4c0d44bc0b956164aca5a656742f91c68f418c",
+    "executionHash": "94a22774bb547c83a674430784adb676b92b02f2c4aa57213db45f17b0c57a94",
     "mutations": {
       "defaults": [
         {
@@ -2727,6 +3415,34 @@
           },
           "ref": {
             "entry": "products",
+            "field": "updated_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "spaces",
+            "field": "created_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "spaces",
             "field": "updated_at",
             "namespace": "public"
           }

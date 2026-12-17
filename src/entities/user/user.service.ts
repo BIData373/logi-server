@@ -19,25 +19,6 @@ export class UserService {
     });
   }
 
-  async getUserOrdersById(userId: number) {
-    return await this.prisma.orm.Order.where((order) =>
-      order.createdById.eq(userId),
-    )
-      .include("orderItems", (orderItems) =>
-        orderItems.include("variant", (variant) =>
-          variant.include("product", (product) => product.include("images")),
-        ),
-      )
-      .all();
-  }
-
-  async getUserCart(userId: number) {
-    return await this.prisma.orm.CartItem.include("variant", (variant) =>
-      variant.include("product", (product) => product.include("images")),
-    )
-      .where((item) => item.createdById.eq(userId))
-      .all();
-  }
   async upsertUser(user: CreateUserDto) {
     return await this.prisma.orm.User.upsert({
       create: user,

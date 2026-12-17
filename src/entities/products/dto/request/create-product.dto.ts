@@ -15,7 +15,7 @@ export class CreateProductDto {
   @ApiPropertyOptional({ type: Number, isArray: true })
   @IsArray()
   @IsPositive({ each: true })
-  @EntityExists("Image", { each: true })
+  @EntityExists("Image")
   imagesToAdd: number[];
 
   @ApiProperty({ type: Number })
