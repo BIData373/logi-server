@@ -59,14 +59,9 @@ export class entityExistsConstraint implements ValidatorConstraintInterface {
         throw new NotFoundException(`entities not exists ${notExists} `);
 
       if (validationArguments?.object instanceof GetContextDto) {
-        let object;
-        let str = "";
-
-        if (entities.length > 1) {
-          str = "s";
-          object = entities;
-        } else object = entities[0];
-
+        const isArray = entities.length > 1;
+        const object = isArray ? entities : entities[0];
+        const str = isArray ? "s" : "";
         const dto = validationArguments?.object as IContext<object>;
         const key =
           entityClass.charAt(0).toLowerCase() + entityClass.slice(1) + str;
