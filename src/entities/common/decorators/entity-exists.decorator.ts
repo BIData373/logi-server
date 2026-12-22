@@ -51,11 +51,11 @@ export class EntityExistsConstraint implements ValidatorConstraintInterface {
           contextKey?: string,
         ];
       const orm = this.prisma.orm[entityClass] as unknown as ModelAccessor;
-      let query = orm;
 
-      for (const relation of includes ?? []) {
-        query = query.include(relation);
-      }
+      const query = (includes ?? []).reduce(
+        (acc, relation) => acc.include(relation),
+        orm,
+      );
 
       const entities = await query.where((p) => p.id.in(arr)).all();
       // add in a callback to generate find args, allowing each decorator to technically change the query, allowing for scope calls and potentially permission checks in the future

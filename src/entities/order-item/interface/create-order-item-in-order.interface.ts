@@ -1,4 +1,4 @@
-export interface CreateOrderItemInOrderInterface {
+export interface IOrderItem {
   quantity: number;
 
   variantId: number;

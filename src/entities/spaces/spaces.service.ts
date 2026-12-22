@@ -19,7 +19,7 @@ export class SpacesService {
       createdById,
       ...space,
       users: (users) => users.connect({ id: createdById }),
-      parentSpaceId: typeof parentSpaceId === "number" ? parentSpaceId : null,
+      ...(parentSpaceId && { parentSpaceId }),
     });
   }
 
@@ -30,11 +30,7 @@ export class SpacesService {
       .all();
   }
 
-  async wouldCreateCycle(
-    parentId: number,
-    childId: number,
-    reverse: boolean = false,
-  ) {
+  async wouldCreateCycle(parentId: number, childId: number) {
     if (parentId === childId) return true;
     const spaceCheck = this.prisma.db.raw.sql`WITH RECURSIVE ancestors AS (
       SELECT id, "parent_space_id"

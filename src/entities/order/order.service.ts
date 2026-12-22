@@ -4,14 +4,14 @@ import type { UpdateOrderDto } from "./dto/request/update-order.dto.js";
 import type { CreateOrderDto } from "./dto/request/create-order.dto.js";
 import { CreateOrderItemDto } from "../order-item/dto/request/create-order-item.dto.js";
 import type { CartItemDto } from "../cart-item/dto/response/cart-item.dto.js";
-import type { CreateOrderItemInOrderInterface } from "../order-item/interface/create-order-item-in-order.interface.js";
+import type { IOrderItem } from "../order-item/interface/create-order-item-in-order.interface.js";
 
 @Injectable()
 export class OrderService {
   transformCartItemToOrderItems(
     cartItems: CartItemDto[],
     createdBy: number,
-  ): CreateOrderItemInOrderInterface[] {
+  ): IOrderItem[] {
     return cartItems.map(
       ({ quantity, variantId, createdById: cartItemCreatedBy }) => {
         if (cartItemCreatedBy === createdBy)
@@ -61,7 +61,7 @@ export class OrderService {
   }
 
   async deleteOrder(id: number) {
-    const result = await this.prisma.db.transaction(async (tx) => {
+    return await this.prisma.db.transaction(async (tx) => {
       tx.orm.public.OrderItem.where({ orderId: id }).updateAll({
         deletedAt: new Date(),
       });
