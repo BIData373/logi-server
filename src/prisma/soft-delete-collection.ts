@@ -1,9 +1,6 @@
 import { Collection } from "@prisma/orm-postgres/orm-client";
+import type { softDeleteModels } from "../entities/common/types/models.type";
 import type { Contract } from "./contract";
-import type {
-  ModelName,
-  softDeleteModels,
-} from "../entities/common/types/models.type";
 import contract from "./contract.json" with { type: "json" };
 
 export class softDeleteCollection<

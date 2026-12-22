@@ -29,6 +29,6 @@ export class CreateSpaceDto extends GetContextDto<IParentSpaceContext> {
   @ApiPropertyOptional()
   @IsOptional()
   @IsInt()
-  @EntityExists("Space")
+  @EntityExists("Space", [], "parentSpace")
   parentSpaceId?: number;
 }

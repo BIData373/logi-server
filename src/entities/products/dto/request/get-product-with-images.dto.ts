@@ -9,6 +9,6 @@ export class GetProductWithImagesDto extends GetContextDto<{
 }> {
   @Type(() => Number)
   @IsPositive()
-  @EntityExists("Product", {}, ["images"])
+  @EntityExists("Product", ["images"])
   id: number;
 }

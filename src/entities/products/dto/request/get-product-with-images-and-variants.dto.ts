@@ -8,6 +8,6 @@ import type { IProductContext } from "../../interfaces/product-context.interface
 export class GetProductWithImagesAndVariantsDto extends GetContextDto<IProductContext> {
   @Type(() => Number)
   @IsPositive()
-  @EntityExists("Product", {}, ["images", "variants"])
+  @EntityExists("Product", ["images", "variants"])
   id: number;
 }

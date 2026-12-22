@@ -7,6 +7,6 @@ import type { ProductDto } from "../response/product.dto.js";
 export class GetProductDto extends GetContextDto<{ product: ProductDto }> {
   @Type(() => Number)
   @IsPositive()
-  @EntityExists("Product", {}, ["variants"])
+  @EntityExists("Product", ["variants"])
   id: number;
 }

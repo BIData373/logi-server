@@ -44,10 +44,12 @@ export class EntityExistsConstraint implements ValidatorConstraintInterface {
         );
         return false;
       }
-      const [entityClass, includes] = validationArguments?.constraints as [
-        ModelName,
-        Relations<ModelName>[],
-      ];
+      const [entityClass, includes, contextKey] =
+        validationArguments?.constraints as [
+          ModelName,
+          Relations<ModelName>[],
+          contextKey?: string,
+        ];
       const orm = this.prisma.orm[entityClass] as unknown as ModelAccessor;
       let query = orm;
 
@@ -77,6 +79,7 @@ export class EntityExistsConstraint implements ValidatorConstraintInterface {
           const str = isArray ? "s" : "";
           const dto = validationArguments?.object as IContext<object>;
           const key =
+            contextKey ??
             entityClass.charAt(0).toLowerCase() + entityClass.slice(1) + str;
           dto.context = Object.assign({}, dto.context, {
             [key]: object,
@@ -105,15 +108,16 @@ export class EntityExistsConstraint implements ValidatorConstraintInterface {
 
 export function EntityExists<T extends ModelName>(
   entityClass: T,
-  options?: ValidationOptions,
   includes?: Relations<T>[],
+  contextKey?: string,
+  options?: ValidationOptions,
 ) {
   return function (object: Object, propertyName: string) {
     registerDecorator({
       target: object.constructor,
       propertyName: propertyName,
       options: options,
-      constraints: [entityClass, includes],
+      constraints: [entityClass, includes, contextKey],
       validator: EntityExistsConstraint,
     });
   };
