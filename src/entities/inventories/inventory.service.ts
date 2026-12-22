@@ -21,7 +21,6 @@ export class InventoryService {
   ) {
     if (context?.space?.inventory)
       throw new ConflictException("only one inventory per space");
-
     if (!Array.isArray(variantsToAdd)) variantsToAdd = [];
     return await this.prisma.orm.Inventory.create({
       createdById,
@@ -36,14 +35,14 @@ export class InventoryService {
     { variants, ...updates }: UpdateInventoryDto,
     userId: number,
   ) {
-    const oldvariants =
+    const oldVariants =
       context.inventory.variants?.map((variant) => variant.id) ?? [];
 
     let variantsToDelete: number[] = [];
     let variantsToAdd: number[] = [];
     if (variants) {
-      variantsToDelete = lodash.difference(oldvariants, variants);
-      variantsToAdd = lodash.difference(variants, oldvariants);
+      variantsToDelete = lodash.difference(oldVariants, variants);
+      variantsToAdd = lodash.difference(variants, oldVariants);
     }
 
     return await this.prisma.db.transaction(async (tx) => {

@@ -29,11 +29,11 @@ export class SpacesService {
       .include("childSpaces")
       .all();
   }
-  async getSpace(SpaceId: number) {
+  async getSpace(spaceId: number) {
     return await this.prisma.orm.Space.include("image")
       .include("inventory", (inventory) => inventory.include("variants"))
       .include("childSpaces")
-      .where({ id: SpaceId })
+      .where({ id: spaceId })
       .first();
   }
 

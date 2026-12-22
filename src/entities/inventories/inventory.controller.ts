@@ -11,7 +11,7 @@ import {
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
 import { ApiResponseDecorator } from "../common/decorators/api-response.decorator.js";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
-import type { UserDto } from "../user/dto/response/user.dto.js";
+import { UserDto } from "../user/dto/response/user.dto.js";
 import { CreateInventoryDto } from "./dto/request/create-inventory.dto.js";
 import { GetInventoryWithVariantsDto } from "./dto/request/get-inventory-with-variants.dto.js";
 import { GetInventoryDto } from "./dto/request/get-inventory.dto.js";
@@ -21,7 +21,7 @@ import { InventoryService } from "./inventory.service.js";
 
 @Controller("inventories")
 export class InventoryController {
-  constructor(private readonly service: InventoryService) {}
+  constructor(private readonly inventoryService: InventoryService) {}
 
   @Post()
   @ApiBody({ type: CreateInventoryDto })
@@ -31,14 +31,14 @@ export class InventoryController {
     @CurrentUser() user: UserDto,
     @Body() inventory: CreateInventoryDto,
   ) {
-    return await this.service.createInventory(inventory, user.id);
+    return await this.inventoryService.createInventory(inventory, user.id);
   }
 
   @Get()
   @ApiOperation({ operationId: "getAllInventories" })
   @ApiResponseDecorator([InventoryDto])
   async getAllInventories() {
-    return await this.service.findAll();
+    return await this.inventoryService.findAll();
   }
 
   @Get("/:id")
@@ -49,9 +49,9 @@ export class InventoryController {
     return context.inventory;
   }
 
+  @Patch("/:id")
   @ApiBody({ type: UpdateInventoryDto })
   @ApiParam({ name: "id", type: Number })
-  @Patch("/:id")
   @ApiOperation({ operationId: "updateInventory" })
   @ApiResponseDecorator(InventoryDto)
   async updateInventory(
@@ -59,7 +59,11 @@ export class InventoryController {
     @Body() body: UpdateInventoryDto,
     @CurrentUser() user: UserDto,
   ) {
-    return await this.service.updateInventory(inventory, body, user.id);
+    return await this.inventoryService.updateInventory(
+      inventory,
+      body,
+      user.id,
+    );
   }
 
   @Delete("/:id")
@@ -67,6 +71,6 @@ export class InventoryController {
   @ApiOperation({ operationId: "deleteInventory" })
   @ApiResponseDecorator(InventoryDto)
   async deleteInventory(@Param() inventory: GetInventoryDto) {
-    return await this.service.deleteInventory(inventory.id);
+    return await this.inventoryService.deleteInventory(inventory.id);
   }
 }

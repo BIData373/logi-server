@@ -35,7 +35,7 @@ export class SpaceDto extends MetaFieldsDto {
   @Type(() => SpaceDto)
   childSpaces: SpaceDto[];
 
-  @ExposeProperty({ type: InventoryDto })
+  @ExposeProperty({ type: InventoryDto, nullable: true })
   @Type(() => InventoryDto)
-  inventory: InventoryDto;
+  inventory?: InventoryDto;
 }
