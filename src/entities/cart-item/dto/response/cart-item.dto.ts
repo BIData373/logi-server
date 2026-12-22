@@ -8,7 +8,7 @@ export class CartItemDto {
   id: number;
 
   @ExposeProperty()
-  createdBy: number;
+  createdById: number;
 
   @ExposeProperty()
   variantId: number;

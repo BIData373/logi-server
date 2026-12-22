@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'833644d47f827095316a6bae9a1da750dec435d81cd1cdf293e508ed23aaed6f'>;
+  StorageHashBase<'a7dd9b77619ff666fa0d8fce7db1d6ba764f7634db98d7bd9c9d9b16d9264ebc'>;
 export type ExecutionHash =
   ExecutionHashBase<'94a22774bb547c83a674430784adb676b92b02f2c4aa57213db45f17b0c57a94'>;
 export type ProfileHash =
@@ -1054,10 +1054,6 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'pg/int4@1', 1>;
-                  };
                   readonly many: false;
                 };
                 readonly status: {
@@ -1398,7 +1394,7 @@ type ContractBase = Omit<
                 };
               };
               primaryKey: { readonly columns: readonly ['id']; readonly name: 'space_pkey' };
-              uniques: readonly [];
+              uniques: readonly [{ readonly columns: readonly ['url_name'] }];
               indexes: readonly [
                 {
                   readonly name: 'spaces_created_by_idx_e13bb8bf';
@@ -1437,7 +1433,7 @@ type ContractBase = Omit<
                     readonly tableName: 'images';
                     readonly columns: readonly ['id'];
                   };
-                  readonly name: 'group_image_fkey';
+                  readonly name: 'space_image_fkey';
                 },
                 {
                   readonly source: {

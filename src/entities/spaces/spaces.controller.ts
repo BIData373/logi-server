@@ -19,7 +19,7 @@ import { SpacesService } from "./spaces.service.js";
 import { UpdateSpaceDto } from "./dto/request/update-space.dto.js";
 import { GetSpaceWithRelationsDto } from "./dto/request/get-space-with-relations.dto.js";
 import { GetSpaceDto } from "./dto/request/get-space.dto.js";
-import { addUserToContext } from "../common/interceptors/add-user-to-context.interceptor.js";
+import { AddUserToContext } from "../common/interceptors/add-user-to-context.interceptor.js";
 import { GetAuthorizedSpaceDto } from "./dto/request/get-autorized-space.dto.js";
 
 @Controller("spaces")
@@ -41,12 +41,12 @@ export class SpacesController {
   }
 
   @Get(":id")
-  @UseInterceptors(addUserToContext)
+  @UseInterceptors(AddUserToContext)
   @ApiParam({ name: "id", type: Number })
-  @ApiOperation({ operationId: "GetSpace" })
+  @ApiOperation({ operationId: "getSpace" })
   @ApiResponseDecorator(SpaceDto)
   async getSpace(@Param() space: GetAuthorizedSpaceDto) {
-    return await space.context.space;
+    return space.context.space;
   }
 
   @Patch("/:id")
@@ -57,9 +57,9 @@ export class SpacesController {
   async update(
     @Param() space: GetSpaceWithRelationsDto,
     @Body() body: UpdateSpaceDto,
-    @CurrentUser() user: UserDto,
+    @CurrentUser() { id }: UserDto,
   ) {
-    return await this.spacesService.update(space, body, user.id);
+    return await this.spacesService.update(space, body, id);
   }
 
   @Delete("/:id")

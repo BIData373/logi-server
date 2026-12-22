@@ -1,10 +1,10 @@
 import { Global, Module } from "@nestjs/common";
 import { PrismaService } from "./prisma.service.js";
-import { entityExistsConstraint } from "./entities/common/decorators/entity-exists.decorator.js";
+import { EntityExistsConstraint } from "./entities/common/decorators/entity-exists.decorator.js";
 
 @Global()
 @Module({
-  providers: [PrismaService, entityExistsConstraint],
-  exports: [PrismaService, entityExistsConstraint],
+  providers: [PrismaService, EntityExistsConstraint],
+  exports: [PrismaService, EntityExistsConstraint],
 })
 export class PrismaModule {}

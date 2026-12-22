@@ -12,7 +12,7 @@ import {
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
 import { ApiResponseDecorator } from "../common/decorators/api-response.decorator.js";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
-import { addUserToContext } from "../common/interceptors/add-user-to-context.interceptor.js";
+import { AddUserToContext } from "../common/interceptors/add-user-to-context.interceptor.js";
 import type { UserDto } from "../user/dto/response/user.dto.js";
 import { CreateOrderDto } from "./dto/request/create-order.dto.js";
 import { GetOrderDto } from "./dto/request/get-order.dto.js";
@@ -25,7 +25,7 @@ export class OrderController {
   constructor(private readonly orderService: OrderService) {}
   @Post()
   @ApiBody({ type: CreateOrderDto })
-  @UseInterceptors(addUserToContext)
+  @UseInterceptors(AddUserToContext)
   @ApiOperation({ operationId: "createOrder" })
   @ApiResponseDecorator(OrderDto, HttpStatus.CREATED)
   async createOrder(

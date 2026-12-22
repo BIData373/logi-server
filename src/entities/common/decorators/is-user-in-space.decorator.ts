@@ -8,15 +8,12 @@ import {
 } from "class-validator";
 import type { ISpaceUserContext } from "../intrfaces/space-user-context.intreface.js";
 import type { Relations } from "../types/relation-name.type.js";
-import { entityExistsConstraint } from "./entity-exists.decorator.js";
-type ModelAccessor = {
-  first(filter: { id: number }): Promise<unknown | null>;
-  include(object: string): ModelAccessor;
-};
+import { EntityExistsConstraint } from "./entity-exists.decorator.js";
+
 @ValidatorConstraint({ async: true })
 @Injectable()
-export class isInSpaceConstraint implements ValidatorConstraintInterface {
-  constructor(private readonly entityExists: entityExistsConstraint) {}
+export class IsInSpaceConstraint implements ValidatorConstraintInterface {
+  constructor(private readonly entityExists: EntityExistsConstraint) {}
   async validate(id: number, validationArguments?: ValidationArguments) {
     const exists = await this.entityExists.validate(id, validationArguments);
 
@@ -27,10 +24,7 @@ export class isInSpaceConstraint implements ValidatorConstraintInterface {
     const object = validationArguments?.object as ISpaceUserContext;
     const users = object.context.space.users;
 
-    if (
-      object.context.space.users.length === 0 ||
-      !users.some((u) => u.id === object.context.user.id)
-    )
+    if (!users.some((u) => u.id === object.context.user.id))
       throw new ForbiddenException("user not in space");
     else return true;
   }
@@ -54,7 +48,7 @@ export function IsUserInSpace(
       propertyName,
       options,
       constraints: ["Space", relations], // אותו פורמט ש-entityExistsConstraint מצפה לו
-      validator: isInSpaceConstraint,
+      validator: IsInSpaceConstraint,
     });
   };
 }
