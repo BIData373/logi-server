@@ -6,7 +6,13 @@ import { GetContextDto } from "../../../common/dto/request/get-context.dto.js";
 import type { ISpaceContext } from "../../interfaces/space-context.interface.js";
 
 export class GetSpaceWithRelationsDto extends GetContextDto<ISpaceContext> {
-  @EntityExists("Space", ["image", "childSpaces", "parentSpace", "users"])
+  @EntityExists("Space", [
+    "image",
+    "childSpaces",
+    "parentSpace",
+    "users",
+    "inventory",
+  ])
   @Type(() => Number)
   @IsPositive()
   id: number;

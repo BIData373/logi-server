@@ -5,7 +5,7 @@ import { GetContextDto } from "../../../common/dto/request/get-context.dto.js";
 import type { ISpaceContext } from "../../interfaces/space-context.interface.js";
 
 export class GetAuthorizedSpaceDto extends GetContextDto<ISpaceContext> {
-  @IsUserInSpace(["image", "childSpaces", "parentSpace"])
+  @IsUserInSpace(["image", "childSpaces", "parentSpace", "inventory"])
   @Type(() => Number)
   @IsPositive()
   id: number;
