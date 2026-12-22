@@ -35,7 +35,7 @@ export class InventoryController {
   }
 
   @Get()
-  @ApiOperation({ operationId: "getAllInventories" })
+  @ApiOperation({ operationId: "listInventories" })
   @ApiResponseDecorator([InventoryDto])
   async getAllInventories() {
     return await this.inventoryService.findAll();

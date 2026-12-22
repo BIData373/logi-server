@@ -37,5 +37,5 @@ export class SpaceDto extends MetaFieldsDto {
 
   @ExposeProperty({ type: InventoryDto, nullable: true })
   @Type(() => InventoryDto)
-  inventory?: InventoryDto;
+  inventory?: InventoryDto | null;
 }

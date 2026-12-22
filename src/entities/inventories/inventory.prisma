@@ -10,7 +10,7 @@ model Inventory {
   updatedAt  DateTime?  @onUpdate(now()) @map("updated_at")
   deletedAt  DateTime? @map("deleted_at")
   
-  variants     Variant[]  
+  variants     Variant[] 
   
   createdById  Int       @map("created_by")
   createdBy      User     @relation(name:"inventory_created_by",fields: [createdById], references: [id], map: "inventories_created_by_fkey")

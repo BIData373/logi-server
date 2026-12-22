@@ -1,6 +1,6 @@
 import { OmitType, PartialType } from "@nestjs/swagger";
 import { CreateInventoryDto } from "./create-inventory.dto.js";
 
-export class UpdateInventoryDto extends OmitType(CreateInventoryDto, [
-  "spaceId",
-]) {}
+export class UpdateInventoryDto extends PartialType(
+  OmitType(CreateInventoryDto, ["spaceId"]),
+) {}

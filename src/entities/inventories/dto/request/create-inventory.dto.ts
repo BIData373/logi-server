@@ -20,6 +20,6 @@ export class CreateInventoryDto extends GetContextDto<ISpaceContext> {
 
   @ApiProperty()
   @IsId()
-  @EntityExists("Space")
+  @EntityExists("Space", ["inventory"])
   spaceId: number;
 }

@@ -1,11 +1,10 @@
-import { ConflictException, Inject, Injectable } from "@nestjs/common";
+import { ConflictException, Injectable } from "@nestjs/common";
+import lodash from "lodash";
 import { PrismaService } from "../../prisma.service.js";
 import { transformToIdArray } from "../common/functions/transform-array.js";
-import type { UpdateInventoryDto } from "./dto/request/update-inventory.dto.js";
 import type { CreateInventoryDto } from "./dto/request/create-inventory.dto.js";
-import type { GetInventoryDto } from "./dto/request/get-inventory.dto.js";
-import lodash, { update } from "lodash";
 import type { GetInventoryWithVariantsDto } from "./dto/request/get-inventory-with-variants.dto.js";
+import type { UpdateInventoryDto } from "./dto/request/update-inventory.dto.js";
 
 @Injectable()
 export class InventoryService {
@@ -21,7 +20,6 @@ export class InventoryService {
   ) {
     if (context?.space?.inventory)
       throw new ConflictException("only one inventory per space");
-    if (!Array.isArray(variantsToAdd)) variantsToAdd = [];
     return await this.prisma.orm.Inventory.create({
       createdById,
       ...inventory,
@@ -37,7 +35,6 @@ export class InventoryService {
   ) {
     const oldVariants =
       context.inventory.variants?.map((variant) => variant.id) ?? [];
-
     let variantsToDelete: number[] = [];
     let variantsToAdd: number[] = [];
     if (variants) {
@@ -46,32 +43,26 @@ export class InventoryService {
     }
 
     return await this.prisma.db.transaction(async (tx) => {
-      const updateInventory = await tx.orm.public.Inventory.where({
-        id,
-      }).update({
-        ...updates,
-        updatedById: userId,
-      });
-
-      let removedVariants;
       if (variantsToDelete?.length) {
-        removedVariants = await tx.orm.public.Inventory.where({ id }).update({
+        await tx.orm.public.Inventory.where({ id }).update({
           variants: (variants) =>
             variants.disconnect(transformToIdArray(variantsToDelete)),
         });
       }
 
-      let addedVariants;
-      if (variantsToAdd.length) {
-        addedVariants = await tx.orm.public.Inventory.where({ id })
-          .include("variants")
-          .update({
-            variants: (variants) =>
-              variants.connect(transformToIdArray(variantsToAdd)),
-          });
-      }
+      const updateInventory = await tx.orm.public.Inventory.where({
+        id,
+      })
+        .include("variants")
+        .update({
+          ...updates,
+          updatedById: userId,
+          ...(variantsToAdd.length > 0 && {
+            variants: (v) => v.connect(transformToIdArray(variantsToAdd)),
+          }),
+        });
 
-      return { ...addedVariants, ...removedVariants, ...updateInventory };
+      return updateInventory;
     });
   }
 

@@ -29,6 +29,7 @@ export class SpacesService {
       .include("childSpaces")
       .all();
   }
+
   async getSpace(spaceId: number) {
     return await this.prisma.orm.Space.include("image")
       .include("inventory", (inventory) => inventory.include("variants"))
