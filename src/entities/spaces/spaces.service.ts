@@ -1,13 +1,10 @@
 import { BadRequestException, Injectable } from "@nestjs/common";
-import { CreateSpaceDto } from "./dto/request/create-space.dto.js";
+import lodash from "lodash";
 import { PrismaService } from "../../prisma.service.js";
+import { transformToIdArray } from "../common/functions/transform-array.js";
+import { CreateSpaceDto } from "./dto/request/create-space.dto.js";
 import { GetSpaceWithRelationsDto } from "./dto/request/get-space-with-relations.dto.js";
 import { UpdateSpaceDto } from "./dto/request/update-space.dto.js";
-import lodash from "lodash";
-import { transformToIdArray } from "../common/functions/transform-array.js";
-import type { PostgresTransactionContext } from "@prisma/orm-postgres/runtime";
-import type { Contract } from "@prisma/composer";
-import type { softDeleteCollection } from "../../prisma/soft-delete-collection.js";
 
 @Injectable()
 export class SpacesService {
