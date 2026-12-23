@@ -24,8 +24,7 @@ model Image {
   updatedById Int?       @map("updated_by")
   updatedBy     User?     @relation("image_updated_by",fields: [updatedById], references: [id], map: "images_updated_by_fkey")
 
-  @@index([createdById], name: "images_created_by_idx")
-  @@index([productId], name: "images_product_id_idx")
+  spaces Space[] @relation("space_image")
   
   @@map("images")
 }

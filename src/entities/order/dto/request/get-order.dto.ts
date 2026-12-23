@@ -7,6 +7,6 @@ import type { OrderDto } from "../response/order.dto.js";
 export class GetOrderDto extends GetContextDto<{ order: OrderDto }> {
   @Type(() => Number)
   @IsPositive()
-  @EntityExists("Order", {}, ["orderItems"])
+  @EntityExists("Order", ["orderItems"])
   id: number;
 }

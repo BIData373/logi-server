@@ -9,3 +9,5 @@ export type softDeleteModels = KeysMatching<
 type KeysMatching<T, V> = keyof {
   [K in keyof T as T[K] extends V ? K : never]: T[K];
 };
+
+export type ModelsWithId = KeysMatching<Models, { fields: { id: {} } }>;

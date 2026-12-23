@@ -7,6 +7,6 @@ import type { ICategoryWithImageContext } from "../../interfaces/categories-with
 export class GetCategoryWithImageDto extends GetContextDto<ICategoryWithImageContext> {
   @Type(() => Number)
   @IsPositive()
-  @EntityExists("Category", {}, ["image"])
+  @EntityExists("Category", ["image"])
   id: number;
 }

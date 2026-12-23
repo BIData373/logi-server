@@ -9,3 +9,4 @@ vscode/
 
 # Schemathesis test output
 /.schemathesis/
+src/plop/plopfile.mjs

@@ -36,4 +36,12 @@ export class CartItemService {
       deletedAt: new Date(),
     });
   }
+
+  async getUserCart(userId: number) {
+    return await this.prisma.orm.CartItem.include("variant", (variant) =>
+      variant.include("product", (product) => product.include("images")),
+    )
+      .where((item) => item.createdById.eq(userId))
+      .all();
+  }
 }

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "dropDefault.orders.space_id",
+    "label": "Drop default on \"orders\".\"space_id\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "space_id",
+        "table": "orders"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"space_id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "space_id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"space_id\" on \"orders\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop default on \"space_id\"",
+        "sql": "ALTER TABLE \"public\".\"orders\" ALTER COLUMN \"space_id\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"space_id\" has no default",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "space_id"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.spaces.spaces_url_name_key",
+    "label": "Add unique constraint on \"spaces\" (url_name)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "spaces_url_name_key",
+        "table": "spaces"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"spaces_url_name_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "spaces_url_name_key",
+          "public",
+          "\"public\".\"spaces\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"spaces_url_name_key\" on \"spaces\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"spaces_url_name_key\"",
+        "sql": "ALTER TABLE \"public\".\"spaces\" ADD CONSTRAINT \"spaces_url_name_key\" UNIQUE (\"url_name\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"spaces_url_name_key\" exists on (url_name)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "spaces_url_name_key",
+          "public",
+          "\"public\".\"spaces\"",
+          "u",
+          "[\"url_name\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.public.spaces.group_image_fkey.rename",
+    "label": "Rename foreign key \"group_image_fkey\" to \"space_image_fkey\" on \"spaces\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "space_image_fkey",
+        "table": "spaces"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"group_image_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "group_image_fkey",
+          "public",
+          "\"public\".\"spaces\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"group_image_fkey\" on \"spaces\""
+        }
+      },
+      {
+        "description": "ensure constraint \"space_image_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "space_image_fkey",
+          "public",
+          "\"public\".\"spaces\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"space_image_fkey\" on \"spaces\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename foreign key \"group_image_fkey\" to \"space_image_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"spaces\" RENAME CONSTRAINT \"group_image_fkey\" TO \"space_image_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"space_image_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "space_image_fkey",
+          "public",
+          "\"public\".\"spaces\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"space_image_fkey\" on \"spaces\""
+        }
+      },
+      {
+        "description": "verify constraint \"group_image_fkey\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "group_image_fkey",
+          "public",
+          "\"public\".\"spaces\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"group_image_fkey\" on \"spaces\""
+        }
+      }
+    ]
+  }
+]

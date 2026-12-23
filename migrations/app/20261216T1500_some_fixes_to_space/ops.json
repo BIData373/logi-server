@@ -1,0 +1,448 @@
+[
+  {
+    "id": "column.public.orders.space_id",
+    "label": "Add column \"space_id\" to \"orders\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "space_id",
+        "table": "orders"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"space_id\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "space_id"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"space_id\" on \"orders\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"space_id\"",
+        "sql": "ALTER TABLE \"public\".\"orders\" ADD COLUMN \"space_id\" int4 DEFAULT 1 NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"space_id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "space_id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"space_id\" on \"orders\""
+        }
+      },
+      {
+        "description": "verify column \"space_id\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "space_id",
+          "integer"
+        ]
+      },
+      {
+        "description": "verify column \"space_id\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "orders",
+          "space_id",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.orders.orders_space_id_idx_5ce13788",
+    "label": "Create index \"orders_space_id_idx_5ce13788\" on \"orders\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "orders_space_id_idx_5ce13788",
+        "table": "orders"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"orders_space_id_idx_5ce13788\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"orders_space_id_idx_5ce13788\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"orders_space_id_idx_5ce13788\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"orders_space_id_idx_5ce13788\"",
+        "sql": "CREATE INDEX \"orders_space_id_idx_5ce13788\" ON \"public\".\"orders\" (\"space_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"orders_space_id_idx_5ce13788\" exists on \"orders\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"orders_space_id_idx_5ce13788\"",
+          "i",
+          "I",
+          "\"public\".\"orders\"",
+          "btree",
+          "[\"space_id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.orders.orders_space_id_fkey",
+    "label": "Add foreign key \"orders_space_id_fkey\" on \"orders\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "orders_space_id_fkey",
+        "table": "orders"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"orders_space_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "orders_space_id_fkey",
+          "public",
+          "\"public\".\"orders\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"orders_space_id_fkey\" on \"orders\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"orders_space_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"orders\"\nADD CONSTRAINT \"orders_space_id_fkey\"\nFOREIGN KEY (\"space_id\")\nREFERENCES \"public\".\"spaces\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"orders_space_id_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "orders_space_id_fkey",
+          "public",
+          "\"public\".\"orders\"",
+          "f",
+          "[\"space_id\"]",
+          "\"public\".\"spaces\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.public.orders.order_created_By_e13bb8bf.rename",
+    "label": "Rename index \"order_created_By_e13bb8bf\" to \"orders_created_by_idx_e13bb8bf\" on \"orders\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "orders_created_by_idx_e13bb8bf",
+        "table": "orders"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"order_created_By_e13bb8bf\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"order_created_By_e13bb8bf\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"order_created_By_e13bb8bf\""
+        }
+      },
+      {
+        "description": "ensure index \"orders_created_by_idx_e13bb8bf\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"orders_created_by_idx_e13bb8bf\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"orders_created_by_idx_e13bb8bf\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"order_created_By_e13bb8bf\" to \"orders_created_by_idx_e13bb8bf\"",
+        "sql": "ALTER INDEX \"public\".\"order_created_By_e13bb8bf\" RENAME TO \"orders_created_by_idx_e13bb8bf\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"orders_created_by_idx_e13bb8bf\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"orders_created_by_idx_e13bb8bf\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"orders_created_by_idx_e13bb8bf\""
+        }
+      },
+      {
+        "description": "verify index \"order_created_By_e13bb8bf\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"order_created_By_e13bb8bf\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"order_created_By_e13bb8bf\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.public.orders.order_updated_by_65a72f86.rename",
+    "label": "Rename index \"order_updated_by_65a72f86\" to \"orders_updated_by_idx_65a72f86\" on \"orders\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "orders_updated_by_idx_65a72f86",
+        "table": "orders"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"order_updated_by_65a72f86\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"order_updated_by_65a72f86\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"order_updated_by_65a72f86\""
+        }
+      },
+      {
+        "description": "ensure index \"orders_updated_by_idx_65a72f86\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"orders_updated_by_idx_65a72f86\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"orders_updated_by_idx_65a72f86\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"order_updated_by_65a72f86\" to \"orders_updated_by_idx_65a72f86\"",
+        "sql": "ALTER INDEX \"public\".\"order_updated_by_65a72f86\" RENAME TO \"orders_updated_by_idx_65a72f86\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"orders_updated_by_idx_65a72f86\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"orders_updated_by_idx_65a72f86\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"orders_updated_by_idx_65a72f86\""
+        }
+      },
+      {
+        "description": "verify index \"order_updated_by_65a72f86\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"order_updated_by_65a72f86\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"order_updated_by_65a72f86\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.public.variants.variant_created_by_e13bb8bf.rename",
+    "label": "Rename index \"variant_created_by_e13bb8bf\" to \"variants_created_by_idx_e13bb8bf\" on \"variants\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "variants_created_by_idx_e13bb8bf",
+        "table": "variants"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"variant_created_by_e13bb8bf\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"variant_created_by_e13bb8bf\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"variant_created_by_e13bb8bf\""
+        }
+      },
+      {
+        "description": "ensure index \"variants_created_by_idx_e13bb8bf\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"variants_created_by_idx_e13bb8bf\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"variants_created_by_idx_e13bb8bf\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"variant_created_by_e13bb8bf\" to \"variants_created_by_idx_e13bb8bf\"",
+        "sql": "ALTER INDEX \"public\".\"variant_created_by_e13bb8bf\" RENAME TO \"variants_created_by_idx_e13bb8bf\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"variants_created_by_idx_e13bb8bf\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"variants_created_by_idx_e13bb8bf\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"variants_created_by_idx_e13bb8bf\""
+        }
+      },
+      {
+        "description": "verify index \"variant_created_by_e13bb8bf\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"variant_created_by_e13bb8bf\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"variant_created_by_e13bb8bf\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.public.variants.variant_created_from_22a2b7d2.rename",
+    "label": "Rename index \"variant_created_from_22a2b7d2\" to \"variants_product_id_idx_22a2b7d2\" on \"variants\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "variants_product_id_idx_22a2b7d2",
+        "table": "variants"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"variant_created_from_22a2b7d2\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"variant_created_from_22a2b7d2\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"variant_created_from_22a2b7d2\""
+        }
+      },
+      {
+        "description": "ensure index \"variants_product_id_idx_22a2b7d2\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"variants_product_id_idx_22a2b7d2\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"variants_product_id_idx_22a2b7d2\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"variant_created_from_22a2b7d2\" to \"variants_product_id_idx_22a2b7d2\"",
+        "sql": "ALTER INDEX \"public\".\"variant_created_from_22a2b7d2\" RENAME TO \"variants_product_id_idx_22a2b7d2\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"variants_product_id_idx_22a2b7d2\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"variants_product_id_idx_22a2b7d2\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"variants_product_id_idx_22a2b7d2\""
+        }
+      },
+      {
+        "description": "verify index \"variant_created_from_22a2b7d2\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"variant_created_from_22a2b7d2\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"variant_created_from_22a2b7d2\""
+        }
+      }
+    ]
+  }
+]
