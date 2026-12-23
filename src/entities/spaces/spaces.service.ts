@@ -30,6 +30,14 @@ export class SpacesService {
       .all();
   }
 
+  async getSpace(spaceId: number) {
+    return await this.prisma.orm.Space.include("image")
+      .include("inventory", (inventory) => inventory.include("variants"))
+      .include("childSpaces")
+      .where({ id: spaceId })
+      .first();
+  }
+
   async wouldCreateCycle(parentId: number, childId: number) {
     if (parentId === childId) return true;
     const spaceCheck = this.prisma.db.raw.sql`WITH RECURSIVE ancestors AS (

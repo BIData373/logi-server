@@ -18,7 +18,7 @@ import { GetCategoryDto } from "./dto/request/get-category.dto.js";
 import { UpdateCategoryDto } from "./dto/request/update-category.dto.js";
 import { CategoryWithImageDto } from "./dto/response/category-with-image.dto.js";
 import { CategoryDto } from "./dto/response/category.dto.js";
-import { GetCategoryWithImageDto } from "./dto/request/get-category-with-image.dto.js";
+import type { GetCategoryWithImageDto } from "./dto/request/get-category-with-Image.dto.js";
 
 @Controller("categories")
 export class CategoriesController {

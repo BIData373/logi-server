@@ -50,6 +50,7 @@
     "@types/express": "^5.0.6",
     "@types/lodash": "^4.17.28",
     "@types/node": "^26.6.6",
+    "pluralize": "^8.0.0",
     "prisma": "8.0.0-rc.33",
     "tsdown": "^0.23.1",
     "tsx": "^4.23.15",
