@@ -7,6 +7,7 @@ import {
   Param,
   Patch,
   Post,
+  UseGuards,
   UseInterceptors,
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
@@ -21,6 +22,8 @@ import { GetSpaceWithRelationsDto } from "./dto/request/get-space-with-relations
 import { GetSpaceDto } from "./dto/request/get-space.dto.js";
 import { AddUserToContext } from "../common/interceptors/add-user-to-context.interceptor.js";
 import { GetAuthorizedSpaceDto } from "./dto/request/get-autorized-space.dto.js";
+import { PermissionsGuard } from "../permissions/guard/permission.guard.js";
+import { PrismaService } from "../../prisma.service.js";
 
 @Controller("spaces")
 export class SpacesController {
@@ -40,18 +43,19 @@ export class SpacesController {
     return await this.spacesService.findAll();
   }
 
-  @Get(":id")
+  @Get(":spaceId")
   @UseInterceptors(AddUserToContext)
-  @ApiParam({ name: "id", type: Number })
+  @ApiParam({ name: "spaceId", type: Number })
   @ApiOperation({ operationId: "getSpace" })
   @ApiResponseDecorator(SpaceDto)
   async getSpace(@Param() space: GetAuthorizedSpaceDto) {
     return await space.context.space;
   }
 
-  @Patch("/:id")
+  @Patch("/:spaceId")
+  @UseGuards(PermissionsGuard)
   @ApiBody({ type: UpdateSpaceDto })
-  @ApiParam({ name: "id", type: Number })
+  @ApiParam({ name: "spaceId", type: Number })
   @ApiOperation({ operationId: "updateSpace" })
   @ApiResponseDecorator(SpaceDto)
   async update(
@@ -62,11 +66,11 @@ export class SpacesController {
     return await this.spacesService.update(space, body, id);
   }
 
-  @Delete("/:id")
-  @ApiParam({ name: "id", type: Number })
+  @Delete("/:spaceId")
+  @ApiParam({ name: "spaceId", type: Number })
   @ApiOperation({ operationId: "deleteSpace" })
   @ApiResponseDecorator(SpaceDto)
   async delete(@Param() space: GetSpaceDto) {
-    return await this.spacesService.delete(space.id);
+    return await this.spacesService.delete(space.spaceId);
   }
 }

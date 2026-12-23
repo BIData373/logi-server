@@ -4,6 +4,7 @@ import { EntityExists } from "../../../common/decorators/entity-exists.decorator
 import { IsUserInSpace } from "../../../common/decorators/is-user-in-space.decorator.js";
 import { GetContextDto } from "../../../common/dto/request/get-context.dto.js";
 import type { ISpaceContext } from "../../interfaces/space-context.interface.js";
+import { IsId } from "../../../common/decorators/is-id.decorator.js";
 
 export class GetSpaceWithRelationsDto extends GetContextDto<ISpaceContext> {
   @EntityExists("Space", [
@@ -14,6 +15,6 @@ export class GetSpaceWithRelationsDto extends GetContextDto<ISpaceContext> {
     "inventory",
   ])
   @Type(() => Number)
-  @IsPositive()
-  id: number;
+  @IsId()
+  spaceId: number;
 }

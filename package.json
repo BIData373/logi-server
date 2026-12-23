@@ -24,7 +24,10 @@
     "migration:plan": "prisma migration plan",
     "migration:show": "prisma migration show",
     "migration:status": "prisma migration status",
-    "start": "node dist/server.mjs"
+    "start": "node dist/server.mjs",
+    "test:api": "SCHEMATHESIS_HOOKS=schemathesis_hooks schemathesis run http://localhost:3000/api-json",
+    "test:api:quick": "SCHEMATHESIS_HOOKS=schemathesis_hooks schemathesis run http://localhost:3000/api-json --max-examples 5 --checks not_a_server_error",
+    "test:api:endpoint": "sh -c 'SCHEMATHESIS_HOOKS=schemathesis_hooks schemathesis run http://localhost:3000/api-json --include-path-regex \"^/$1\"' _"
   },
   "dependencies": {
     "@nestjs/common": "^12.2.0",

@@ -10,4 +10,5 @@ plop/
 
 # Schemathesis test output
 /.schemathesis/
+/.hypothesis/
 src/plop/plopfile.mjs

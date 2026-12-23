@@ -5,6 +5,7 @@ import { transformToIdArray } from "../common/functions/transform-array.js";
 import { CreateSpaceDto } from "./dto/request/create-space.dto.js";
 import { GetSpaceWithRelationsDto } from "./dto/request/get-space-with-relations.dto.js";
 import { UpdateSpaceDto } from "./dto/request/update-space.dto.js";
+import { listParents } from "./functions/list-parents.js";
 
 @Injectable()
 export class SpacesService {
@@ -39,29 +40,13 @@ export class SpacesService {
   }
 
   async wouldCreateCycle(parentId: number, childId: number) {
-    if (parentId === childId) return true;
-    const spaceCheck = this.prisma.db.raw.sql`WITH RECURSIVE ancestors AS (
-      SELECT id, "parent_space_id"
-      FROM "spaces"
-      WHERE id = ${parentId}
-
-      UNION ALL
-
-      SELECT c.id, c."parent_space_id"
-      FROM "spaces" c
-      INNER JOIN ancestors a ON c.id = a."parent_space_id"
-    )
-    SELECT EXISTS (
-      SELECT 1 FROM ancestors WHERE id = ${childId}
-    ) AS found;`
-      .returnsRow({ found: "pg/bool@1" })
-      .build();
-    return Boolean((await this.prisma.db.query(spaceCheck))[0].found);
+    const list = await listParents(this.prisma, parentId);
+    return Boolean(list.find((item) => item.id === childId));
   }
 
   async update(
-    { id, context }: GetSpaceWithRelationsDto,
-    { users, imageId, ...updates }: UpdateSpaceDto,
+    { spaceId: id, context }: GetSpaceWithRelationsDto,
+    { context: updatesContexts, users, imageId, ...updates }: UpdateSpaceDto,
     userId: number,
   ) {
     if (
