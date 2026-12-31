@@ -1,10 +1,9 @@
-import { Injectable } from "@nestjs/common";
 import type { CanActivate, ExecutionContext } from "@nestjs/common";
-import { Observable } from "rxjs";
+import { Injectable } from "@nestjs/common";
+import { or } from "@prisma/orm-postgres/orm-client";
 import type { SpaceRequest } from "express";
 import { PrismaService } from "../../../prisma.service.js";
 import { listParents } from "../../spaces/functions/list-parents.js";
-import { or } from "@prisma/orm-postgres/orm-client";
 
 @Injectable()
 export class PermissionsGuard implements CanActivate {
@@ -14,6 +13,9 @@ export class PermissionsGuard implements CanActivate {
       .switchToHttp()
       .getRequest<SpaceRequest>();
     const spaceId = params?.spaceId ?? body?.spaceId;
+    if (!Number.isInteger(Number(spaceId))) {
+      return false;
+    }
     if (spaceId) {
       const parents = (await listParents(this.prisma, spaceId)).map(
         (item) => item.id,
