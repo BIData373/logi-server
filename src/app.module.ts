@@ -18,6 +18,7 @@ import { SpacesModule } from "./entities/spaces/spaces.module.js";
 import { UserModule } from "./entities/user/user.module.js";
 import { VariantModule } from "./entities/variant/variant.module.js";
 import { PrismaModule } from "./prisma.module.js";
+import { PermissionModule } from "./entities/permissions/permission.module.js";
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { PrismaModule } from "./prisma.module.js";
     CartItemModule,
     SpacesModule,
     InventoryModule,
+    PermissionModule,
   ],
   controllers: [AppController],
   providers: [EntityExistsConstraint, IsInSpaceConstraint],

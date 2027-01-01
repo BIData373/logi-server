@@ -28,6 +28,8 @@ model Space {
 
   childSpaces    Space[] @relation("space_hierarchy") 
 
+  permissions    Permission[] @relation("permission_created_in") 
+
   inventory Inventory?
 
   @@map("spaces")

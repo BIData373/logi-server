@@ -5,7 +5,7 @@ import { IsId } from "../../../common/decorators/is-id.decorator.js";
 
 export class CreateCartItemDto {
   @ApiProperty()
-  @IsNumber()
+  @IsPositive()
   quantity: number;
 
   @EntityExists("Variant")

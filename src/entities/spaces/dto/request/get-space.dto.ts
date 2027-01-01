@@ -8,5 +8,5 @@ export class GetSpaceDto extends GetContextDto<ISpaceContext> {
   @Type(() => Number)
   @IsPositive()
   @EntityExists("Space")
-  id: number;
+  spaceId: number;
 }

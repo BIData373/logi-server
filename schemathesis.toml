@@ -1,0 +1,15 @@
+# Schemathesis v4 configuration for logi-server
+# Docs: https://schemathesis.readthedocs.io/en/stable/reference/configuration/
+
+wait-for-schema = 5.0
+workers = 4
+
+[generation]
+mode = "positive"
+max-examples = 20
+allow-x00 = false
+with-security-parameters = false
+
+[[project]]
+title = "Logi"
+base-url = "http://localhost:3000"

@@ -1,0 +1,25 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+model Permission {
+  id          Int       @id(map: "permissions_pkey") @default(autoincrement())
+
+  userId      Int       @map("user_id")
+  user        User      @relation(name: "permission_user", fields: [userId], references: [id], map: "permissions_user_id_fkey")
+
+  spaceId     Int?   @map("space_id")
+  space   Space?      @relation(name: "permission_created_in", fields: [spaceId], references: [id], map: "permissions_created_in_fkey")
+
+  isBi        Boolean   @default(false) @map("is_bi")
+
+  createdAt   DateTime  @onCreate(now()) @map("created_at")
+  updatedAt   DateTime? @onUpdate(now()) @map("updated_at")
+
+  createdById Int       @map("created_by")
+  createdBy   User      @relation(name: "permission_created_by", fields: [createdById], references: [id], map: "permissions_created_by_fkey")
+
+  updatedById Int?      @map("updated_by")
+  updatedBy   User?     @relation(name: "permission_updated_by", fields: [updatedById], references: [id], map: "permissions_updated_by_fkey")
+
+  @@map("permissions")
+}

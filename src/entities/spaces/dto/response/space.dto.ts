@@ -4,6 +4,8 @@ import { MetaFieldsDto } from "../../../common/dto/response/meta-fields.dto.js";
 import { ImageDto } from "../../../images/dto/response/image.dto.js";
 import { UserDto } from "../../../user/dto/response/user.dto.js";
 import { InventoryDto } from "../../../inventories/dto/response/inventory.dto.js";
+import { OrderDto } from "../../../order/dto/response/order.dto.js";
+import { PermissionDto } from "../../../permissions/dto/response/permission.dto.js";
 
 @Exclude()
 export class SpaceDto extends MetaFieldsDto {
@@ -34,6 +36,20 @@ export class SpaceDto extends MetaFieldsDto {
   })
   @Type(() => SpaceDto)
   childSpaces: SpaceDto[];
+
+  @ExposeProperty({
+    type: () => OrderDto,
+    isArray: true,
+  })
+  @Type(() => SpaceDto)
+  orders: SpaceDto[];
+
+  @ExposeProperty({
+    type: () => PermissionDto,
+    isArray: true,
+  })
+  @Type(() => PermissionDto)
+  permissions: PermissionDto[];
 
   @ExposeProperty({ type: InventoryDto, nullable: true })
   @Type(() => InventoryDto)

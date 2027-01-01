@@ -8,5 +8,5 @@ export class GetAuthorizedSpaceDto extends GetContextDto<ISpaceContext> {
   @IsUserInSpace(["image", "childSpaces", "parentSpace", "inventory"])
   @Type(() => Number)
   @IsPositive()
-  id: number;
+  spaceId: number;
 }
