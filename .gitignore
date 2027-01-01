@@ -11,4 +11,8 @@ plop/
 # Schemathesis test output
 /.schemathesis/
 /.hypothesis/
+__pycache__/
+cr-report.md
 src/plop/plopfile.mjs
+.agents/skills/logi-cr/SKILL.md
+

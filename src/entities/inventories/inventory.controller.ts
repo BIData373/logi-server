@@ -7,6 +7,7 @@ import {
   Param,
   Patch,
   Post,
+  UseGuards,
 } from "@nestjs/common";
 import { ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger";
 import { ApiResponseDecorator } from "../common/decorators/api-response.decorator.js";
@@ -18,12 +19,15 @@ import { GetInventoryDto } from "./dto/request/get-inventory.dto.js";
 import { UpdateInventoryDto } from "./dto/request/update-inventory.dto.js";
 import { InventoryDto } from "./dto/response/inventory.dto.js";
 import { InventoryService } from "./inventory.service.js";
+import { PermissionsGuard } from "../permissions/guard/permission.guard.js";
+import { IsBiGuard } from "../permissions/guard/is-bi.guard.js";
 
 @Controller("inventories")
 export class InventoryController {
   constructor(private readonly inventoryService: InventoryService) {}
 
   @Post()
+  @UseGuards(PermissionsGuard)
   @ApiBody({ type: CreateInventoryDto })
   @ApiOperation({ operationId: "createInventory" })
   @ApiResponseDecorator(InventoryDto, HttpStatus.CREATED)
@@ -35,23 +39,27 @@ export class InventoryController {
   }
 
   @Get()
+  @UseGuards(IsBiGuard)
   @ApiOperation({ operationId: "listInventories" })
   @ApiResponseDecorator([InventoryDto])
   async getAllInventories() {
     return await this.inventoryService.findAll();
   }
 
-  @Get("/:id")
+  @Get("/:id/:spaceId")
   @ApiOperation({ operationId: "getInventoryById" })
   @ApiParam({ name: "id", type: Number })
+  @ApiParam({ name: "spaceId", type: Number })
   @ApiResponseDecorator(InventoryDto)
   async getInventoryById(@Param() { context }: GetInventoryWithVariantsDto) {
     return context.inventory;
   }
 
-  @Patch("/:id")
+  @Patch("/:id/:spaceId")
+  @UseGuards(PermissionsGuard)
   @ApiBody({ type: UpdateInventoryDto })
   @ApiParam({ name: "id", type: Number })
+  @ApiParam({ name: "spaceId", type: Number })
   @ApiOperation({ operationId: "updateInventory" })
   @ApiResponseDecorator(InventoryDto)
   async updateInventory(
@@ -67,6 +75,7 @@ export class InventoryController {
   }
 
   @Delete("/:id")
+  @UseGuards(IsBiGuard)
   @ApiParam({ name: "id", type: Number })
   @ApiOperation({ operationId: "deleteInventory" })
   @ApiResponseDecorator(InventoryDto)

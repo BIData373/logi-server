@@ -13,6 +13,7 @@ export class PermissionsGuard implements CanActivate {
       .switchToHttp()
       .getRequest<SpaceRequest>();
     const spaceId = params?.spaceId ?? body?.spaceId;
+
     if (!Number.isInteger(Number(spaceId))) {
       return false;
     }

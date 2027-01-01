@@ -19,19 +19,22 @@ Every rule below comes directly from recurring reviewer feedback on past PRs in 
    - Uncommitted changes: `git status -s` and `git diff -- . ':!src/prisma/contract.d.ts' ':!src/prisma/contract.json'`
    - Branch vs development: `git diff origin/development...HEAD -- . ':!src/prisma/contract.d.ts' ':!src/prisma/contract.json'`
 2. **Run a quick TypeScript check**: `npm run build` (note any errors in touched files).
-3. **Audit every changed/added file** against the checklist below.
-4. **Report findings concisely** grouped by:
+3. **Run API smoke tests (Schemathesis)**: If the local server is running (`http://localhost:3000/api-json`), run `npm run test:api:quick` (or `npm run test:api:endpoint -- <entity>` for the touched entity) and summarize any 500s / schema mismatches / failures.
+4. **Audit every changed/added file** against the checklist below.
+5. **Write the full report to `cr-report.md`** at the repository root (overwriting any previous report) so it is easy to read in an editor instead of the CLI, grouped by:
+   - **API Smoke Test (`npm run test:api:quick`)**
    - **Critical (Bugs / Security / Runtime)**
    - **DTOs & Validation**
    - **Controllers & Services / Prisma**
    - **Cleanup & Naming**
-   Include exact clickable file links with line numbers and concrete fix suggestions.
+     Include exact clickable file links with line numbers and concrete fix suggestions. In the chat reply, give only a brief summary and link to `cr-report.md`.
 
 ---
 
 ## Checklist (Learned from Past PRs)
 
 ### 1. Authorization, Guards & Interceptors
+
 - **No unprotected endpoints**: Verify every endpoint has the right guard (`PermissionsGuard`, `IsBiGuard`) or authorization decorator (`@IsUserInSpace()`).
 - **Interceptor pairing**: Any endpoint using a decorator that reads `context.user` (like `@IsUserInSpace()`) MUST have `@UseInterceptors(AddUserToContext)`.
 - **Guard input sources & types**:
@@ -41,6 +44,7 @@ Every rule below comes directly from recurring reviewer feedback on past PRs in 
 - **Immutable ownership fields on update**: `Update*Dto` should use `OmitType(Create*Dto, ["spaceId"])` (or `"userId"`) so an update cannot move an entity to another space/user.
 
 ### 2. DTOs, Validation & Swagger
+
 - **DTO isolation & naming**:
   - Never declare inline DTOs in controllers or services — put them in `dto/request/` or `dto/response/`.
   - Use `[kebab-case].dto.ts` and never put `request`/`response` in the filename (the folder says it).
@@ -62,6 +66,7 @@ Every rule below comes directly from recurring reviewer feedback on past PRs in 
 - **Booleans**: Use `@TransformToBoolean()` + `@IsBoolean()` where query/body booleans are accepted.
 
 ### 3. Controllers
+
 - **Decorator order**: Put the HTTP method decorator (`@Get`, `@Post`, `@Patch`, `@Delete`) **first**, followed by guards/interceptors, then Swagger decorators (`@ApiBody`, `@ApiParam`, `@ApiOperation`, `@ApiResponseDecorator`).
 - **No duplicate routes**: Never have two handlers with the same HTTP method + path (breaks Swagger and Express routing).
 - **`operationId`**: Always `camelCase` (`createX`, `listXs`, `getXById`, `updateX`, `deleteX`).
@@ -74,6 +79,7 @@ Every rule below comes directly from recurring reviewer feedback on past PRs in 
 - **REST conventions**: `POST` takes creation fields in `@Body()`, not path params. `createdById` / `updatedById` always come from `@CurrentUser()`, never from client input.
 
 ### 4. Services & Prisma 8
+
 - **Timestamps**: Never manually set `createdAt` / `updatedAt` — rely on `@onCreate(now())` and `@onUpdate(now())`.
 - **Async & Prisma ownership**: Services own all business logic and Prisma calls; always `async` and `return await this.prisma...`.
 - **Helper placement**: Pure reshaping helpers should be `static` on the service; internal helpers using `this.prisma` should be `private`.
@@ -91,6 +97,7 @@ Every rule below comes directly from recurring reviewer feedback on past PRs in 
   - Watch for `=` vs `===` in `.find()`/`.filter()` and hardcoded IDs in raw SQL.
 
 ### 5. Prisma Schema (`*.prisma`)
+
 - **Formatting**: Group fields logically with blank lines (`id` → domain fields → `// Meta Fields` (`createdAt`, `createdBy`, `updatedAt`, `updatedBy`, `deletedAt`) → relations → `@@map`).
 - **Naming & Relations**:
   - `PascalCase` models, `camelCase` fields; every multi-word field gets `@map("snake_case")` and every model gets `@@map("plural_snake_case")`.
@@ -100,6 +107,7 @@ Every rule below comes directly from recurring reviewer feedback on past PRs in 
   - No `@map` on relation fields (unsupported in Prisma 8).
 
 ### 6. Hygiene, Spacing & Cleanup
+
 - Remove unused imports, unused variables/methods, `console.log`, and dead/commented-out code. Keep `// FIX <note>` comments.
 - Sort imports alphabetically by path (IDE organize-imports order).
 - Maintain clean blank-line spacing between fields, methods, and logical blocks.

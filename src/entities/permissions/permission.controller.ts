@@ -21,9 +21,6 @@ import { PermissionDto } from "./dto/response/permission.dto.js";
 import { IsBiGuard } from "./guard/is-bi.guard.js";
 import { PermissionsGuard } from "./guard/permission.guard.js";
 import { PermissionService } from "./permission.service.js";
-import { GetParamsDecerator } from "../common/decorators/get-params.decorator.js";
-import type { GetSpaceDto } from "../spaces/dto/request/get-space.dto.js";
-import { number, param } from "@prisma/composer";
 
 @Controller("permissions")
 export class PermissionController {
@@ -53,8 +50,8 @@ export class PermissionController {
     return await this.permissionService.createPermission(permission, id);
   }
 
+  @Get("space/:spaceId")
   @UseGuards(PermissionsGuard)
-  @Get("/:spaceId")
   @ApiParam({ name: "spaceId", type: Number })
   @ApiOperation({ operationId: "listPermissions" })
   @ApiResponseDecorator([PermissionDto])
@@ -62,38 +59,16 @@ export class PermissionController {
     return await this.permissionService.findAll(spaceId);
   }
 
-  @UseGuards(PermissionsGuard)
-  @Get("/:id/:spaceId")
-  @ApiParam({ name: "spaceId", type: Number })
-  @ApiOperation({ operationId: "getPermissionById" })
-  @ApiResponseDecorator(PermissionDto)
-  async getPermissionById(@Param() { context }: GetPermissionDto) {
-    return context.permission;
-  }
-
-  @Patch("/:id/:spaceId")
-  @UseGuards(PermissionsGuard)
-  @ApiParam({ name: "spaceId", type: Number })
-  @ApiParam({ name: "id", type: Number })
-  @ApiBody({ type: UpdatePermissionDto })
-  @ApiParam({ name: "id", type: Number })
-  @ApiOperation({ operationId: "updatePermission" })
-  @ApiResponseDecorator(PermissionDto)
-  async updatePermission(
-    @Param() { id }: GetPermissionDto,
-    @Body() body: UpdatePermissionDto,
-    @CurrentUser() user: UserDto,
-  ) {
-    return await this.permissionService.updatePermission(id, body, user.id);
-  }
-
-  @UseGuards(PermissionsGuard)
   @Delete("/:id/:spaceId")
+  @UseGuards(PermissionsGuard)
   @ApiParam({ name: "id", type: Number })
   @ApiParam({ name: "spaceId", type: Number })
   @ApiOperation({ operationId: "deletePermission" })
   @ApiResponseDecorator(PermissionDto)
   async deletePermission(@Param() permission: GetPermissionDto) {
-    return await this.permissionService.deletePermission(permission.id);
+    return await this.permissionService.deletePermission(
+      permission.id,
+      permission.spaceId,
+    );
   }
 }

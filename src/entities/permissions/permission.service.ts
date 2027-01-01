@@ -16,14 +16,18 @@ export class PermissionService {
   }
 
   async createPermission(
-    permission: Omit<CreatePermissionDto, "spaceId"> & { spaceId?: number },
+    {
+      userId,
+      spaceId,
+    }: Omit<CreatePermissionDto, "spaceId"> & { spaceId?: number },
     createdById: number,
     isBi = false,
   ) {
     return await this.prisma.orm.Permission.create({
       createdById,
       isBi,
-      ...permission,
+      userId,
+      spaceId,
     });
   }
 
@@ -38,7 +42,7 @@ export class PermissionService {
     });
   }
 
-  async deletePermission(id: number) {
-    return await this.prisma.orm.Permission.where({ id }).delete();
+  async deletePermission(id: number, spaceId: number) {
+    return await this.prisma.orm.Permission.where({ id, spaceId }).delete();
   }
 }

@@ -10,8 +10,8 @@ export class PermissionDto extends MetaFieldsDto {
   @ExposeProperty()
   userId: number;
 
-  @ExposeProperty()
-  spaceId: string | null;
+  @ExposeProperty({ nullable: true })
+  spaceId: number | null;
 
   @ExposeProperty()
   isBi: boolean;
